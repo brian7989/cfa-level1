@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Day {{N}}: {{Topic}}</title>
+<meta name="claude:search" content="{{One sentence: what this CFA Level 1 lesson teaches}}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · {{Topic area}} · Day {{N}} · {{k}} concepts · ~{{25}} min</p>
+<h1>{{Lesson title}}</h1>
+<p class="lead">{{One or two sentences: the running example and what the reader will be able to do.}}</p>
+
+<!-- GLOSSARY: every abbreviation and unit used anywhere in the lesson, including quiz and figures -->
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>{{AR}}</td><td>{{Accounts receivable}}</td><td>{{Money customers still owe for sales already made}}</td></tr>
+</tbody></table></div></div>
+
+<!-- GUESS FIRST: 3 one-line questions answered inside the concepts ("Answers guess #n") -->
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>{{question}}</li><li>{{question}}</li><li>{{question}}</li></ol></div>
+
+<!-- WARM-UP: 2-3 spaced-review questions from earlier days or from the user's weak spots -->
+<div class="warm"><h4>Warm-up · spaced review · 3 min</h4>
+<div class="q"><p>W1. {{stem}}</p><ol><li>{{A}}</li><li>{{B}}</li><li>{{C}}</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p>
+<div><b>A</b> {{why wrong}} <span class="tag">{{Mistake type}}</span></div>
+<div><b>B</b> Correct. {{formula or rule}}.</div>
+<div><b>C</b> {{why wrong}} <span class="tag">{{Mistake type}}</span></div></div></details></div>
+</div>
+
+<nav class="toc"><a href="#c1">1. {{Concept}}</a><a href="#c2">2. {{Concept}}</a><a href="#qs">Practice</a></nav>
+
+<!-- ONE <section class="atom"> PER CONCEPT, in this exact order of parts -->
+<section class="atom" id="c1">
+<p class="no">Concept 1 / {{k}}</p>
+<h2>{{Concept name}} ({{ABBR}}): {{one-line point}}</h2>
+<p class="def"><b>Definition.</b> {{One or two sentences. Spell out abbreviations.}}</p>
+<div class="eq">\[ {{\text{Assets} = \text{Liabilities} + \text{Equity}}} \]</div>
+
+<div class="analogy"><h4>Analogy</h4><p>{{Exact analogy, 1-3 sentences. Only if it holds.}}</p></div>
+
+<p>{{WHY/HOW: 1-2 connecting sentences. Why it works, how it links to the previous or next concept.}}</p>
+
+<h3>Step by step: {{running example}} ({{units}})</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Item</th><th>{{col}}</th><th>{{col}}</th></tr></thead>
+<tbody>
+<tr><td>{{row}}</td><td>{{number}}</td><td>{{number}}</td></tr>
+<tr class="tot"><td>Total</td><td><b>{{n}}</b></td><td><b>{{n}}</b></td></tr>
+</tbody></table></div>
+<!-- Optional visuals (use real numbers from the example):
+ 1) waterfall:  <div class="wf"><div><span>Label</span><i><em class="t|p|m" style="left:0%;width:50%"></em></i><b>+45</b></div>...</div>
+    (t = total bar, p = positive/increase, m = negative/decrease)
+ 2) numbered walk:  <ol class="walk"><li>Step <b>number</b></li>...</ol>
+ 3) decision tree:  <div class="tree"><div class="node"><b>Q1</b> question?</div><div class="br"><span class="ok-b">Yes</span> → <b class="op">Outcome</b></div><div class="br"><span class="no-b">No</span> → <b class="op">Outcome</b></div></div>
+ 4) inline SVG figure in <figure>...<figcaption>Figure n. Caption that states the point.</figcaption></figure>
+    Colors only from the tokens in STYLE.md (var(--s1) var(--s2) var(--s4) var(--s5) var(--clay) var(--clayd)). -->
+
+<div class="trap"><h4>Exam trap</h4><p>{{The specific wrong-answer pattern the exam uses.}}</p></div>
+<div class="check"><p><b>Check.</b> {{Level I style question}}</p><ol><li>{{A}}</li><li>{{B}}</li><li>{{C}}</li></ol>
+<details><summary>Show answer</summary><div><b>B.</b> {{formula/rule}}. A {{named mistake}}. C {{named mistake}}.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>{{4-6 one-line takeaways}}</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<!-- 6-8 questions, each in the same .q markup as the warm-up. Every wrong option carries a <span class="tag"> naming the mistake. -->
+<div class="q"><p>1. {{stem}}</p><ol><li>{{A}}</li><li>{{B}}</li><li>{{C}}</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p>
+<div><b>A</b> {{why}} <span class="tag">{{Mistake type}}</span></div>
+<div><b>B</b> {{why}} <span class="tag">{{Mistake type}}</span></div>
+<div><b>C</b> Correct. {{formula or rule}}.</div></div></details></div>
+
+<p class="end">{{What the next lesson covers.}}</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

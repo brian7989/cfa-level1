@@ -16,11 +16,16 @@ lessons/
     sample-fsa-01-three-statements.html
   ...                      one folder per topic area (01–10)
 progress/progress.md       lessons done, quiz scores, weak spots
-COACH.md                   how lessons are written and delivered
+STYLE.md                   full lesson spec: tone, structure, design tokens, math, Do/Don't
+COACH.md                   daily routine
+template/lesson-template.html  copy this to start a lesson
+.github/workflows/pages.yml    deploys the site on every push to main
 tools/build_index.py       rebuilds index.html from lessons.json
 ```
 
 ## Adding a lesson
+
+Read `STYLE.md`, then copy `template/lesson-template.html`.
 
 1. Save the page as `lessons/<NN-topic>/day-NNN-<slug>.html`.
 2. Add an entry to `lessons.json`.
