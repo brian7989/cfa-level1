@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Day 2: Return measures</title>
+<meta name="claude:search" content="A CFA Level 1 study chapter on annualizing returns, continuously compounded returns, gross versus net returns, nominal versus real returns and leveraged returns, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Quantitative Methods · Day 2 · 5 concepts · ~25 min</p>
+<h1>Return measures</h1>
+<p class="lead">Day 1 gave the holding period return. Day 2 converts it to a yearly figure, to a continuous figure, and then adjusts it for fees, inflation and borrowed money. Running example: Maple Fund.</p>
+<div class="warm"><h4>Warm-up from Day 1 · 2 minutes</h4><div class="q"><p>W1. A portfolio returns +50% in year 1 and −50% in year 2. The two-year holding period return is:</p><ol><li>0%</li><li>−50%</li><li>−25%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Adds the returns. <span class="tag">Added instead of compounded</span></div><div><b>B</b> Takes only year 2. <span class="tag">Misread stem</span></div><div><b>C</b> Correct. (1.5)(0.5) − 1 = −25%.</div></div></details></div><div class="q"><p>W2. An investor buys $2,000 of a stock at $20 and $2,000 at $10. The average price paid is closest to:</p><ol><li>$15.00</li><li>$13.33</li><li>$12.50</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Arithmetic mean of the prices. <span class="tag">Wrong mean</span></div><div><b>B</b> Correct. Harmonic: 2/(1/20 + 1/10) = $13.33.</div><div><b>C</b> Not a mean of the prices. <span class="tag">Concept confusion</span></div></div></details></div></div>
+<div class="los"><b>Terms used here</b><div class="scroll"><table class=""><thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead><tbody><tr><td>HPR</td><td>Holding period return</td><td>Total return over the time an investment is held (Day 1)</td></tr><tr><td>R<sub>ann</sub></td><td>Annualized return</td><td>The yearly rate that compounds to the same result as the actual holding period</td></tr><tr><td>ln</td><td>Natural logarithm</td><td>The inverse of e<sup>x</sup>. On the BA II Plus calculator: the <code>LN</code> key</td></tr><tr><td>e</td><td>Euler's number (≈ 2.71828)</td><td>Base of continuous growth. On the calculator: <code>2ND</code> <code>eˣ</code></td></tr><tr><td>r<sub>cc</sub></td><td>Continuously compounded return</td><td>ln(1 + HPR): the return if growth were compounded at every instant</td></tr><tr><td>EAR</td><td>Effective annual rate</td><td>The yearly rate after compounding, the same thing as annualized return</td></tr><tr><td>R<sub>real</sub>, R<sub>nom</sub></td><td>Real and nominal return</td><td>Return after inflation, and return before adjusting for inflation</td></tr><tr><td>π</td><td>Inflation rate</td><td>Yearly rise in the general price level</td></tr><tr><td>r<sub>P</sub>, r<sub>D</sub>, r<sub>L</sub></td><td>Portfolio, debt and levered return</td><td>Return on the assets bought, interest rate on borrowed money, and return on the investor's own equity</td></tr><tr><td>V<sub>E</sub>, V<sub>B</sub>, V<sub>P</sub></td><td>Equity, borrowed and portfolio value</td><td>Own money, borrowed money, and the total invested (V<sub>P</sub> = V<sub>E</sub> + V<sub>B</sub>)</td></tr><tr><td>t</td><td>Tax rate</td><td>Share of the return paid as tax</td></tr><tr><td>BA II Plus</td><td>Texas Instruments BA II Plus</td><td>The financial calculator allowed on the exam</td></tr></tbody></table></div></div>
+<nav class="toc"><a href="#c1">1. Annualizing</a><a href="#c2">2. Continuous compounding</a><a href="#c3">3. Gross vs net</a><a href="#c4">4. Nominal vs real</a><a href="#c5">5. Leverage</a><a href="#qs">Practice</a></nav>
+<section class="atom" id="c1"><p class="no">Concept 1 / 5</p><h2>Annualizing returns: put any holding period on a yearly scale</h2>
+<p class="def"><b>Definition.</b> Annualizing converts the holding period return (HPR) of any length into the yearly rate that compounds to the same ending wealth. Returns compound, so the conversion is a power, never a multiplication.</p>
+<div class="eq">\[R_{\text{ann}} = (1 + \text{HPR})^{\,c} - 1,\qquad c = \frac{\text{periods per year}}{\text{periods in the HPR}}\]<small>c = 12 for a monthly return, 4 for quarterly, 1/2 for a 2-year return, 1/1.5 for an 18-month return</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Speed from a partial trip. Covering 100 km in 3 hours is a speed of 33 km/h on an hourly scale. Here the "speed" compounds instead of adding.</p></div>
+<p>Day 1 showed that multi-period returns multiply. Annualizing runs that in reverse or forward: scale up a short period by compounding it repeatedly, scale down a long period by taking a root. The result is larger than naive multiplication for short periods because each period earns on the previous one.</p>
+<h3>Step by step: Maple Fund over four different holding periods</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Holding period</th><th>HPR</th><th>Exponent c</th><th>Annualized</th></tr></thead><tbody><tr><td>1 quarter</td><td>2.0%</td><td>4</td><td>\((1.02)^4-1\) = <b>8.24%</b></td></tr><tr><td>1 month</td><td>1.2%</td><td>12</td><td>\((1.012)^{12}-1\) = <b>15.39%</b></td></tr><tr><td>2 years</td><td>21.0%</td><td>1/2</td><td>\((1.21)^{1/2}-1\) = <b>10.00%</b></td></tr><tr><td>18 months</td><td>30.0%</td><td>1/1.5</td><td>\((1.30)^{1/1.5}-1\) = <b>19.11%</b></td></tr></tbody></table></div>
+<div class="wf"><div><span>1.2% monthly × 12</span><i><em class="p" style="left:0%;width:72%"></em></i><b>14.40%</b></div><div><span>1.2% monthly, compounded</span><i><em class="m" style="left:0%;width:77%"></em></i><b>15.39%</b></div></div>
+<ol class="walk"><li>Write the HPR as a growth factor: 1.012.</li><li>Raise to the exponent c: \(1.012^{12} = 1.1539\). Calculator: <code>1.012</code> <code>yˣ</code> <code>12</code> <code>=</code>.</li><li>Subtract 1: 15.39%.</li><li>Simple multiplication gives 14.40%, which understates the yearly result by 0.99 percentage points.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Multiplying a monthly return by 12 (or dividing a 2-year return by 2). That is simple annualizing and is wrong for compounded returns. Also watch the exponent for periods shorter than a year: c is greater than 1; longer than a year: c is less than 1.</p></div>
+<div class="check"><p><b>Check.</b> A fund earns 3.0% in a quarter. The annualized return, compounded, is closest to:</p><ol><li>12.00%</li><li>12.55%</li><li>9.27%</li></ol><details><summary>Show answer</summary><div><b>B.</b> \((1.03)^4-1 = 12.55\%\). A multiplies by 4. C takes the 4th root, the wrong direction.</div></details></div>
+</section>
+<section class="atom" id="c2"><p class="no">Concept 2 / 5</p><h2>Continuously compounded return (r<sub>cc</sub>): the log return that adds up over time</h2>
+<p class="def"><b>Definition.</b> The continuously compounded return is the natural log of the growth factor. It is the constant rate that would produce the HPR if growth were compounded at every instant, and its main property is that returns over consecutive periods <b>add</b>.</p>
+<div class="eq">\[r_{cc} = \ln(1 + \text{HPR}),\qquad \text{HPR} = e^{\,r_{cc}} - 1\]<small>ln is the natural logarithm; e ≈ 2.71828. Over several periods: r<sub>cc,total</sub> = r<sub>cc,1</sub> + r<sub>cc,2</sub> + …</small></div>
+<div class="analogy"><h4>Analogy</h4><p>A software fit: multiplying numbers is hard to chain, but adding their logarithms is easy. ln turns a product of growth factors into a sum.</p></div>
+<p>Compounding more often gives a higher yearly result but with a ceiling: annual, monthly, daily, then continuous. The continuous case is the limit. Because \(\ln(a \times b) = \ln a + \ln b\), the continuous returns of consecutive periods simply add, which is why the exam and risk models use them. For a positive HPR, r<sub>cc</sub> is always smaller than the HPR.</p>
+<h3>Step by step: three months of Maple Fund</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Month</th><th>HPR</th><th>Growth factor</th><th>r<sub>cc</sub> = ln(factor)</th></tr></thead><tbody><tr><td>1</td><td>+4.0%</td><td>1.04</td><td>3.92%</td></tr><tr><td>2</td><td>−2.0%</td><td>0.98</td><td>−2.02%</td></tr><tr><td>3</td><td>+3.0%</td><td>1.03</td><td>2.96%</td></tr><tr class="tot"><td>Total</td><td>+4.98%</td><td>1.049776</td><td><b>4.86%</b></td></tr></tbody></table></div>
+<ol class="walk"><li>Convert each month: \(\ln 1.04 = 0.03922\), \(\ln 0.98 = -0.02020\), \(\ln 1.03 = 0.02956\).</li><li>Add them: 0.03922 − 0.02020 + 0.02956 = <b>0.04858</b>, i.e. 4.86%.</li><li>Check by compounding first: \(1.04 \times 0.98 \times 1.03 = 1.049776\), and \(\ln 1.049776 = 0.04858\). Same.</li><li>Back to HPR: \(e^{0.04858} - 1 = 4.98\%\).</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Adding the ordinary HPRs instead of the continuous ones (4 − 2 + 3 = 5.0% is not 4.98%). The adding shortcut works only for r<sub>cc</sub>. Also: r<sub>cc</sub> from an HPR uses ln(1 + HPR), not ln(HPR).</p></div>
+<div class="check"><p><b>Check.</b> An investment has an HPR of 25%. The continuously compounded return is closest to:</p><ol><li>25.00%</li><li>22.31%</li><li>28.40%</li></ol><details><summary>Show answer</summary><div><b>B.</b> \(\ln 1.25 = 0.2231\). A treats the HPR as if it were already continuous. C reverses the formula: \(e^{0.25} - 1 = 28.4\%\).</div></details></div>
+</section>
+<section class="atom" id="c3"><p class="no">Concept 3 / 5</p><h2>Gross, net and after-tax returns: what is taken out before it reaches the investor</h2>
+<p class="def"><b>Definition.</b> <b>Gross return</b> is the return a manager earns after trading costs but before management and administrative fees. <b>Net return</b> is the gross return minus management, administrative and other expenses, but before taxes. <b>After-tax return</b> subtracts taxes as well.</p>
+<div class="eq">\[R_{\text{net}} = R_{\text{gross}} - \text{fees and expenses}\qquad R_{\text{after-tax}} \approx R_{\text{pretax}}\,(1 - t)\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Salary: gross pay is what the employer books, net pay is what lands in the account after deductions. The investor lives on the net.</p></div>
+<p>A small yearly difference looks harmless but compounds. The manager's fees are paid every year out of the base that would otherwise keep growing, so the dollar gap widens over time. The exam also asks which return to use: compare managers on gross return (skill before fees), but judge what the client actually received on net.</p>
+<h3>Step by step: Maple Fund, $10,000 invested for 10 years</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Item</th><th>Rate</th></tr></thead><tbody><tr><td>Gross return</td><td>8.00%</td></tr><tr><td>Management fee</td><td>−0.75%</td></tr><tr><td>Administration</td><td>−0.15%</td></tr><tr><td>Custody and other</td><td>−0.10%</td></tr><tr><td>Net return</td><td><b>7.00%</b></td></tr><tr><td>Tax at t = 25% on the net return</td><td>−1.75%</td></tr><tr><td>After-tax return</td><td><b>5.25%</b></td></tr></tbody></table></div>
+<div class="scroll"><table class="num"><thead><tr><th>Return used</th><th>Growth over 10 years</th><th>Ending value</th></tr></thead><tbody><tr><td>Gross 8.00%</td><td>\(1.08^{10} = 2.1589\)</td><td>$21,589</td></tr><tr><td>Net 7.00%</td><td>\(1.07^{10} = 1.9672\)</td><td>$19,672</td></tr><tr class="tot"><td>Difference</td><td>1.00 point a year</td><td><b>$1,917</b></td></tr></tbody></table></div>
+<ol class="walk"><li>Total fees: 0.75 + 0.15 + 0.10 = 1.00%.</li><li>Net return = 8.00 − 1.00 = 7.00%.</li><li>A 1-point yearly gap costs 8.9% of the gross ending value over 10 years: \(1917/21589\).</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Applying the tax rate to the gross return, or deducting the fees after taxes. Order matters: fees first (gross to net), then tax on the net. Also, trading costs are already inside the gross return, so do not subtract them again.</p></div>
+<div class="check"><p><b>Check.</b> A fund has a gross return of 6.0%, management fees of 0.8% and administrative expenses of 0.2%. The net return is:</p><ol><li>5.0%</li><li>5.2%</li><li>5.8%</li></ol><details><summary>Show answer</summary><div><b>A.</b> 6.0 − 0.8 − 0.2 = 5.0%. B subtracts only the management fee. C subtracts only the administrative expenses.</div></details></div>
+</section>
+<section class="atom" id="c4"><p class="no">Concept 4 / 5</p><h2>Nominal and real returns: measured in money vs measured in purchasing power</h2>
+<p class="def"><b>Definition.</b> The <b>nominal return</b> is the return in current money. The <b>real return</b> removes inflation, so it measures the gain in what the money can buy. Inflation (π) is the rise in the general price level.</p>
+<div class="eq">\[(1 + R_{\text{real}}) = \frac{1 + R_{\text{nom}}}{1 + \pi}\;\Rightarrow\; R_{\text{real}} = \frac{1 + R_{\text{nom}}}{1 + \pi} - 1\]<small>Approximation: R<sub>real</sub> ≈ R<sub>nom</sub> − π (close for low inflation; the exam asks for the exact form when it says "exact" or the numbers are large)</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Pay raise vs rent. A 7% raise sounds good, but if prices rise 3% the raise buys only about 3.9% more.</p></div>
+<p>Day 1 split an interest rate into a real risk-free rate plus an inflation premium; this is the same idea applied to realized returns. Because the price level compounds too, the adjustment divides growth factors rather than subtracting rates. The subtraction shortcut is slightly too high.</p>
+<h3>Step by step: Maple Fund earns 7.00% nominal, inflation is 3.00%</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Method</th><th>Calculation</th><th>Real return</th></tr></thead><tbody><tr><td>Approximation</td><td>7.00 − 3.00</td><td>4.00%</td></tr><tr><td>Exact</td><td>\(1.07/1.03 - 1\)</td><td><b>3.88%</b></td></tr></tbody></table></div>
+<div class="scroll"><table class="num"><thead><tr><th>$10,000 for 10 years</th><th>Calculation</th><th>Value</th></tr></thead><tbody><tr><td>Nominal</td><td>\(10{,}000 \times 1.07^{10}\)</td><td>$19,672</td></tr><tr><td>Price level</td><td>\(1.03^{10}\)</td><td>1.3439</td></tr><tr class="tot"><td>Real (today's purchasing power)</td><td>\(19{,}672 / 1.3439\)</td><td><b>$14,637</b></td></tr></tbody></table></div>
+<ol class="walk"><li>Divide, do not subtract: 1.07 / 1.03 = 1.03883.</li><li>Real return = 3.88% a year.</li><li>Ten years at 3.88% real: \(1.03883^{10} = 1.4637\), so $10,000 becomes $14,637 of today's purchasing power. The nominal $19,672 overstates the real gain.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Subtracting inflation when the question asks for the exact real return. The approximation (4.00%) is also tempting as a "closest to" option next to the exact one (3.88%). Read for the word "exact". Another slip: using the real return to compare nominal bond yields without adjusting both.</p></div>
+<div class="check"><p><b>Check.</b> The nominal return is 12.0% and inflation is 5.0%. The exact real return is closest to:</p><ol><li>7.00%</li><li>6.67%</li><li>17.60%</li></ol><details><summary>Show answer</summary><div><b>B.</b> \(1.12/1.05 - 1 = 6.67\%\). A is the approximation 12 − 5. C compounds the two: \(1.12 \times 1.05 - 1\).</div></details></div>
+</section>
+<section class="atom" id="c5"><p class="no">Concept 5 / 5</p><h2>Leveraged return: using borrowed money to scale gains and losses</h2>
+<p class="def"><b>Definition.</b> A leveraged portfolio is funded partly with the investor's own equity (V<sub>E</sub>) and partly with borrowed money (V<sub>B</sub>). The leveraged return (r<sub>L</sub>) is the return on the investor's <b>equity</b>, after paying interest on the borrowing.</p>
+<div class="eq">\[r_L = \frac{r_P\,V_P - r_D\,V_B}{V_E} = r_P + \frac{V_B}{V_E}\,(r_P - r_D)\]<small>r<sub>P</sub> portfolio return · r<sub>D</sub> interest rate on the debt · V<sub>P</sub> = V<sub>E</sub> + V<sub>B</sub> total invested</small></div>
+<div class="analogy"><h4>Analogy</h4><p>A mortgage on a house. A small down payment controls a large asset; a 10% rise in the house value is a much larger percentage gain on the down payment, and a 10% fall wipes out more.</p></div>
+<p>The second form of the formula shows the mechanism: the equity earns the portfolio return, plus the borrowed share earns the <i>spread</i> between the portfolio return and the cost of debt. A positive spread adds, a negative spread subtracts, and the leverage ratio V<sub>B</sub>/V<sub>E</sub> sets how much. Leverage raises both expected return and risk.</p>
+<h3>Step by step: equity $100,000, borrowed $50,000 at 4%, total $150,000 invested</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Portfolio return r<sub>P</sub></th><th>Portfolio gain</th><th>Interest (4% × 50,000)</th><th>Net gain</th><th>r<sub>L</sub> on $100,000</th></tr></thead><tbody><tr><td>+10%</td><td>$15,000</td><td>$2,000</td><td>$13,000</td><td><b>+13.0%</b></td></tr><tr><td>+4%</td><td>$6,000</td><td>$2,000</td><td>$4,000</td><td><b>+4.0%</b></td></tr><tr><td>−10%</td><td>−$15,000</td><td>$2,000</td><td>−$17,000</td><td><b>−17.0%</b></td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 680 270" role="img" aria-label="Unlevered versus levered return at three portfolio returns"><line x1="30" y1="110" x2="660" y2="110" class="grid"/><rect x="70" y="110" width="46" height="60" fill="var(--s2)" rx="3"/><text x="93" y="186" text-anchor="middle" class="val">-10.0%</text><rect x="126" y="110" width="46" height="102" fill="var(--clay)" rx="3"/><text x="149" y="228" text-anchor="middle" class="val">-17.0%</text><text x="121" y="258" text-anchor="middle" class="lab">Portfolio −10%</text><rect x="300" y="86" width="46" height="24" fill="var(--s2)" rx="3"/><text x="323" y="80" text-anchor="middle" class="val">+4.0%</text><rect x="356" y="86" width="46" height="24" fill="var(--clay)" rx="3"/><text x="379" y="80" text-anchor="middle" class="val">+4.0%</text><text x="351" y="258" text-anchor="middle" class="lab">Portfolio +4% (= cost of debt)</text><rect x="520" y="50" width="46" height="60" fill="var(--s2)" rx="3"/><text x="543" y="44" text-anchor="middle" class="val">+10.0%</text><rect x="576" y="32" width="46" height="78" fill="var(--clay)" rx="3"/><text x="599" y="26" text-anchor="middle" class="val">+13.0%</text><text x="571" y="258" text-anchor="middle" class="lab">Portfolio +10%</text><rect x="30" y="8" width="14" height="14" fill="var(--s2)"/><text x="50" y="20" class="lab">Unlevered (equity only)</text><rect x="230" y="8" width="14" height="14" fill="var(--clay)"/><text x="250" y="20" class="lab">Levered (50% borrowed on top of equity)</text></svg><figcaption>Figure 2. Borrowing at 4% scales the result around the break-even point: gains grow, losses grow faster than the portfolio alone. Equity $100,000, borrowed $50,000.</figcaption></figure>
+<ol class="walk"><li>Check with the second form at +10%: \(10 + 0.5\,(10 - 4) = 13.0\%\).</li><li>At +4% the spread is zero, so r<sub>L</sub> = r<sub>P</sub>: break-even for the leverage.</li><li>At −10%: \(-10 + 0.5\,(-10 - 4) = -17.0\%\). A 10% portfolio loss costs the equity 17%.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Dividing by total assets instead of equity, or forgetting to subtract the interest. Leverage ratio is V<sub>B</sub>/V<sub>E</sub> (here 0.5), not V<sub>B</sub>/V<sub>P</sub> (0.33).</p></div>
+<div class="check"><p><b>Check.</b> Equity is $60,000 and $30,000 is borrowed at 5%. The $90,000 portfolio returns 11%. The leveraged return is closest to:</p><ol><li>11.0%</li><li>14.0%</li><li>16.5%</li></ol><details><summary>Show answer</summary><div><b>B.</b> \(11 + 0.5\,(11 - 5) = 14.0\%\), or \((9{,}900 - 1{,}500)/60{,}000\). A is the unlevered return. C ignores the interest cost: \(9{,}900/60{,}000\).</div></details></div>
+</section>
+<div class="sum"><ul><li>Annualized return = \((1+\text{HPR})^{c}-1\). Compound, never multiply; c &gt; 1 for periods shorter than a year, c &lt; 1 for longer.</li><li>r<sub>cc</sub> = ln(1 + HPR). It adds across periods; HPR = \(e^{r_{cc}}-1\); r<sub>cc</sub> is below the HPR.</li><li>Gross → net: subtract fees and expenses. Then tax the net: after-tax ≈ pretax × (1 − t). Trading costs are already in gross.</li><li>Real return = (1 + nominal)/(1 + inflation) − 1. Nominal minus inflation is only an approximation.</li><li>Leveraged return = r<sub>P</sub> + (V<sub>B</sub>/V<sub>E</sub>)(r<sub>P</sub> − r<sub>D</sub>), measured on equity. Magnifies both gains and losses.</li></ul></div>
+<h2 id="qs">Practice Questions</h2><p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. A fund earns 0.8% every month. The annualized return, compounded, is closest to:</p><ol><li>9.60%</li><li>10.03%</li><li>10.91%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Multiplies 0.8% by 12. <span class="tag">Simple instead of compounded</span></div><div><b>B</b> Correct. \((1.008)^{12}-1 = 10.03\%\).</div><div><b>C</b> Uses 13 periods: \((1.008)^{13}-1\). <span class="tag">Wrong exponent</span></div></div></details></div>
+<div class="q"><p>2. A fund's holding period return over two years is 44%. The annualized return is closest to:</p><ol><li>22.0%</li><li>107.4%</li><li>20.0%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Divides by 2. <span class="tag">Simple instead of compounded</span></div><div><b>B</b> Squares instead of taking the root: \((1.44)^2-1\). <span class="tag">Wrong exponent</span></div><div><b>C</b> Correct. \((1.44)^{1/2}-1 = 20.0\%\).</div></div></details></div>
+<div class="q"><p>3. A stock has a holding period return of 15% over the year. The continuously compounded return is closest to:</p><ol><li>13.98%</li><li>16.18%</li><li>15.00%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. \(\ln 1.15 = 0.1398\).</div><div><b>B</b> Applies \(e^{0.15}-1\), the reverse conversion. <span class="tag">Formula reversed</span></div><div><b>C</b> Treats the HPR as already continuous. <span class="tag">Skipped conversion</span></div></div></details></div>
+<div class="q"><p>4. Monthly continuously compounded returns are 1.5%, −0.5% and 2.0%. The three-month holding period return is closest to:</p><ol><li>3.00%</li><li>1.00%</li><li>3.05%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Reads the summed r<sub>cc</sub> as the HPR. <span class="tag">Skipped conversion</span></div><div><b>B</b> Averages the three instead of adding. <span class="tag">Averaged instead of summed</span></div><div><b>C</b> Correct. Sum = 3.0%, then \(e^{0.03}-1 = 3.05\%\).</div></div></details></div>
+<div class="q"><p>5. A fund has a gross return of 9.0%, a management fee of 1.0% and administrative expenses of 0.2%. Trading costs are already included in the gross return. The net return is:</p><ol><li>7.8%</li><li>8.0%</li><li>6.6%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 9.0 − 1.0 − 0.2 = 7.8%.</div><div><b>B</b> Subtracts only the management fee. <span class="tag">Omitted item</span></div><div><b>C</b> Deducts the combined 1.2% twice. <span class="tag">Double count</span></div></div></details></div>
+<div class="q"><p>6. The nominal return is 9.0% and inflation is 4.0%. The exact real return is closest to:</p><ol><li>5.00%</li><li>4.81%</li><li>13.00%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> The approximation 9 − 4, not the exact value. <span class="tag">Approximation used</span></div><div><b>B</b> Correct. \(1.09/1.04 - 1 = 4.81\%\).</div><div><b>C</b> Adds the two instead of removing inflation. <span class="tag">Sign error: premium</span></div></div></details></div>
+<div class="q"><p>7. Equity is $200,000 and $100,000 is borrowed at 5%. The $300,000 portfolio returns 8%. The leveraged return on equity is closest to:</p><ol><li>8.0%</li><li>12.0%</li><li>9.5%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> The unlevered portfolio return. <span class="tag">Omitted item</span></div><div><b>B</b> Ignores the interest cost: \(24{,}000/200{,}000\). <span class="tag">Omitted item</span></div><div><b>C</b> Correct. \((24{,}000 - 5{,}000)/200{,}000 = 9.5\%\), or \(8 + 0.5\,(8-5)\).</div></div></details></div>
+<p class="end">Next: Day 3 continues Quantitative Methods (QM-03).</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Progress
 
-Next lesson: Day 2 · QM-02 (annualizing returns, continuously compounded returns, gross vs net, nominal vs real, leveraged return)
+Next lesson: Day 3 · QM-03
 
 ## Lesson 1 seeded for every topic area (2026-12-13)
 One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
@@ -17,6 +17,12 @@ One lesson already exists for the first module of each topic. When the daily seq
 | Alternative Investments | ALT-01 | [Alternative investment features](../lessons/08-alternative-investments/seed-alt-01-alternative-investment-features.html) |
 | Portfolio Management | PC-01 | [Portfolio risk and return, part I](../lessons/09-portfolio-construction/seed-pc-01-portfolio-risk-and-return-part-1.html) |
 | Ethics | ETH-01 | [Ethics and trust in the investment profession](../lessons/10-ethics/seed-eth-01-ethics-and-trust.html) |
+
+## Daily lessons
+| Day | Module | Lesson | Score |
+|---|---|---|---|
+| 1 | QM-01 | [Rates and returns](../lessons/01-quantitative-methods/day-001-rates-and-returns.html) | pending |
+| 2 | QM-02 | [Return measures](../lessons/01-quantitative-methods/day-002-return-measures.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

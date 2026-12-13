@@ -171,6 +171,15 @@
    "title": "Ethics and trust in the investment profession",
    "path": "lessons/10-ethics/seed-eth-01-ethics-and-trust.html",
    "minutes": 25
+  },
+  {
+   "day": 2,
+   "date": "2026-12-13",
+   "topic": "QM",
+   "module": "QM-02",
+   "title": "Return measures: annualizing, continuous, net, real and leveraged",
+   "path": "lessons/01-quantitative-methods/day-002-return-measures.html",
+   "minutes": 25
   }
  ]
 }
