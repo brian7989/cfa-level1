@@ -19,7 +19,7 @@ progress/progress.md       lessons done, quiz scores, weak spots
 STYLE.md                   full lesson spec: tone, structure, design tokens, math, Do/Don't
 COACH.md                   daily routine
 template/lesson-template.html  copy this to start a lesson
-.github/workflows/pages.yml    deploys the site on every push to main
+.github/workflows/deploy.yml   deploys the site on every push to main
 tools/build_index.py       rebuilds index.html from lessons.json
 ```
 
