@@ -13,6 +13,7 @@ A daily CFA Level I lesson, 15–30 minutes, in curriculum order (10 topic areas
 - **Small concepts.** One concept per section: definition, analogy, visual, step-by-step walkthrough with real numbers, exam trap, quick check. One running example company per lesson.
 - **Abbreviations.** Spell out every abbreviation the first time it appears in each lesson, and list them all in a glossary table at the top.
 - **Typeset math.** KaTeX (`\[ \]` display, `\( \)` inline), never code-style equations. Calculator keystrokes may stay in `<code>`.
+- **Language.** English only.
 - **Look.** Claude design style: ivory background, clay accent, Pretendard Variable 17px/1.75, light and dark mode. Inline SVG figures only where they carry the point.
 - **Practice.** 6–8 Level I style A/B/C questions. Answers hidden in `<details>`; each wrong option tagged with the mistake it encodes (e.g. "Sign error: working capital").
 - High signal, low noise. 15–25 minutes of reading.
