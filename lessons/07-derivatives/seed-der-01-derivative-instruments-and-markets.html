@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Lesson 1: Derivative instruments and markets</title>
+<meta name="claude:search" content="A CFA Level 1 Derivatives lesson on derivative types, forward and option payoffs and futures margin, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Derivatives · Lesson 1 · 4 concepts · ~25 min</p>
+<h1>Derivative instruments and markets</h1>
+<p class="lead">Gold as the running example. What a derivative is, how forwards and options pay off, and how futures differ from forwards.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>OTC</td><td>Over-the-counter</td><td>Traded directly between two parties, not on an exchange</td></tr><tr><td>S, S_T</td><td>Spot price, spot price at expiration</td><td>Price of the underlying now, and on the contract's final day</td></tr><tr><td>K</td><td>Strike (exercise) price</td><td>Price at which an option holder can buy or sell the underlying</td></tr><tr><td>F₀</td><td>Forward price</td><td>Price agreed today for a trade at a future date</td></tr><tr><td>oz</td><td>Ounce</td><td>Unit of weight for gold</td></tr><tr><td>$</td><td>US dollars</td><td>Currency unit</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>You agreed to buy gold in three months at a fixed price and gold rises. Who gained, and by how much?</li><li>A call option costs $3 with a $50 strike. At what stock price do you break even?</li><li>A futures position loses value today. What happens to your margin account?</li></ol></div>
+
+<nav class="toc"><a href="#c1">1. Four building blocks</a><a href="#c2">2. Forward payoff</a><a href="#c3">3. Option payoffs</a><a href="#c4">4. Futures vs forwards</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 4</p>
+<h2>What a derivative is: four building blocks</h2>
+<p class="def"><b>Definition.</b> A <b>derivative</b> is a contract whose value depends on the price of another asset, rate or index, called the <b>underlying</b>. The four basic types are <b>forwards</b>, <b>futures</b>, <b>swaps</b> and <b>options</b>. Forwards, futures and swaps are obligations (<b>forward commitments</b>); options give a right (<b>contingent claims</b>).</p>
+
+<div class="analogy"><h4>Analogy</h4><p>A reservation. A forward is a fixed-price booking you must honor. An option is a refundable-for-a-fee booking you can walk away from.</p></div>
+
+<p>The split that matters is obligation versus right. A forward commitment locks both sides into the trade, so gains and losses are symmetric. An option holder can choose to skip an unfavourable trade, so the loss is limited to the premium paid while the upside stays open. That asymmetry shows up in the payoffs below.</p>
+
+<h3>Step by step: overview</h3>
+<div class="scroll"><table>
+<thead><tr><th>Type</th><th>Obligation or right</th><th>Where traded</th><th>Upfront payment</th></tr></thead>
+<tbody>
+<tr><td>Forward</td><td>Obligation for both sides</td><td>OTC (customized)</td><td>None</td></tr>
+<tr><td>Futures</td><td>Obligation for both sides</td><td>Exchange (standardized)</td><td>Margin deposit</td></tr>
+<tr><td>Swap</td><td>Obligation to exchange cash flows</td><td>OTC</td><td>None</td></tr>
+<tr><td>Option</td><td>Buyer has a right; seller has the obligation</td><td>Exchange or OTC</td><td>Premium paid by buyer</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Futures and forwards are not options. Both parties are bound. Only an option buyer can walk away, and pays a premium for that right.</p></div>
+<div class="check"><p><b>Check.</b> Which derivative gives its holder a right but not an obligation?</p><ol><li>Forward</li><li>Futures</li><li>Option</li></ol><details><summary>Show answer</summary><div><b>C.</b> Only an option is a contingent claim. A forward and a futures contract are obligations for both sides.</div></details></div>
+</section>
+
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 4</p>
+<h2>Forward payoff: a symmetric bet</h2>
+<p class="def"><b>Definition.</b> At expiration the <b>long</b> (buyer) forward gains if the spot price is above the agreed forward price and loses if below. The <b>short</b> (seller) has the opposite result. Gains and losses are equal in size, so the contract is a zero-sum game.</p>
+<div class="eq">\[\text{Long payoff} = S_T - F_0 \qquad \text{Short payoff} = F_0 - S_T\]</div>
+<div class="analogy"><h4>Analogy</h4><p>A bet on a price with no entry fee: whatever one side wins, the other loses.</p></div>
+
+<p>The long agreed to buy at F₀. If the market price S_T is higher, buying at the lower agreed price is worth the difference. If it is lower, they are stuck paying more than market. The short is exactly the mirror image, so the two payoffs always add to zero.</p>
+
+<h3>Step by step: forward to buy 100 oz of gold at $2,000</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Gold at expiration</th><th>Long payoff</th><th>Short payoff</th></tr></thead>
+<tbody>
+<tr><td>$2,150</td><td>\(100 \times (2150-2000)\) = <b>+$15,000</b></td><td>−$15,000</td></tr>
+<tr><td>$2,000</td><td>$0</td><td>$0</td></tr>
+<tr><td>$1,900</td><td>\(100 \times (1900-2000)\) = <b>−$10,000</b></td><td>+$10,000</td></tr>
+</tbody></table></div><figure><svg viewBox="0 0 680 144" role="img" aria-label="Long forward payoff"><text x="0" y="35" class="lab">Gold $1,900</text><rect x="200.0" y="16" width="152.0" height="28" fill="var(--s2)" rx="3"/><text x="192.0" y="35" class="val" text-anchor="end">−$10,000</text><text x="0" y="75" class="lab">Gold $2,000</text><rect x="352.0" y="56" width="1.0" height="28" fill="var(--s2)" rx="3"/><text x="360.0" y="75" class="val">$0</text><text x="0" y="115" class="lab">Gold $2,150</text><rect x="352.0" y="96" width="228.0" height="28" fill="var(--clay)" rx="3"/><text x="588.0" y="115" class="val">+$15,000</text><line x1="352.0" y1="8" x2="352.0" y2="136" class="grid"/></svg><figcaption>Figure 1. The long forward's payoff rises dollar for dollar with the spot price and is negative below the forward price.</figcaption></figure>
+
+<div class="trap"><h4>Exam trap</h4><p>Payoff is not profit when a premium is involved. A forward has no upfront premium, so here payoff and profit coincide.</p></div>
+<div class="check"><p><b>Check.</b> A short forward has an agreed price of $50 on 200 units. At expiration the spot price is $54. The short's payoff is:</p><ol><li>+$800</li><li>−$800</li><li>−$200</li></ol><details><summary>Show answer</summary><div><b>B.</b> F₀ − S_T = 50 − 54 = −4 per unit × 200 = −$800. A is the long's result. C ignores the 200 units.</div></details></div>
+</section>
+
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 4</p>
+<h2>Option payoffs: the downside is capped</h2>
+<p class="def"><b>Definition.</b> A <b>call</b> gives the right to buy the underlying at the strike price K; a <b>put</b> gives the right to sell at K. The buyer pays a <b>premium</b> to the seller. Payoff at expiration is never negative for the buyer; <b>profit</b> is payoff minus the premium paid.</p>
+<div class="eq">\[\text{Call payoff} = \max(0,\ S_T - K) \qquad \text{Put payoff} = \max(0,\ K - S_T)\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Insurance. You pay a premium; if nothing bad happens you lose only the premium, and if it does you collect.</p></div>
+
+<p>You only exercise when it pays. A call is worth exercising if the market price is above the strike, a put if it is below. Because the buyer can skip the trade, the loss is limited to the premium, while the call's upside is open-ended. Breakeven is where payoff just recovers the premium.</p>
+
+<h3>Step by step: call: K = $50, premium $3 · put: K = $50, premium $2.50</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Stock at expiration</th><th>Call payoff</th><th>Call profit</th><th>Put payoff</th><th>Put profit</th></tr></thead>
+<tbody>
+<tr><td>$58</td><td>8</td><td><b>+5.00</b></td><td>0</td><td>−2.50</td></tr>
+<tr><td>$50</td><td>0</td><td>−3.00</td><td>0</td><td>−2.50</td></tr>
+<tr><td>$48</td><td>0</td><td>−3.00</td><td>2</td><td>−0.50</td></tr>
+<tr><td>$42</td><td>0</td><td>−3.00</td><td>8</td><td><b>+5.50</b></td></tr>
+</tbody></table></div><ol class="walk"><li>Call breakeven: <b>K + premium = 50 + 3 = $53</b>.</li><li>Put breakeven: <b>K − premium = 50 − 2.50 = $47.50</b>.</li><li>Worst case for either buyer: lose the premium ($3 or $2.50).</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>Quoting payoff when the question asks for profit (or the reverse). Always subtract the premium for the buyer, add it for the seller.</p></div>
+<div class="check"><p><b>Check.</b> A call has a strike of $40 and a premium of $2. At expiration the stock is $45. The buyer's profit is:</p><ol><li>$5</li><li>$3</li><li>−$2</li></ol><details><summary>Show answer</summary><div><b>B.</b> Payoff = 45 − 40 = 5; profit = 5 − 2 = $3. A forgets the premium. C is the loss if it expires worthless.</div></details></div>
+</section>
+
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 4</p>
+<h2>Futures vs forwards: margin and daily settlement</h2>
+<p class="def"><b>Definition.</b> <b>Futures</b> are standardized, exchange-traded contracts guaranteed by a <b>clearinghouse</b>. Each party posts an <b>initial margin</b>. Every day the position is <b>marked to market</b>: gains are added to and losses subtracted from the account. If the balance falls below the <b>maintenance margin</b>, a <b>margin call</b> requires a deposit to restore the initial margin.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>A forward is a private IOU settled on the last day. A futures contract is the same bet with a small deposit and a daily settling-up, so debts never pile up.</p></div>
+
+<p>Daily settlement keeps losses small and paid in cash, which is why a clearinghouse can guarantee the contract and counterparty risk is low. A forward has no daily settlement, so a large unrealized loss can build up and one side may not pay at the end. Forwards stay flexible and private; futures trade liquidity and safety for standardization.</p>
+
+<h3>Step by step: one long gold futures contract (100 oz): initial margin $10,000, maintenance $7,500</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Day</th><th>Futures price</th><th>Daily gain / loss</th><th>Account</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>$2,000</td><td></td><td>$10,000</td><td></td></tr>
+<tr><td>1</td><td>$1,980</td><td>\(100\times(1980-2000)\) = −$2,000</td><td>$8,000</td><td>None (above $7,500)</td></tr>
+<tr><td>2</td><td>$1,950</td><td>\(100\times(1950-1980)\) = −$3,000</td><td>$5,000</td><td><b>Margin call: deposit $5,000 to return to $10,000</b></td></tr>
+</tbody></table></div><div class="scroll"><table>
+<thead><tr><th></th><th>Forward</th><th>Futures</th></tr></thead>
+<tbody>
+<tr><td>Terms</td><td>Customized, OTC</td><td>Standardized, exchange</td></tr>
+<tr><td>Settlement</td><td>At expiration</td><td>Daily mark to market</td></tr>
+<tr><td>Credit risk</td><td>Counterparty bears it</td><td>Clearinghouse guarantees</td></tr>
+<tr><td>Liquidity</td><td>Low</td><td>High</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>The margin call restores the account to the <i>initial</i> margin, not just to the maintenance level.</p></div>
+<div class="check"><p><b>Check.</b> A futures account has an initial margin of $4,000 and a maintenance margin of $3,000. A loss leaves the balance at $2,500. The required deposit is:</p><ol><li>$500</li><li>$1,500</li><li>$0</li></ol><details><summary>Show answer</summary><div><b>B.</b> A call restores the account to the initial margin: 4,000 − 2,500 = $1,500. A restores only to maintenance. C ignores that the balance is below $3,000.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>Derivative value comes from an underlying. Forwards, futures and swaps are obligations; options give a right.</li><li>Long forward payoff = S_T − F₀; short is the opposite; zero-sum.</li><li>Call payoff = max(0, S_T − K); put payoff = max(0, K − S_T). Profit = payoff − premium.</li><li>Futures: standardized, daily mark-to-market, margin, clearinghouse. Margin call restores initial margin.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. Which instrument is a contingent claim?</p><ol><li>Forward contract</li><li>Swap</li><li>Call option</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> A forward commits both sides. <span class="tag">Definition swap</span></div><div><b>B</b> A swap commits both sides. <span class="tag">Definition swap</span></div><div><b>C</b> Correct. The buyer has a right, not an obligation.</div></div></details></div>
+<div class="q"><p>2. A long forward at $80 on 500 units ends with spot at $76. The long's payoff is:</p><ol><li>−$2,000</li><li>+$2,000</li><li>−$4</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. (76 − 80) × 500 = −$2,000.</div><div><b>B</b> Sign reversed; that is the short's result. <span class="tag">Sign error</span></div><div><b>C</b> Per unit; not multiplied by 500. <span class="tag">Omitted step</span></div></div></details></div>
+<div class="q"><p>3. A put has K = $60 and a premium of $4. The put buyer's breakeven stock price is:</p><ol><li>$64</li><li>$56</li><li>$60</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Adds the premium; that is the call breakeven. <span class="tag">Definition swap</span></div><div><b>B</b> Correct. 60 − 4 = $56.</div><div><b>C</b> Ignores the premium. <span class="tag">Omitted item</span></div></div></details></div>
+<div class="q"><p>4. A call has K = $30 and a premium of $1.50. At expiration the stock is $28. The buyer's profit is:</p><ol><li>−$2.00</li><li>−$1.50</li><li>$0</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Treats the shortfall to the strike as the loss. <span class="tag">Payoff vs profit</span></div><div><b>B</b> Correct. The call expires worthless, so the loss is the premium.</div><div><b>C</b> Ignores the premium. <span class="tag">Payoff vs profit</span></div></div></details></div>
+<div class="q"><p>5. Which statement about futures versus forwards is correct?</p><ol><li>Forwards are marked to market daily.</li><li>Futures are guaranteed by a clearinghouse.</li><li>Futures are privately negotiated and customized.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Futures are marked to market. <span class="tag">Definition swap</span></div><div><b>B</b> Correct.</div><div><b>C</b> That describes forwards. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>6. A long futures position (100 units) has an initial margin of $5,000 and a maintenance margin of $4,000. The price falls $15. The account balance and any deposit required is:</p><ol><li>$3,500; deposit $1,500</li><li>$3,500; deposit $500</li><li>$3,500; no deposit</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 5,000 − 1,500 = 3,500, below 4,000; a call restores it to the initial margin ($1,500).</div><div><b>B</b> Deposits only enough to reach maintenance. <span class="tag">Margin level confusion</span></div><div><b>C</b> Balance is below maintenance, so a call is required. <span class="tag">Omitted step</span></div></div></details></div>
+
+<p class="end">Next in Derivatives: how derivatives benefit markets, and arbitrage.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

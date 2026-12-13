@@ -1,19 +1,176 @@
 {
-  "exam": "CFA Level I",
-  "topics": [
-    {"n": 1, "code": "QM", "name": "Quantitative Methods", "dir": "01-quantitative-methods", "modules": 11},
-    {"n": 2, "code": "EC", "name": "Economics", "dir": "02-economics", "modules": 8},
-    {"n": 3, "code": "CF", "name": "Corporate Finance", "dir": "03-corporate-finance", "modules": 7},
-    {"n": 4, "code": "FSA", "name": "Financial Statement Analysis", "dir": "04-financial-statement-analysis", "modules": 12},
-    {"n": 5, "code": "EQ", "name": "Equities", "dir": "05-equities", "modules": 12},
-    {"n": 6, "code": "FI", "name": "Fixed Income", "dir": "06-fixed-income", "modules": 19},
-    {"n": 7, "code": "DER", "name": "Derivatives and Risk Management", "dir": "07-derivatives", "modules": 10},
-    {"n": 8, "code": "ALT", "name": "Alternative Investments", "dir": "08-alternative-investments", "modules": 7},
-    {"n": 9, "code": "PC", "name": "Portfolio Construction", "dir": "09-portfolio-construction", "modules": 6},
-    {"n": 10, "code": "ETH", "name": "Ethical and Professional Standards", "dir": "10-ethics", "modules": 10}
-  ],
-  "lessons": [
-    {"day": 1, "date": "2026-12-12", "topic": "QM", "module": "QM-01", "title": "Rates and returns", "path": "lessons/01-quantitative-methods/day-001-rates-and-returns.html", "minutes": 25},
-    {"day": null, "date": "2026-12-13", "topic": "FSA", "module": "FSA-01", "title": "The three statements, one concept at a time (sample)", "path": "lessons/04-financial-statement-analysis/sample-fsa-01-three-statements.html", "minutes": 30}
-  ]
+ "exam": "CFA Level I",
+ "topics": [
+  {
+   "n": 1,
+   "code": "QM",
+   "name": "Quantitative Methods",
+   "dir": "01-quantitative-methods",
+   "modules": 11
+  },
+  {
+   "n": 2,
+   "code": "EC",
+   "name": "Economics",
+   "dir": "02-economics",
+   "modules": 8
+  },
+  {
+   "n": 3,
+   "code": "CF",
+   "name": "Corporate Finance",
+   "dir": "03-corporate-finance",
+   "modules": 7
+  },
+  {
+   "n": 4,
+   "code": "FSA",
+   "name": "Financial Statement Analysis",
+   "dir": "04-financial-statement-analysis",
+   "modules": 12
+  },
+  {
+   "n": 5,
+   "code": "EQ",
+   "name": "Equities",
+   "dir": "05-equities",
+   "modules": 12
+  },
+  {
+   "n": 6,
+   "code": "FI",
+   "name": "Fixed Income",
+   "dir": "06-fixed-income",
+   "modules": 19
+  },
+  {
+   "n": 7,
+   "code": "DER",
+   "name": "Derivatives and Risk Management",
+   "dir": "07-derivatives",
+   "modules": 10
+  },
+  {
+   "n": 8,
+   "code": "ALT",
+   "name": "Alternative Investments",
+   "dir": "08-alternative-investments",
+   "modules": 7
+  },
+  {
+   "n": 9,
+   "code": "PC",
+   "name": "Portfolio Construction",
+   "dir": "09-portfolio-construction",
+   "modules": 6
+  },
+  {
+   "n": 10,
+   "code": "ETH",
+   "name": "Ethical and Professional Standards",
+   "dir": "10-ethics",
+   "modules": 10
+  }
+ ],
+ "lessons": [
+  {
+   "day": 1,
+   "date": "2026-12-12",
+   "topic": "QM",
+   "module": "QM-01",
+   "title": "Rates and returns",
+   "path": "lessons/01-quantitative-methods/day-001-rates-and-returns.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "FSA",
+   "module": "FSA-01",
+   "title": "The three statements, one concept at a time",
+   "path": "lessons/04-financial-statement-analysis/seed-fsa-01-three-statements.html",
+   "minutes": 30
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "EC",
+   "module": "EC-01",
+   "title": "The firm and market structures",
+   "path": "lessons/02-economics/seed-ec-01-firm-and-market-structures.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "CF",
+   "module": "CF-01",
+   "title": "Organizational forms, issuer features and ownership",
+   "path": "lessons/03-corporate-finance/seed-cf-01-organizational-forms-and-ownership.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "EQ",
+   "module": "EQ-01",
+   "title": "Equity instrument features",
+   "path": "lessons/05-equities/seed-eq-01-equity-instrument-features.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "FI",
+   "module": "FI-01",
+   "title": "Fixed-income instrument features",
+   "path": "lessons/06-fixed-income/seed-fi-01-fixed-income-instrument-features.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "DER",
+   "module": "DER-01",
+   "title": "Derivative instruments and markets",
+   "path": "lessons/07-derivatives/seed-der-01-derivative-instruments-and-markets.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "ALT",
+   "module": "ALT-01",
+   "title": "Alternative investment features",
+   "path": "lessons/08-alternative-investments/seed-alt-01-alternative-investment-features.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "PC",
+   "module": "PC-01",
+   "title": "Portfolio risk and return, part I",
+   "path": "lessons/09-portfolio-construction/seed-pc-01-portfolio-risk-and-return-part-1.html",
+   "minutes": 25
+  },
+  {
+   "day": null,
+   "seed": true,
+   "date": "2026-12-13",
+   "topic": "ETH",
+   "module": "ETH-01",
+   "title": "Ethics and trust in the investment profession",
+   "path": "lessons/10-ethics/seed-eth-01-ethics-and-trust.html",
+   "minutes": 25
+  }
+ ]
 }

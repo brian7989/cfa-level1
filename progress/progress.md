@@ -1,12 +1,25 @@
 # Progress
 
-Next lesson: Day 2 · QM-01 part 2 (money-weighted vs time-weighted return, annualizing, continuous compounding)
+Next lesson: Day 2 · QM-02 (annualizing returns, continuously compounded returns, gross vs net, nominal vs real, leveraged return)
 
-| Day | Date | Module | Lesson | Quiz score |
-|---|---|---|---|---|
-| 1 | 2026-12-12 | QM-01 | [Rates and returns](../lessons/01-quantitative-methods/day-001-rates-and-returns.html) | pending |
-| – | 2026-12-13 | FSA-01 | [Sample: the three statements](../lessons/04-financial-statement-analysis/sample-fsa-01-three-statements.html) | pending |
+## Lesson 1 seeded for every topic area (2026-12-13)
+One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
+
+| Topic | Module | Lesson |
+|---|---|---|
+| Quantitative Methods | QM-01 | [Day 1: Rates and returns](../lessons/01-quantitative-methods/day-001-rates-and-returns.html) |
+| Economics | EC-01 | [The firm and market structures](../lessons/02-economics/seed-ec-01-firm-and-market-structures.html) |
+| Corporate Issuers | CF-01 | [Organizational forms, issuer features and ownership](../lessons/03-corporate-finance/seed-cf-01-organizational-forms-and-ownership.html) |
+| Financial Statement Analysis | FSA-01 | [The three statements](../lessons/04-financial-statement-analysis/seed-fsa-01-three-statements.html) |
+| Equity Investments | EQ-01 | [Equity instrument features](../lessons/05-equities/seed-eq-01-equity-instrument-features.html) |
+| Fixed Income | FI-01 | [Fixed-income instrument features](../lessons/06-fixed-income/seed-fi-01-fixed-income-instrument-features.html) |
+| Derivatives | DER-01 | [Derivative instruments and markets](../lessons/07-derivatives/seed-der-01-derivative-instruments-and-markets.html) |
+| Alternative Investments | ALT-01 | [Alternative investment features](../lessons/08-alternative-investments/seed-alt-01-alternative-investment-features.html) |
+| Portfolio Management | PC-01 | [Portfolio risk and return, part I](../lessons/09-portfolio-construction/seed-pc-01-portfolio-risk-and-return-part-1.html) |
+| Ethics | ETH-01 | [Ethics and trust in the investment profession](../lessons/10-ethics/seed-eth-01-ethics-and-trust.html) |
+
+## Quiz scores
+(none recorded yet)
 
 ## Weak spots
-
 (none yet)

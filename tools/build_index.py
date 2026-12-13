@@ -7,11 +7,11 @@ for l in d["lessons"]:
 days = [l for l in d["lessons"] if l.get("day")]
 latest = max(days, key=lambda l: l["day"]) if days else None
 total = sum(t["modules"] for t in d["topics"])
-done_mods = {l["module"] for l in days}
+done_mods = {l["module"] for l in d["lessons"]}
 e = html.escape
 
 def row(l):
-    tag = f'Day {l["day"]}' if l.get("day") else "Sample"
+    tag = f'Day {l["day"]}' if l.get("day") else ("Lesson 1" if l.get("seed") else "Sample")
     return (f'<li><a href="{e(l["path"])}"><span class="d">{tag}</span>'
             f'<span class="t">{e(l["title"])}</span>'
             f'<span class="m">{e(l["module"])} · {l.get("minutes", 25)} min · {e(l["date"])}</span></a></li>')
@@ -21,7 +21,7 @@ for t in d["topics"]:
     ls = sorted(by.get(t["code"], []), key=lambda l: (l.get("day") is None, l.get("day") or 0, l["date"]))
     body = "<ul>" + "".join(row(l) for l in ls) + "</ul>" if ls else '<p class="empty">Not started</p>'
     sections.append(f'<section><h2><span class="n">{t["n"]:02d}</span>{e(t["name"])}'
-                    f'<span class="c">{len({l["module"] for l in ls if l.get("day")})}/{t["modules"]} modules</span></h2>{body}</section>')
+                    f'<span class="c">{len({l["module"] for l in ls})}/{t["modules"]} modules</span></h2>{body}</section>')
 
 hero = ""
 if latest:
@@ -52,7 +52,7 @@ ul{{list-style:none;margin:6px 0 0;padding:0}}li a{{display:grid;grid-template-c
 <h1>Daily lessons</h1>
 <p class="lead">15–30 minute chapters: small concepts, worked examples, visuals and an end-of-lesson quiz.</p>
 <div class="bar"><i style="width:{100*len(done_mods)/total:.1f}%"></i></div>
-<p class="stat">{len(days)} lessons · {len(done_mods)} of {total} modules started</p>
+<p class="stat">{len(d["lessons"])} lessons · {len(done_mods)} of {total} modules started</p>
 {hero}
 {''.join(sections)}
 </main></body></html>

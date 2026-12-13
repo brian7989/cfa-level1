@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Lesson 1: The firm and market structures</title>
+<meta name="claude:search" content="A CFA Level 1 Economics lesson on economic profit, perfect competition, market structures, monopoly pricing and concentration measures, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Economics · Lesson 1 · 5 concepts · ~25 min</p>
+<h1>The firm and market structures</h1>
+<p class="lead">One small lamp maker, then a whole market. How a firm decides whether to produce, how market structure changes pricing power, and how concentration is measured.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>AVC</td><td>Average variable cost</td><td>Variable cost per unit of output</td></tr><tr><td>ATC</td><td>Average total cost</td><td>Total cost (fixed + variable) per unit</td></tr><tr><td>MR</td><td>Marginal revenue</td><td>Extra revenue from selling one more unit</td></tr><tr><td>MC</td><td>Marginal cost</td><td>Extra cost of producing one more unit</td></tr><tr><td>P</td><td>Price</td><td>Selling price per unit</td></tr><tr><td>Q</td><td>Quantity</td><td>Units produced and sold</td></tr><tr><td>HHI</td><td>Herfindahl-Hirschman Index</td><td>Measure of market concentration: sum of squared market shares</td></tr><tr><td>N-firm concentration ratio</td><td>Share of the N largest firms</td><td>Combined market share of the top N firms</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>A firm makes a loss but keeps producing. Can that be the right decision?</li><li>A monopolist and a perfectly competitive industry face the same demand and cost. Which one produces less?</li><li>Four firms hold 40%, 30%, 20% and 10% of a market. Is that more or less concentrated than four equal firms?</li></ol></div>
+
+<nav class="toc"><a href="#c1">1. Economic profit</a><a href="#c2">2. Perfect competition</a><a href="#c3">3. Market structures</a><a href="#c4">4. Monopoly pricing</a><a href="#c5">5. Concentration</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 5</p>
+<h2>Accounting profit vs economic profit</h2>
+<p class="def"><b>Definition.</b> <b>Accounting profit</b> = revenue − explicit (cash) costs. <b>Economic profit</b> also subtracts <b>implicit costs</b>: the owner's forgone salary and the return the invested capital could have earned elsewhere. <b>Normal profit</b> is the level at which economic profit is zero.</p>
+<div class="eq">\[\text{Economic profit} = \text{Revenue} - \text{Explicit costs} - \text{Implicit costs}\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Quitting a $90k job to run your own shop. The shop can show a profit on paper and still be a worse deal than the job.</p></div>
+
+<p>Economic profit is what tells a firm whether to stay in business: it compares the firm against the best alternative use of the owner's time and money. Zero economic profit means the owner is earning exactly what the alternatives pay, so there is no reason to enter or leave. That is the benchmark the market-structure results below use.</p>
+
+<h3>Step by step: Lumen Lamps, one year ($k)</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Item</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td>500</td></tr>
+<tr><td>Explicit costs (materials, wages, rent)</td><td>−380</td></tr>
+<tr><td><b>Accounting profit</b></td><td><b>120</b></td></tr>
+<tr><td>Owner's forgone salary</td><td>−70</td></tr>
+<tr><td>Forgone return on owner's capital</td><td>−30</td></tr>
+<tr class="tot"><td><b>Economic profit</b></td><td><b>20</b></td></tr>
+</tbody></table></div><div class="wf"><div><span>Revenue</span><i><em class="t" style="left:0.0%;width:100.0%"></em></i><b>500</b></div><div><span>Explicit costs</span><i><em class="m" style="left:24.0%;width:76.0%"></em></i><b>−380</b></div><div><span>Accounting profit</span><i><em class="t" style="left:0.0%;width:24.0%"></em></i><b>120</b></div><div><span>Implicit costs</span><i><em class="m" style="left:4.0%;width:20.0%"></em></i><b>−100</b></div><div><span>Economic profit</span><i><em class="p" style="left:0.0%;width:4.0%"></em></i><b>20</b></div></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Economic profit is always ≤ accounting profit (implicit costs are extra). A firm with positive accounting profit can have negative economic profit.</p></div>
+<div class="check"><p><b>Check.</b> A firm has revenue of $400k, explicit costs of $300k and implicit costs of $130k. Its economic profit is:</p><ol><li>−$30k</li><li>$100k</li><li>−$130k</li></ol><details><summary>Show answer</summary><div><b>A.</b> 400 − 300 − 130 = −30. B is accounting profit. C ignores revenue minus explicit costs.</div></details></div>
+</section>
+
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 5</p>
+<h2>Perfect competition: produce where MR = MC, shut down below AVC</h2>
+<p class="def"><b>Definition.</b> In <b>perfect competition</b> many firms sell an identical product and each takes the market price as given, so price equals marginal revenue (P = MR). The profit-maximizing output is where <b>MR = MC</b>. In the short run a firm keeps producing as long as price covers average variable cost; in the long run it must cover average total cost.</p>
+<div class="eq">\[\text{Operate in short run if } P \ge \text{AVC}; \qquad \text{stay in long run if } P \ge \text{ATC}\]</div>
+<div class="analogy"><h4>Analogy</h4><p>A food truck with a lease already paid. Even if the day's sales do not cover the lease, opening still makes sense if sales cover food and labour for that day. Closing loses the lease anyway.</p></div>
+
+<p>Fixed costs are paid whether or not the firm produces, so they cannot decide whether to operate. The decision compares revenue with the costs that go away if production stops: the variable costs. That gives the shutdown rule P &lt; AVC, and the lower bar for staying in the short run than in the long run.</p>
+
+<h3>Step by step: a firm at output 1,000 units ($ per unit; fixed cost = (ATC − AVC) × Q)</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Price</th><th>AVC</th><th>ATC</th><th>Loss if produce</th><th>Loss if shut down</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>9</td><td>13</td><td>1,000</td><td>4,000</td><td><b>Produce</b></td></tr>
+<tr><td>8</td><td>9</td><td>13</td><td>5,000</td><td>4,000</td><td><b>Shut down</b></td></tr>
+</tbody></table></div><ol class="walk"><li>At P = 12: revenue 12,000, total cost 13,000 → loss <b>1,000</b>.</li><li>Shutting down loses the fixed cost: (13 − 9) × 1,000 = <b>4,000</b>. Producing loses less.</li><li>At P = 8: revenue 8,000, total cost 13,000 → loss <b>5,000</b>, worse than 4,000. Shut down.</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>Shutting down because the firm is making a loss. The rule compares price with AVC (short run), not with ATC.</p></div>
+<div class="check"><p><b>Check.</b> A competitive firm has price $10, AVC $9 and ATC $12 at its profit-maximizing output. In the short run it should:</p><ol><li>produce, because price exceeds AVC.</li><li>shut down, because price is below ATC.</li><li>shut down, because it earns negative economic profit.</li></ol><details><summary>Show answer</summary><div><b>A.</b> Price covers variable cost, so producing loses less than shutting down. B and C apply the long-run test.</div></details></div>
+</section>
+
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 5</p>
+<h2>The four market structures</h2>
+<p class="def"><b>Definition.</b> Market structures differ in the number of sellers, how different the products are, entry barriers and pricing power. Pricing power rises from perfect competition to monopoly.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>A row of identical market stalls (perfect competition) versus the only pharmacy in town (monopoly), with brand-name cafés (monopolistic competition) and the three big airlines (oligopoly) in between.</p></div>
+
+<p>More barriers to entry mean fewer competitors can chip away at a firm's profit, so pricing power and long-run economic profit rise with barriers. Where entry is free, profits are competed away, which is why zero economic profit appears in the long run.</p>
+
+<h3>Step by step: comparison table</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Perfect competition</th><th>Monopolistic competition</th><th>Oligopoly</th><th>Monopoly</th></tr></thead>
+<tbody>
+<tr><td>Sellers</td><td>Very many</td><td>Many</td><td>Few</td><td>One</td></tr>
+<tr><td>Product</td><td>Identical</td><td>Differentiated</td><td>Identical or differentiated</td><td>Unique, no close substitute</td></tr>
+<tr><td>Entry barriers</td><td>None</td><td>Low</td><td>High</td><td>Very high / blocked</td></tr>
+<tr><td>Pricing power</td><td>None (price taker)</td><td>Some</td><td>Considerable; rivals' reactions matter</td><td>Large (price maker)</td></tr>
+<tr><td>Long-run economic profit</td><td>Zero</td><td>Zero</td><td>Can be positive</td><td>Can be positive</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Monopolistic competition is not monopoly. It has many sellers and low barriers, so long-run economic profit is zero.</p></div>
+<div class="check"><p><b>Check.</b> Which structure has many sellers, differentiated products and low barriers to entry?</p><ol><li>Perfect competition</li><li>Monopolistic competition</li><li>Oligopoly</li></ol><details><summary>Show answer</summary><div><b>B.</b> Differentiation is the giveaway. Perfect competition has identical products; oligopoly has few sellers.</div></details></div>
+</section>
+
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 5</p>
+<h2>Monopoly pricing: MR is below price</h2>
+<p class="def"><b>Definition.</b> A monopolist faces the market demand curve, so selling more requires cutting the price on <i>all</i> units. Marginal revenue is therefore lower than price. It still maximizes profit where <b>MR = MC</b>, then charges the highest price demand allows at that quantity.</p>
+<div class="eq">\[\text{Demand: } P = 100 - Q \quad\Rightarrow\quad \text{MR} = 100 - 2Q\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Selling concert tickets: to sell one more seat you have to cut the price for the whole hall, not just the extra seat.</p></div>
+
+<p>The extra unit brings in its own price but lowers the price on every unit already sold, so MR falls faster than demand. Setting MR = MC gives a smaller quantity than competition (where P = MC), and the price is read off the demand curve above that quantity. The gap is the lost trade, the deadweight loss.</p>
+
+<h3>Step by step: demand P = 100 − Q, constant MC = 20</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th></th><th>Monopoly</th><th>Perfect competition</th></tr></thead>
+<tbody>
+<tr><td>Rule</td><td>MR = MC</td><td>P = MC</td></tr>
+<tr><td>Quantity</td><td>\(100-2Q=20 \Rightarrow Q=40\)</td><td>\(100-Q=20 \Rightarrow Q=80\)</td></tr>
+<tr><td>Price</td><td>100 − 40 = <b>60</b></td><td><b>20</b></td></tr>
+<tr><td>Profit (no fixed cost)</td><td>(60 − 20) × 40 = <b>1,600</b></td><td>0</td></tr>
+</tbody></table></div><ol class="walk"><li>Deadweight loss = triangle between demand and MC from Q = 40 to 80.</li><li>\(\tfrac{1}{2} \times (60-20) \times (80-40) = 800\).</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>Setting price equal to MR, or equal to MC. The monopolist's price is above MC and above MR.</p></div>
+<div class="check"><p><b>Check.</b> For a monopolist facing P = 100 − Q with constant MC of 20, the profit-maximizing price is:</p><ol><li>$20</li><li>$60</li><li>$40</li></ol><details><summary>Show answer</summary><div><b>B.</b> MR = 100 − 2Q = 20 gives Q = 40, and price = 100 − 40 = 60. A is the competitive price; C is the quantity.</div></details></div>
+</section>
+
+<section class="atom" id="c5">
+<p class="no">Concept 5 / 5</p>
+<h2>Market concentration: HHI and concentration ratios</h2>
+<p class="def"><b>Definition.</b> The <b>N-firm concentration ratio</b> adds up the market shares of the N largest firms. The <b>Herfindahl-Hirschman Index (HHI)</b> sums the <i>squared</i> shares of all firms, so large firms count for more. A higher number means a more concentrated market.</p>
+<div class="eq">\[\text{HHI} = \sum_{i=1}^{n} s_i^2 \qquad (s_i \text{ in percentage points})\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Both are a view of who holds the pie. The ratio ignores the sizes inside the top group; HHI does not.</p></div>
+
+<p>Squaring puts extra weight on big shares: one firm with 50% adds 2,500, while five firms with 10% add 500 in total. That is why HHI can tell apart two markets with the same top-N ratio. With N equal firms HHI = 10,000/N, and a monopoly scores 10,000.</p>
+
+<h3>Step by step: four firms with 40%, 30%, 20% and 10%</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Firm</th><th>Share</th><th>Share²</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>40</td><td>1,600</td></tr>
+<tr><td>B</td><td>30</td><td>900</td></tr>
+<tr><td>C</td><td>20</td><td>400</td></tr>
+<tr><td>D</td><td>10</td><td>100</td></tr>
+<tr class="tot"><td>Total</td><td>100</td><td><b>HHI = 3,000</b></td></tr>
+</tbody></table></div><ol class="walk"><li>Two-firm concentration ratio: 40 + 30 = <b>70%</b>.</li><li>Four equal firms: HHI = 4 × 25² = 2,500. So 3,000 is more concentrated.</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>Forgetting to square the shares (that gives 100 for any market), or using decimals and then comparing with a percentage-point scale.</p></div>
+<div class="check"><p><b>Check.</b> A market has two firms with market shares of 60% and 40%. The HHI is:</p><ol><li>5,200</li><li>10,000</li><li>1,000</li></ol><details><summary>Show answer</summary><div><b>A.</b> 60² + 40² = 3,600 + 1,600 = 5,200. B is a monopoly. C ignores the squares.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>Economic profit = revenue − explicit − implicit costs. Zero economic profit is normal profit.</li><li>Competitive firm: produce where MR = MC; operate in the short run if P ≥ AVC, stay in the long run if P ≥ ATC.</li><li>Pricing power and entry barriers rise from perfect competition to monopoly.</li><li>Monopoly: MR < P; Q where MR = MC, price from demand. Output is below the competitive level.</li><li>HHI = sum of squared shares (percentage points); equal firms give 10,000 / N.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. A firm earns revenue of $800k with explicit costs of $550k and implicit costs of $300k. Its accounting profit and economic profit are:</p><ol><li>$250k and −$50k</li><li>$250k and $250k</li><li>−$50k and −$50k</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Accounting = 800 − 550 = 250; economic = 250 − 300 = −50.</div><div><b>B</b> Does not subtract implicit costs. <span class="tag">Omitted item</span></div><div><b>C</b> Subtracts implicit costs from both. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>2. A perfectly competitive firm maximizes profit by producing where:</p><ol><li>price equals average total cost.</li><li>marginal revenue equals marginal cost.</li><li>marginal cost is at its minimum.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> That is the long-run zero-profit condition, not the output rule. <span class="tag">Concept confusion</span></div><div><b>B</b> Correct. For a price taker, P = MR = MC at the optimum.</div><div><b>C</b> Minimum MC is not the profit rule. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>3. In the short run a competitive firm has P = $7, AVC = $8 and ATC = $11. It should:</p><ol><li>produce, since fixed costs are sunk.</li><li>shut down, since price is below AVC.</li><li>produce until ATC falls to $7.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Fixed costs are sunk, but price does not cover variable costs. <span class="tag">Wrong cost comparison</span></div><div><b>B</b> Correct. P < AVC: each unit loses money before fixed costs.</div><div><b>C</b> Not a decision rule. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>4. Which structure features few sellers whose pricing decisions depend on rivals' reactions?</p><ol><li>Monopolistic competition</li><li>Perfect competition</li><li>Oligopoly</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Many sellers, so no strategic interdependence. <span class="tag">Concept confusion</span></div><div><b>B</b> Price takers; no interdependence. <span class="tag">Concept confusion</span></div><div><b>C</b> Correct. Few large firms, so each watches the others.</div></div></details></div>
+<div class="q"><p>5. Compared with a perfectly competitive industry with the same demand and costs, a monopoly most likely produces:</p><ol><li>a lower quantity at a higher price.</li><li>a higher quantity at a higher price.</li><li>the same quantity at a higher price.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. MR below price pushes output below the competitive level.</div><div><b>B</b> Output rises only if costs fall. <span class="tag">Direction error</span></div><div><b>C</b> The MR = MC rule gives a different quantity. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>6. A market has three firms with shares of 50%, 30% and 20%. The HHI is:</p><ol><li>3,800</li><li>10,000</li><li>100</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 2,500 + 900 + 400 = 3,800.</div><div><b>B</b> That is a monopoly. <span class="tag">Concept confusion</span></div><div><b>C</b> Sums the shares without squaring. <span class="tag">Omitted step</span></div></div></details></div>
+
+<p class="end">Next in Economics: business cycles.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

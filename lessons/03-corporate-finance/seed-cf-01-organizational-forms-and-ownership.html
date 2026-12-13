@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Lesson 1: Organizational forms, issuer features and ownership</title>
+<meta name="claude:search" content="A CFA Level 1 Corporate Issuers lesson on organizational forms, taxation, public versus private companies and agency problems, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Corporate Issuers · Lesson 1 · 4 concepts · ~25 min</p>
+<h1>Organizational forms, issuer features and ownership</h1>
+<p class="lead">One café, five ways to set it up. How legal form changes liability and tax, what changes when a company goes public, and where owners and managers disagree.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>LLC</td><td>Limited liability company</td><td>Owners' liability limited to what they invested; profit passes through to owners</td></tr><tr><td>GP / LP</td><td>General partner / limited partner</td><td>GP runs the business with unlimited liability; LP invests with liability limited to the investment</td></tr><tr><td>IPO</td><td>Initial public offering</td><td>First sale of a company's shares to the public</td></tr><tr><td>ESG</td><td>Environmental, social and governance</td><td>Non-financial factors some investors weigh</td></tr><tr><td>$k</td><td>Thousands of dollars</td><td>Unit for the numbers in this lesson</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>A business owner has unlimited personal liability for the firm's debts. Which organizational form is that?</li><li>A corporation earns $100k and pays it all out as a dividend. Is the owner taxed once or twice?</li><li>Who bears the cost when a manager spends company money on perks: shareholders or the manager?</li></ol></div>
+
+<nav class="toc"><a href="#c1">1. Organizational forms</a><a href="#c2">2. Taxation</a><a href="#c3">3. Public vs private</a><a href="#c4">4. Agency problems</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 4</p>
+<h2>Organizational forms: who owns, who is liable, how it is taxed</h2>
+<p class="def"><b>Definition.</b> An <b>organizational form</b> is the legal structure of a business. It sets who owns it, how much the owners can lose, how profits are taxed and how easily ownership can be sold.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Five ways to rent the same shop: sign alone (you're on the hook for everything), sign with a partner, sign as a silent investor, sign through a protective shell company, or form a company that signs for you.</p></div>
+
+<p>The forms differ along one trade-off: simplicity versus protection and access to capital. Owners who accept unlimited liability get a simple, cheap structure. The more a form shields owners and lets shares be sold freely, the more regulation, disclosure and tax complexity it carries.</p>
+
+<h3>Step by step: the five forms</h3>
+<div class="scroll"><table>
+<thead><tr><th>Form</th><th>Owner liability</th><th>Taxation</th><th>Raising capital / transfer</th></tr></thead>
+<tbody>
+<tr><td>Sole proprietorship</td><td>Unlimited (personal assets at risk)</td><td>Profit taxed to owner</td><td>Hard; owner's own funds and loans</td></tr>
+<tr><td>General partnership</td><td>Unlimited, shared among partners</td><td>Pass-through to partners</td><td>Limited; partners' funds</td></tr>
+<tr><td>Limited partnership</td><td>GP unlimited; LPs limited to their investment</td><td>Pass-through</td><td>Easier; LPs supply capital passively</td></tr>
+<tr><td>Limited liability company (LLC)</td><td>Limited to investment</td><td>Usually pass-through</td><td>Moderate; transfer restricted</td></tr>
+<tr><td>Corporation</td><td>Limited to investment</td><td>Company taxed, then dividends taxed (double)</td><td>Easiest; shares transferable</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>A limited partner who takes part in running the business can lose the liability shield. "Limited" liability is about owners' losses, not about being small.</p></div>
+<div class="check"><p><b>Check.</b> Which form gives owners limited liability and allows shares to be freely transferred?</p><ol><li>General partnership</li><li>Limited liability company</li><li>Corporation</li></ol><details><summary>Show answer</summary><div><b>C.</b> LLC interests usually have transfer restrictions. A general partnership has unlimited liability.</div></details></div>
+</section>
+
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 4</p>
+<h2>Taxation: pass-through vs double taxation</h2>
+<p class="def"><b>Definition.</b> In a <b>pass-through</b> form (partnership, most LLCs) profit is taxed once, on the owners' returns. A <b>corporation</b> pays tax on its profit, and shareholders pay tax again on dividends: <b>double taxation</b>.</p>
+<div class="eq">\[\text{After-tax to owner} = \text{Profit} \times (1-t_c) \times (1-t_d)\]<small>t_c corporate tax rate · t_d tax rate on dividends (corporation case)</small></div>
+<div class="analogy"><h4>Analogy</h4><p>A toll road versus a toll road with a second booth at the exit: the same money is charged at a second point.</p></div>
+
+<p>Corporate tax is paid before anything reaches shareholders, and the dividend is then taxed as the shareholder's income. A pass-through entity never pays at the company level, so the same profit can leave more in the owner's pocket. The comparison depends on rates, and corporations can retain earnings instead of paying dividends.</p>
+
+<h3>Step by step: $100k of profit, illustrative rates: corporate 25%, dividend 20%, owner income tax 30%</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Step</th><th>Corporation</th><th>Pass-through (LLC)</th></tr></thead>
+<tbody>
+<tr><td>Profit</td><td>100</td><td>100</td></tr>
+<tr><td>Company-level tax (25%)</td><td>−25</td><td>0</td></tr>
+<tr><td>Distribution</td><td>75</td><td>100</td></tr>
+<tr><td>Owner-level tax (20% on dividend / 30% on income)</td><td>−15</td><td>−30</td></tr>
+<tr class="tot"><td><b>Left with owner</b></td><td><b>60</b></td><td><b>70</b></td></tr>
+</tbody></table></div><div class="wf"><div><span>Profit</span><i><em class="t" style="left:0.0%;width:100.0%"></em></i><b>100</b></div><div><span>Corporate tax</span><i><em class="m" style="left:75.0%;width:25.0%"></em></i><b>−25</b></div><div><span>Dividend tax</span><i><em class="m" style="left:60.0%;width:15.0%"></em></i><b>−15</b></div><div><span>Owner keeps</span><i><em class="t" style="left:0.0%;width:60.0%"></em></i><b>60</b></div></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Double taxation applies to corporations only when profit is paid out as dividends. Pass-through owners are taxed on their share of profit even if no cash is distributed.</p></div>
+<div class="check"><p><b>Check.</b> A corporation earns $200k, pays 25% corporate tax and distributes the rest as a dividend taxed at 20%. After all taxes the shareholder keeps:</p><ol><li>$120k</li><li>$150k</li><li>$160k</li></ol><details><summary>Show answer</summary><div><b>A.</b> 200 × 0.75 = 150; 150 × 0.80 = 120. B stops after the corporate tax. C applies 20% to the pre-tax profit.</div></details></div>
+</section>
+
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 4</p>
+<h2>Public vs private companies</h2>
+<p class="def"><b>Definition.</b> A <b>public company</b> has shares that trade on an exchange and must meet regulatory and disclosure rules. A <b>private company</b> has shares held by a small group, with no public market and far less required disclosure.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>A public company is a glass house: anyone can look in and buy a window. A private company is a house with the curtains drawn: fewer neighbours, more privacy, harder to sell a room.</p></div>
+
+<p>Going public trades privacy for capital and liquidity. The company can raise large sums from many investors and owners can sell shares easily, but it pays for audits and reporting and answers to a wider group. Private firms avoid those costs but find financing and exit harder.</p>
+
+<h3>Step by step: comparison</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Public</th><th>Private</th></tr></thead>
+<tbody>
+<tr><td>Raising capital</td><td>Large amounts through the market (IPO, follow-on offerings)</td><td>Smaller; from owners, private investors, lenders</td></tr>
+<tr><td>Liquidity of ownership</td><td>High; shares trade daily</td><td>Low; sale needs a buyer</td></tr>
+<tr><td>Disclosure and regulation</td><td>Extensive; audited, regular filings</td><td>Minimal</td></tr>
+<tr><td>Price information</td><td>Continuous market price</td><td>No observable price; valuation by estimate</td></tr>
+<tr><td>Costs of reporting</td><td>High</td><td>Low</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Going public does not mean the founders sell everything. An initial public offering (IPO) is the first sale of shares to the public.</p></div>
+<div class="check"><p><b>Check.</b> Compared with a private company, a public company most likely has:</p><ol><li>lower disclosure requirements.</li><li>greater liquidity of ownership.</li><li>a less observable share price.</li></ol><details><summary>Show answer</summary><div><b>B.</b> Trading on an exchange makes ownership liquid. A and C describe private companies.</div></details></div>
+</section>
+
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 4</p>
+<h2>Agency problems and stakeholder conflicts</h2>
+<p class="def"><b>Definition.</b> An <b>agency relationship</b> exists when a principal (owner) hires an agent (manager) to act for them. An <b>agency problem</b> arises when the agent's interests differ from the principal's. <b>Agency costs</b> include monitoring, bonding and the loss that remains.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Hiring a house-sitter. They may be diligent or lazy; you can install cameras (monitoring), ask them to post a deposit (bonding), and still lose something when they slip (residual loss).</p></div>
+
+<p>Owners cannot watch everything, and managers may prefer perks, size or a quiet life over profit. Several groups with different claims also pull in different directions. Shareholders want upside and may like risk; creditors are paid a fixed amount and prefer safety. Governance (an independent board, aligned pay, disclosure) exists to narrow these gaps.</p>
+
+<h3>Step by step: common conflicts</h3>
+<div class="scroll"><table>
+<thead><tr><th>Conflict</th><th>What goes wrong</th><th>Typical remedy</th></tr></thead>
+<tbody>
+<tr><td>Shareholders vs managers</td><td>Perks, empire-building, short-term focus</td><td>Board oversight; pay tied to shareholder value; disclosure</td></tr>
+<tr><td>Shareholders vs creditors</td><td>Shareholders push for riskier projects or large dividends; creditors bear the downside</td><td>Covenants in debt contracts</td></tr>
+<tr><td>Controlling vs minority shareholders</td><td>Controlling holders extract private benefits</td><td>Minority protections; independent directors</td></tr>
+</tbody></table></div><p>Environmental, social and governance (ESG) factors are non-financial matters (for example, environmental impact, labour practices, board quality) that some investors and stakeholders weigh alongside financial results. Governance is the one that most directly addresses agency conflicts.</p>
+
+<div class="trap"><h4>Exam trap</h4><p>Agency costs are borne by the owners (principals), not the manager. A manager paid a fixed salary with no performance link has little reason to maximize shareholder value.</p></div>
+<div class="check"><p><b>Check.</b> Debt covenants are most likely designed to reduce conflicts between:</p><ol><li>managers and employees.</li><li>shareholders and creditors.</li><li>minority and controlling shareholders.</li></ol><details><summary>Show answer</summary><div><b>B.</b> Covenants restrict actions, such as extra borrowing or large dividends, that shift risk from shareholders to creditors.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>Unlimited liability: sole proprietors and general partners. Limited: limited partners, LLC members, shareholders.</li><li>Pass-through = taxed once at owner level; corporation = double taxation on distributed profit.</li><li>Public: capital and liquidity, but heavy disclosure. Private: privacy, but limited financing and exit.</li><li>Agency problem = agent's interests differ from the principal's; agency costs hit owners. Debt covenants address shareholder-creditor conflict.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. An investor in a limited partnership wants to avoid personal liability beyond the amount invested. The investor should be a:</p><ol><li>general partner.</li><li>limited partner.</li><li>sole proprietor.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> A general partner has unlimited liability. <span class="tag">Definition swap</span></div><div><b>B</b> Correct. Limited partners' losses are capped at their investment.</div><div><b>C</b> A sole proprietor is personally liable for all debts. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>2. Which form is most likely to face taxation at both the company level and the owner level on distributed profit?</p><ol><li>General partnership</li><li>Limited liability company (pass-through)</li><li>Corporation</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Pass-through; taxed at owner level only. <span class="tag">Concept confusion</span></div><div><b>B</b> Pass-through; taxed at owner level only. <span class="tag">Concept confusion</span></div><div><b>C</b> Correct. Corporate tax, then tax on dividends.</div></div></details></div>
+<div class="q"><p>3. A corporation earns $300k of profit, pays 20% corporate tax and distributes the remainder as a dividend taxed at 15%. The shareholder's after-tax amount is closest to:</p><ol><li>$204k</li><li>$240k</li><li>$255k</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 300 × 0.80 = 240; 240 × 0.85 = 204.</div><div><b>B</b> Stops after the corporate tax. <span class="tag">Omitted step</span></div><div><b>C</b> Applies only the 15% dividend tax to the full profit (300 × 0.85). <span class="tag">Omitted step</span></div></div></details></div>
+<div class="q"><p>4. Which statement about a private company is most likely correct?</p><ol><li>Its shares trade continuously on an exchange.</li><li>It faces less mandatory disclosure than a public company.</li><li>It can raise large amounts easily through an IPO.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> That describes a public company. <span class="tag">Concept confusion</span></div><div><b>B</b> Correct.</div><div><b>C</b> An IPO makes it public. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>5. Which is most likely an agency cost borne by shareholders?</p><ol><li>Auditing and monitoring of management.</li><li>The corporate tax on profits.</li><li>Dividends paid to preferred shareholders.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Monitoring, bonding and residual loss are agency costs.</div><div><b>B</b> A tax cost, not an agency cost. <span class="tag">Concept confusion</span></div><div><b>C</b> A financing cost. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>6. A company's shareholders favour a risky new project with a big upside, while its bondholders object. This most likely illustrates a conflict between:</p><ol><li>shareholders and managers.</li><li>shareholders and creditors.</li><li>controlling and minority shareholders.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> The manager is not the issue here. <span class="tag">Misread stem</span></div><div><b>B</b> Correct. Creditors receive a fixed claim and bear the downside.</div><div><b>C</b> Both groups are shareholders in that case; the stem names bondholders. <span class="tag">Misread stem</span></div></div></details></div>
+
+<p class="end">Next in Corporate Issuers: the corporate governance and ESG module.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

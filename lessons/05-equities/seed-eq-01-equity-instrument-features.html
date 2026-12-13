@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Lesson 1: Equity instrument features</title>
+<meta name="claude:search" content="A CFA Level 1 Equity lesson on common and preferred shares, voting rights, foreign equity investment and book versus market value, with worked examples and mistake-tagged questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Equity Investments · Lesson 1 · 4 concepts · ~25 min</p>
+<h1>Equity instrument features</h1>
+<p class="lead">Common and preferred shares, how votes can be pooled, how to reach foreign markets, and why book value and market value differ.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>ADR / GDR</td><td>American / global depositary receipt</td><td>A certificate traded locally that represents shares of a foreign company</td></tr><tr><td>ETF</td><td>Exchange-traded fund</td><td>A fund whose shares trade on an exchange like a stock</td></tr><tr><td>BVPS</td><td>Book value per share</td><td>Book value of common equity divided by shares outstanding</td></tr><tr><td>P/B</td><td>Price-to-book ratio</td><td>Market price per share divided by book value per share</td></tr><tr><td>ROE</td><td>Return on equity</td><td>Net income divided by average book value of equity</td></tr><tr><td>NI</td><td>Net income</td><td>Profit for the period</td></tr><tr><td>$</td><td>US dollars</td><td>Currency unit</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>A company misses its preferred dividend this year. Does it still owe it later?</li><li>A shareholder holds 100 shares and three directors are to be elected. How many votes can they put on one candidate under cumulative voting?</li><li>A company's shares trade at $10 but book value is $4 per share. Is something wrong?</li></ol></div>
+
+<nav class="toc"><a href="#c1">1. Common vs preferred</a><a href="#c2">2. Voting rights</a><a href="#c3">3. Foreign equity</a><a href="#c4">4. Book vs market value</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 4</p>
+<h2>Common vs preferred shares</h2>
+<p class="def"><b>Definition.</b> <b>Common shares</b> are the residual claim: they carry voting rights and share in profits through dividends and price changes. <b>Preferred shares</b> usually pay a fixed dividend, rank ahead of common for dividends and in liquidation, and typically have no or limited voting rights.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Common: you own the restaurant and keep whatever is left after everyone is paid. Preferred: you lent money for a fixed monthly payment and get served first when the money runs short, but you do not share in a bumper year.</p></div>
+
+<p>Preferred sits between debt and common equity. It is paid before common but after debt, so it gets a steadier payout and less upside. The features below decide who benefits when things go well or badly.</p>
+
+<h3>Step by step: preferred share features</h3>
+<div class="scroll"><table>
+<thead><tr><th>Feature</th><th>What it does</th><th>Favours</th></tr></thead>
+<tbody>
+<tr><td>Cumulative</td><td>Missed dividends accumulate and must be paid before common dividends resume</td><td>Preferred holder</td></tr>
+<tr><td>Non-cumulative</td><td>Missed dividends are lost</td><td>Issuer</td></tr>
+<tr><td>Participating</td><td>Shares in extra profits above the fixed dividend</td><td>Preferred holder</td></tr>
+<tr><td>Convertible</td><td>Can be exchanged for common shares</td><td>Preferred holder</td></tr>
+<tr><td>Callable</td><td>Issuer may buy it back at a set price</td><td>Issuer</td></tr>
+</tbody></table></div><ol class="walk"><li>A cumulative preferred pays $5 a year. It misses two years.</li><li>Arrears: 2 × $5 = <b>$10</b>, plus the current $5 = <b>$15</b> must be paid before any common dividend.</li><li>A convertible preferred converts into 4 common shares. With common at $30 its conversion value is 4 × 30 = <b>$120</b>.</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>"Preferred" does not mean senior to debt. Debt is paid first; preferred stands ahead of common only.</p></div>
+<div class="check"><p><b>Check.</b> A cumulative preferred share with a $4 annual dividend skipped the last year. Before common shareholders get any dividend this year, the company must pay the preferred holders:</p><ol><li>$4</li><li>$8</li><li>$0</li></ol><details><summary>Show answer</summary><div><b>B.</b> Arrears of $4 plus the current $4 = $8. A is only the current dividend. C applies to non-cumulative shares.</div></details></div>
+</section>
+
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 4</p>
+<h2>Voting rights: statutory vs cumulative</h2>
+<p class="def"><b>Definition.</b> Under <b>statutory voting</b> each share gets one vote per open seat, and the votes for one seat cannot be pooled with another. Under <b>cumulative voting</b> a shareholder can pool all their votes across the seats and put them on one candidate.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Statutory: three ballots, one vote per seat, each ballot counted alone. Cumulative: three tokens to spend however you like, all on one candidate if you want.</p></div>
+
+<p>Pooling gives a minority holder a realistic chance of winning one seat, which statutory voting does not. That is why cumulative voting is described as protecting minority shareholders.</p>
+
+<h3>Step by step: three board seats, 100 shares</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th></th><th>Statutory</th><th>Cumulative</th></tr></thead>
+<tbody>
+<tr><td>Votes per shareholder</td><td>100 per seat, 3 separate seats</td><td>100 × 3 = <b>300</b> to place freely</td></tr>
+<tr><td>Max on one candidate</td><td>100</td><td><b>300</b></td></tr>
+<tr><td>Effect on minority holders</td><td>Majority can win every seat</td><td>Minority can concentrate to win a seat</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Cumulative voting favours minority holders. Do not mix it up with the proxy vote (voting by delegating someone else).</p></div>
+<div class="check"><p><b>Check.</b> A shareholder with 200 shares under cumulative voting, with 4 directors to be elected, can cast a maximum of how many votes for one candidate?</p><ol><li>200</li><li>800</li><li>50</li></ol><details><summary>Show answer</summary><div><b>B.</b> 200 shares × 4 seats = 800 pooled votes. A is the statutory limit. C divides instead of multiplying.</div></details></div>
+</section>
+
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 4</p>
+<h2>Ways to invest in foreign equity</h2>
+<p class="def"><b>Definition.</b> An investor can buy foreign shares <b>directly</b> on the foreign exchange, through <b>depositary receipts</b> (American or global depositary receipts, ADRs or GDRs) that trade in the investor's own market, or through an <b>exchange-traded fund (ETF)</b> holding a basket of foreign shares.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Direct: shopping in a foreign market yourself. Depositary receipt: buying the same item from a local store that imported it. ETF: buying a ready-made basket.</p></div>
+
+<p>The routes trade off access, cost and risk. Direct purchase needs foreign accounts, currency exchange and local rules. A depositary receipt is bought in local currency and settles locally, and an ETF adds instant diversification. Currency risk can remain in all of them because the underlying shares are priced abroad.</p>
+
+<h3>Step by step: comparison</h3>
+<div class="scroll"><table>
+<thead><tr><th>Route</th><th>Where it trades</th><th>Main advantage</th><th>Watch for</th></tr></thead>
+<tbody>
+<tr><td>Direct</td><td>Foreign exchange, foreign currency</td><td>Own the actual shares</td><td>Foreign settlement, currency, local rules</td></tr>
+<tr><td>Depositary receipt (ADR / GDR)</td><td>Home or global exchange</td><td>Local trading and settlement</td><td>Fees; not all companies offer them</td></tr>
+<tr><td>ETF</td><td>Home exchange</td><td>Diversified basket in one trade</td><td>Fund fees; tracking error</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>A depositary receipt is a security that represents shares, not the shares themselves. Dividends are still earned in the foreign currency and converted.</p></div>
+<div class="check"><p><b>Check.</b> An investor wants exposure to a foreign company, trading in their own market and currency. The most direct choice is a:</p><ol><li>depositary receipt.</li><li>direct foreign purchase.</li><li>private placement.</li></ol><details><summary>Show answer</summary><div><b>A.</b> Depositary receipts trade locally and represent the foreign shares. B requires a foreign exchange.</div></details></div>
+</section>
+
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 4</p>
+<h2>Book value vs market value; ROE vs cost of equity</h2>
+<p class="def"><b>Definition.</b> <b>Book value of equity</b> is assets minus liabilities from the balance sheet. <b>Market value of equity</b> is shares outstanding times price. <b>Return on equity (ROE)</b> is the return the firm earns on book equity; the <b>cost of equity</b> is the return shareholders require.</p>
+<div class="eq">\[\text{ROE} = \frac{\text{Net income}}{\text{Average book value of equity}}\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Book value is the price paid for the building when it was built. Market value is what buyers will pay today, which includes the earning power the books do not show.</p></div>
+
+<p>Book value looks backward at accounting costs; market value looks forward at expected earnings. When ROE is above the cost of equity, the firm earns more than shareholders require, so the market values the equity above book (P/B above 1). When ROE falls below it, P/B tends to fall below 1.</p>
+
+<h3>Step by step: one company, $ millions</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Item</th><th>Calculation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Book equity</td><td>Assets 1,000 − liabilities 600</td><td><b>400</b></td></tr>
+<tr><td>Book value per share (BVPS)</td><td>400 / 100 shares</td><td><b>$4.00</b></td></tr>
+<tr><td>Market value</td><td>100 shares × $10</td><td><b>1,000</b></td></tr>
+<tr><td>P/B</td><td>10 / 4</td><td><b>2.5</b></td></tr>
+<tr><td>ROE</td><td>NI 60 / average equity (400 + 440)/2 = 420</td><td><b>14.3%</b></td></tr>
+</tbody></table></div><ol class="walk"><li>Cost of equity assumed 10%.</li><li>ROE 14.3% &gt; 10%: the firm earns more than shareholders require, consistent with P/B 2.5 &gt; 1.</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>ROE uses book value in the denominator, not market value. A high P/B on its own does not mean ROE is high.</p></div>
+<div class="check"><p><b>Check.</b> Total assets are $900m, total liabilities are $540m and 90m shares are outstanding. Book value per share is:</p><ol><li>$4.00</li><li>$10.00</li><li>$6.00</li></ol><details><summary>Show answer</summary><div><b>A.</b> Book equity = 900 − 540 = 360; 360 / 90 = $4.00. B uses assets; C uses liabilities / shares.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>Common = residual claim with votes. Preferred = fixed dividend, ahead of common, behind debt.</li><li>Cumulative preferred accumulates missed dividends; non-cumulative loses them.</li><li>Cumulative voting pools votes (shares × seats) and protects minority holders.</li><li>Foreign equity: direct, depositary receipts, ETFs.</li><li>Book equity = assets − liabilities. ROE = NI / average equity. ROE above cost of equity supports P/B above 1.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. Preferred shares are most likely to differ from common shares in that they:</p><ol><li>carry unlimited voting rights.</li><li>typically pay a fixed dividend and rank ahead of common.</li><li>rank ahead of debt in liquidation.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Preferred usually has limited or no votes. <span class="tag">Definition swap</span></div><div><b>B</b> Correct.</div><div><b>C</b> Debt is paid before preferred. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>2. A non-cumulative preferred share misses its dividend this year. What does the holder most likely receive in a later year?</p><ol><li>The missed dividend, in arrears.</li><li>Only the regular dividend; the missed one is lost.</li><li>A conversion into common stock.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> That is cumulative. <span class="tag">Definition swap</span></div><div><b>B</b> Correct. Non-cumulative means no catch-up.</div><div><b>C</b> Unrelated feature. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>3. A cumulative preferred pays $3 a year and has skipped two years. Before common dividends can resume, the company owes the preferred holders:</p><ol><li>$3</li><li>$6</li><li>$9</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Only the current dividend. <span class="tag">Omitted item</span></div><div><b>B</b> Arrears only. <span class="tag">Omitted item</span></div><div><b>C</b> Correct. 2 × $3 arrears + $3 current = $9.</div></div></details></div>
+<div class="q"><p>4. With 5 board seats and 300 shares, a shareholder under cumulative voting can place at most how many votes on one candidate?</p><ol><li>300</li><li>1,500</li><li>60</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> The statutory limit. <span class="tag">Definition swap</span></div><div><b>B</b> Correct. 300 × 5 = 1,500.</div><div><b>C</b> Divides instead of multiplies. <span class="tag">Sign error</span></div></div></details></div>
+<div class="q"><p>5. A convertible preferred converts into 5 common shares. Common trades at $22. The conversion value is:</p><ol><li>$110</li><li>$22</li><li>$27</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 5 × $22 = $110.</div><div><b>B</b> One share's price. <span class="tag">Omitted item</span></div><div><b>C</b> Adds instead of multiplying. <span class="tag">Sign error</span></div></div></details></div>
+<div class="q"><p>6. Net income is $48m. Book equity was $380m at the start of the year and $420m at the end. ROE is closest to:</p><ol><li>12.0%</li><li>12.6%</li><li>11.4%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 48 / 400 = 12.0% (average equity 400).</div><div><b>B</b> Uses beginning equity: 48/380. <span class="tag">Wrong denominator</span></div><div><b>C</b> Uses ending equity: 48/420. <span class="tag">Wrong denominator</span></div></div></details></div>
+
+<p class="end">Next in Equities: how equity markets work.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

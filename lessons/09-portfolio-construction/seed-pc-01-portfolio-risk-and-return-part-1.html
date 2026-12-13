@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Lesson 1: Portfolio risk and return: part I</title>
+<meta name="claude:search" content="A CFA Level 1 Portfolio Management lesson on expected return, variance, correlation, two-asset diversification and the Sharpe ratio, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Portfolio Management · Lesson 1 · 4 concepts · ~25 min</p>
+<h1>Portfolio risk and return: part I</h1>
+<p class="lead">Two assets, one portfolio. How expected return and risk are measured, why combining assets lowers risk, and how to compare portfolios on return per unit of risk.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>E(R)</td><td>Expected return</td><td>Probability-weighted average of possible returns</td></tr><tr><td>σ</td><td>Standard deviation</td><td>Square root of variance; the usual measure of total risk</td></tr><tr><td>σ²</td><td>Variance</td><td>Probability-weighted average of squared deviations from the expected return</td></tr><tr><td>ρ</td><td>Correlation coefficient</td><td>Strength and direction of co-movement, from −1 to +1</td></tr><tr><td>Cov</td><td>Covariance</td><td>Measure of how two returns move together</td></tr><tr><td>w</td><td>Portfolio weight</td><td>Share of the portfolio value in an asset</td></tr><tr><td>R_f</td><td>Risk-free rate</td><td>Return on an asset with no risk</td></tr><tr><td>Sharpe ratio</td><td>(Portfolio return − risk-free rate) / σ</td><td>Excess return per unit of total risk</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>Two assets are mixed 60/40. Is the portfolio's risk the weighted average of the two assets' risks?</li><li>What happens to portfolio risk if two assets are perfectly negatively correlated?</li><li>Does adding a second asset with lower return ever improve a portfolio's return per unit of risk?</li></ol></div>
+
+<nav class="toc"><a href="#c1">1. One asset</a><a href="#c2">2. Return and correlation</a><a href="#c3">3. Portfolio risk</a><a href="#c4">4. Sharpe ratio</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 4</p>
+<h2>Expected return and risk of one asset</h2>
+<p class="def"><b>Definition.</b> The <b>expected return</b> E(R) is the probability-weighted average of the possible returns. <b>Variance</b> (σ²) is the probability-weighted average of squared deviations from E(R); <b>standard deviation</b> (σ) is its square root and is in the same units as returns.</p>
+<div class="eq">\[\text{E}(R) = \sum_{i} p_i R_i \qquad \sigma^2 = \sum_{i} p_i\,[R_i - \text{E}(R)]^2\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Expected return is the centre of the dart board; standard deviation is how widely the darts land around it.</p></div>
+
+<p>Squared deviations make losses and gains both count as risk and penalise large misses heavily. Taking the square root puts the measure back into percentage points so it can be compared with the return itself.</p>
+
+<h3>Step by step: Nova stock, three scenarios (%)</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Scenario</th><th>Probability</th><th>Return</th><th>p × R</th><th>p × (R − 9.5)²</th></tr></thead>
+<tbody>
+<tr><td>Boom</td><td>0.30</td><td>25</td><td>7.50</td><td>72.08</td></tr>
+<tr><td>Normal</td><td>0.50</td><td>10</td><td>5.00</td><td>0.13</td></tr>
+<tr><td>Bust</td><td>0.20</td><td>−15</td><td>−3.00</td><td>120.05</td></tr>
+<tr class="tot"><td>Total</td><td>1.00</td><td></td><td><b>E(R) = 9.5</b></td><td><b>σ² = 192.25</b></td></tr>
+</tbody></table></div><ol class="walk"><li>\(\sigma = \sqrt{192.25} = 13.87\%\).</li><li>Reading: an average year gives about 9.5%, give or take about 14 points.</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>Variance is in squared percentage points. Report standard deviation when comparing with a return.</p></div>
+<div class="check"><p><b>Check.</b> Scenarios: 50% chance of +12% and 50% chance of −4%. The expected return is:</p><ol><li>8.0%</li><li>4.0%</li><li>2.0%</li></ol><details><summary>Show answer</summary><div><b>B.</b> 0.5 × 12 + 0.5 × (−4) = 6 − 2 = 4.0%. A ignores the loss; C subtracts incorrectly.</div></details></div>
+</section>
+
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 4</p>
+<h2>Portfolio expected return, covariance and correlation</h2>
+<p class="def"><b>Definition.</b> A portfolio's expected return is the <b>weighted average</b> of the asset expected returns. <b>Covariance</b> measures how two returns move together; <b>correlation</b> scales covariance to between −1 and +1 so the strength of the relationship is easy to read.</p>
+<div class="eq">\[\text{E}(R_p) = \sum_i w_i\,\text{E}(R_i) \qquad \rho_{12} = \frac{\text{Cov}(R_1,R_2)}{\sigma_1\,\sigma_2}\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Return is a plain blend, like mixing coffee beans. Risk is not: it depends on whether the beans react to the weather in the same way.</p></div>
+
+<p>Returns add linearly because the portfolio's gain is the sum of its parts. Risk does not, because a loss in one asset can be offset by a gain in another when they do not move together. Covariance and correlation capture that co-movement, and it drives the next concept.</p>
+
+<h3>Step by step: Asset A: E(R) 10%, σ 20%. Asset B: E(R) 6%, σ 10%. Weights 60% / 40%. ρ = 0.3</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Item</th><th>Calculation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Portfolio expected return</td><td>0.6 × 10 + 0.4 × 6</td><td><b>8.4%</b></td></tr>
+<tr><td>Covariance</td><td>\(\rho\,\sigma_A\sigma_B = 0.3 \times 20 \times 10\)</td><td><b>60</b> (in %²)</td></tr>
+<tr><td>Correlation</td><td>Given</td><td><b>0.3</b></td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Expected return of a portfolio is the weighted average. Do not average standard deviations the same way.</p></div>
+<div class="check"><p><b>Check.</b> A portfolio has 70% in an asset with E(R) = 8% and 30% in one with E(R) = 12%. The portfolio's expected return is:</p><ol><li>9.2%</li><li>10.0%</li><li>10.8%</li></ol><details><summary>Show answer</summary><div><b>A.</b> 0.7 × 8 + 0.3 × 12 = 5.6 + 3.6 = 9.2%. B is the simple average; C reverses the weights.</div></details></div>
+</section>
+
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 4</p>
+<h2>Two-asset portfolio risk and diversification</h2>
+<p class="def"><b>Definition.</b> Portfolio variance depends on the weights, each asset's standard deviation and their <b>correlation</b>. When correlation is below +1, portfolio risk is lower than the weighted average of the asset risks: this is <b>diversification</b>.</p>
+<div class="eq">\[\sigma_p^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2\,w_A w_B\,\rho_{AB}\,\sigma_A\sigma_B\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Two umbrellas and a sunhat. When one fails, the other covers; the lower the correlation, the less often both fail together.</p></div>
+
+<p>The last term is the extra risk (or relief) from how the two assets move together. At ρ = +1 it is largest and risk is just the weighted average. As ρ falls the term shrinks, and at ρ = −1 risk can be reduced a lot, even to zero with the right weights. Diversification removes risk without giving up expected return.</p>
+
+<h3>Step by step: 60% A (σ 20%) and 40% B (σ 10%)</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Correlation (ρ)</th><th>Portfolio σ</th><th>Compared with weighted average (16.0%)</th></tr></thead>
+<tbody>
+<tr><td>+1.0</td><td><b>16.00%</b></td><td>No benefit</td></tr>
+<tr><td>+0.3</td><td><b>13.74%</b></td><td>Lower</td></tr>
+<tr><td>0.0</td><td><b>12.65%</b></td><td>Lower</td></tr>
+<tr><td>−1.0</td><td><b>8.00%</b></td><td>Much lower</td></tr>
+</tbody></table></div><figure><svg viewBox="0 0 680 184" role="img" aria-label="Portfolio standard deviation by correlation"><text x="0" y="35" class="lab">ρ = +1.0</text><rect x="200.0" y="16" width="380.0" height="28" fill="var(--s2)" rx="3"/><text x="588.0" y="35" class="val">16.00%</text><text x="0" y="75" class="lab">ρ = +0.3</text><rect x="200.0" y="56" width="326.3" height="28" fill="var(--clay)" rx="3"/><text x="534.3" y="75" class="val">13.74%</text><text x="0" y="115" class="lab">ρ = 0.0</text><rect x="200.0" y="96" width="300.4" height="28" fill="var(--s2)" rx="3"/><text x="508.4" y="115" class="val">12.65%</text><text x="0" y="155" class="lab">ρ = −1.0</text><rect x="200.0" y="136" width="190.0" height="28" fill="var(--s2)" rx="3"/><text x="398.0" y="155" class="val">8.00%</text><line x1="200.0" y1="8" x2="200.0" y2="176" class="grid"/></svg><figcaption>Figure 1. Same assets, same weights. Risk falls steadily as correlation falls, with no change in expected return (8.4%).</figcaption></figure><ol class="walk"><li>At \(\rho = 0.3\): \((0.6)^2(0.2)^2 + (0.4)^2(0.1)^2 + 2(0.6)(0.4)(0.3)(0.2)(0.1) = 0.0144+0.0016+0.00288 = 0.01888\).</li><li>\(\sigma_p = \sqrt{0.01888} = 13.74\%\), below 16%.</li></ol>
+
+<div class="trap"><h4>Exam trap</h4><p>At ρ = +1 there is no diversification benefit; the portfolio standard deviation is exactly the weighted average. For ρ below +1 it is lower.</p></div>
+<div class="check"><p><b>Check.</b> Two assets have σ of 20% and 10% and weights of 60% and 40%. If their correlation is +1, the portfolio standard deviation is:</p><ol><li>16.0%</li><li>14.0%</li><li>12.0%</li></ol><details><summary>Show answer</summary><div><b>A.</b> At ρ = 1: 0.6 × 20 + 0.4 × 10 = 16%. B and C are not consistent with ρ = 1.</div></details></div>
+</section>
+
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 4</p>
+<h2>Return per unit of risk: the Sharpe ratio</h2>
+<p class="def"><b>Definition.</b> The <b>Sharpe ratio</b> measures excess return (over the risk-free rate) per unit of total risk. Higher is better. It lets different portfolios be compared on a common risk-adjusted basis.</p>
+<div class="eq">\[\text{Sharpe ratio} = \frac{\text{E}(R_p) - R_f}{\sigma_p}\]</div>
+<div class="analogy"><h4>Analogy</h4><p>Miles per gallon, but for investments: how much return you get for each unit of risk burned.</p></div>
+
+<p>A higher return alone does not mean a better investment if it comes with much more risk. Subtracting the risk-free rate leaves the reward for taking risk, and dividing by σ turns that into a reward per unit of risk. A portfolio can beat both of its components on this measure when diversification cuts risk by more than it cuts return.</p>
+
+<h3>Step by step: risk-free rate 3%</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Investment</th><th>E(R)</th><th>σ</th><th>Sharpe ratio</th></tr></thead>
+<tbody>
+<tr><td>Asset A</td><td>10.0%</td><td>20.0%</td><td>\((10-3)/20\) = <b>0.350</b></td></tr>
+<tr><td>Asset B</td><td>6.0%</td><td>10.0%</td><td>\((6-3)/10\) = <b>0.300</b></td></tr>
+<tr><td>60/40 portfolio (ρ = 0.3)</td><td>8.4%</td><td>13.74%</td><td>\((8.4-3)/13.74\) = <b>0.393</b></td></tr>
+</tbody></table></div><figure><svg viewBox="0 0 680 144" role="img" aria-label="Sharpe ratio"><text x="0" y="35" class="lab">Asset A</text><rect x="200.0" y="16" width="338.4" height="28" fill="var(--s2)" rx="3"/><text x="546.4" y="35" class="val">0.350</text><text x="0" y="75" class="lab">Asset B</text><rect x="200.0" y="56" width="290.1" height="28" fill="var(--s2)" rx="3"/><text x="498.1" y="75" class="val">0.300</text><text x="0" y="115" class="lab">60/40 portfolio</text><rect x="200.0" y="96" width="380.0" height="28" fill="var(--clay)" rx="3"/><text x="588.0" y="115" class="val">0.393</text><line x1="200.0" y1="8" x2="200.0" y2="136" class="grid"/></svg><figcaption>Figure 2. The portfolio has a higher Sharpe ratio than either asset on its own.</figcaption></figure>
+
+<div class="trap"><h4>Exam trap</h4><p>Using the return instead of the excess return, or the total standard deviation of a portfolio that is not fully diversified. Sharpe uses excess return over the risk-free rate.</p></div>
+<div class="check"><p><b>Check.</b> A portfolio has an expected return of 9%, a standard deviation of 12% and the risk-free rate is 3%. The Sharpe ratio is:</p><ol><li>0.50</li><li>0.75</li><li>0.25</li></ol><details><summary>Show answer</summary><div><b>A.</b> (9 − 3)/12 = 0.50. B divides the return by σ ignoring the risk-free rate (9/12). C is (9−3)/24.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>E(R) = sum of p × R. Variance = sum of p × (R − E(R))². Standard deviation = square root of variance.</li><li>Portfolio E(R) = weighted average. Correlation = covariance / (σ₁σ₂).</li><li>Two-asset variance has a covariance term. Risk falls as correlation falls; at ρ = +1 it is the weighted average.</li><li>Sharpe ratio = (E(R) − R_f) / σ. Higher is better.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. Scenarios: 40% chance of +20%, 60% chance of +5%. The expected return is:</p><ol><li>11.0%</li><li>12.5%</li><li>14.0%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 0.4 × 20 + 0.6 × 5 = 8 + 3 = 11%.</div><div><b>B</b> Simple average of the two returns. <span class="tag">Wrong mean</span></div><div><b>C</b> Weights reversed: 0.6 × 20 + 0.4 × 5. <span class="tag">Weights swapped</span></div></div></details></div>
+<div class="q"><p>2. A portfolio is 50% in an asset with E(R) = 6% and 50% in one with E(R) = 10%. The portfolio's expected return is:</p><ol><li>8.0%</li><li>16.0%</li><li>4.0%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 0.5 × 6 + 0.5 × 10.</div><div><b>B</b> Adds the returns instead of weighting. <span class="tag">Omitted step</span></div><div><b>C</b> Takes the difference of the returns. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>3. If two assets are perfectly negatively correlated (ρ = −1), combining them in the right proportions can:</p><ol><li>leave risk unchanged.</li><li>reduce portfolio risk to zero.</li><li>increase risk above the weighted average.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Only at ρ = +1. <span class="tag">Concept confusion</span></div><div><b>B</b> Correct. Gains in one offset losses in the other.</div><div><b>C</b> Risk is never above the weighted average for ρ ≤ 1. <span class="tag">Direction error</span></div></div></details></div>
+<div class="q"><p>4. For the same two assets and weights, the portfolio standard deviation is highest when the correlation is:</p><ol><li>−1.0</li><li>0.0</li><li>+1.0</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Lowest risk. <span class="tag">Direction error</span></div><div><b>B</b> In between. <span class="tag">Direction error</span></div><div><b>C</b> Correct. No diversification benefit.</div></div></details></div>
+<div class="q"><p>5. Assets with σ of 30% and 10%, weights 50% / 50%, correlation 0.5. Portfolio variance is closest to:</p><ol><li>0.0250</li><li>0.0325</li><li>0.0400</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Omits the covariance term: 0.0225 + 0.0025. <span class="tag">Omitted item</span></div><div><b>B</b> Correct. 0.0225 + 0.0025 + 2(0.25)(0.5)(0.30)(0.10) = 0.0325.</div><div><b>C</b> Squares the weighted-average σ (20%), which assumes ρ = +1. <span class="tag">Wrong formula</span></div></div></details></div>
+<div class="q"><p>6. A portfolio has an expected return of 11%, a standard deviation of 15% and the risk-free rate is 3%. The Sharpe ratio is closest to:</p><ol><li>0.53</li><li>0.73</li><li>0.20</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. (11 − 3)/15 = 0.533.</div><div><b>B</b> Ignores the risk-free rate: 11/15. <span class="tag">Omitted item</span></div><div><b>C</b> Divides the risk-free rate by the return. <span class="tag">Concept confusion</span></div></div></details></div>
+
+<p class="end">Next in Portfolio Management: portfolio risk and return, part II.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>

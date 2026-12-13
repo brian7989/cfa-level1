@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Lesson 1: Ethics and trust in the investment profession</title>
+<meta name="claude:search" content="A CFA Level 1 Ethics lesson on ethics versus law, the stricter-rule principle, the Code of Ethics and seven Standards, and an ethical decision framework, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Ethical and Professional Standards · Lesson 1 · 4 concepts · ~25 min</p>
+<h1>Ethics and trust in the investment profession</h1>
+<p class="lead">One analyst, a few pressures, and the rules that guide the right call: what ethics is, which rule applies when law and code differ, the structure of the Standards, and a framework for deciding.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Code</td><td>CFA Institute Code of Ethics</td><td>Six statements of ethical principles members and candidates must follow</td></tr><tr><td>Standards</td><td>Standards of Professional Conduct</td><td>Seven standards with specific rules of conduct</td></tr><tr><td>CFA Institute</td><td>CFA Institute</td><td>The global body that sets the CFA Program, Code and Standards</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol><li>The law in your country allows a practice that the CFA Code forbids. Which do you follow?</li><li>Can an ethical decision be legal? Can a legal action be unethical?</li><li>What is the first thing to do when facing an ethical dilemma: act, or work out the facts?</li></ol></div>
+
+<nav class="toc"><a href="#c1">1. Ethics vs law</a><a href="#c2">2. Stricter rule wins</a><a href="#c3">3. Code and Standards</a><a href="#c4">4. Decision framework</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 4</p>
+<h2>Ethics vs law, and why trust matters</h2>
+<p class="def"><b>Definition.</b> <b>Ethics</b> are the moral principles that guide what is right and wrong. <b>Law</b> is the minimum set of rules enforced by authority. Conduct can be legal but unethical. Investment professionals work with other people's money, so <b>trust</b> is the foundation of the profession, and ethical conduct protects it.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>The law is the speed limit sign; ethics is driving safely in fog. You can be under the limit and still be reckless.</p></div>
+
+<p>Clients cannot easily check an adviser's work, so they rely on integrity. A profession with a clear code can show clients and markets that its members will put clients first even when no rule demands it. That trust lowers costs for everyone: clients are more willing to invest, and markets work better.</p>
+
+<h3>Step by step: Legal vs ethical</h3>
+<div class="scroll"><table>
+<thead><tr><th>Action</th><th>Legal?</th><th>Ethical?</th></tr></thead>
+<tbody>
+<tr><td>Analyst trades ahead of a client order using client information</td><td>Often illegal</td><td>No</td></tr>
+<tr><td>Adviser recommends a product that pays a higher commission without disclosing it</td><td>May be legal in some places</td><td>No (undisclosed conflict)</td></tr>
+<tr><td>Fund discloses fee changes clearly and promptly</td><td>Legal</td><td>Yes</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>"Legal" is not a defence. When both apply, the CFA Institute expects members to follow the stricter standard.</p></div>
+<div class="check"><p><b>Check.</b> An analyst's actions comply with local law but breach the Code and Standards. The analyst has most likely:</p><ol><li>acted properly because the law is satisfied.</li><li>acted unethically under the Code and Standards.</li><li>acted illegally.</li></ol><details><summary>Show answer</summary><div><b>B.</b> Complying with the law is the minimum. Members must also meet the Code and Standards.</div></details></div>
+</section>
+
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 4</p>
+<h2>Applicable law: the stricter rule wins</h2>
+<p class="def"><b>Definition.</b> When the law and the Code and Standards differ, members and candidates must follow the <b>stricter</b> of the two. If local law is stricter, follow the law. If the Code and Standards are stricter, follow them (and the law does not excuse a breach).</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Two locks on a door. You have to open both, so the stronger lock is what actually stops you.</p></div>
+
+<p>A single rule that always applies the stricter standard is easy to follow and protects clients wherever the member works. It also stops a member from shopping for the most lenient jurisdiction.</p>
+
+<h3>Step by step: who wins?</h3>
+<div class="scroll"><table>
+<thead><tr><th>Situation</th><th>Follow</th></tr></thead>
+<tbody>
+<tr><td>Law is stricter than the Code and Standards</td><td>The law</td></tr>
+<tr><td>Code and Standards are stricter than the law</td><td>The Code and Standards</td></tr>
+<tr><td>Law and Code are the same</td><td>Either; both are met</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Local custom that is looser than the Code is not a defence. A member must still apply the stricter rule.</p></div>
+<div class="check"><p><b>Check.</b> Local law allows a practice that the Code and Standards prohibit. The analyst should most likely:</p><ol><li>follow the local law.</li><li>follow the Code and Standards.</li><li>follow whichever is more convenient.</li></ol><details><summary>Show answer</summary><div><b>B.</b> The stricter rule applies, and here that is the Code and Standards.</div></details></div>
+</section>
+
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 4</p>
+<h2>The Code of Ethics and the Standards of Professional Conduct</h2>
+<p class="def"><b>Definition.</b> The <b>Code of Ethics</b> sets the principles: act with integrity and respect, place the integrity of the profession and the interests of clients above one's own, use reasonable care and independent judgment, practise and encourage ethical conduct, promote the integrity and viability of the global capital markets, and maintain and improve professional competence. The <b>Standards of Professional Conduct</b> set seven areas of rules.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>The Code is the constitution (principles). The Standards are the detailed laws (rules for specific situations).</p></div>
+
+<p>The Code states what members should stand for and the Standards say how that applies to day-to-day work. Each Standard has a distinct focus, from the member's own professionalism to duties toward clients, employers and the markets.</p>
+
+<h3>Step by step: the seven Standards</h3>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Standard</th><th>Focus</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>Professionalism</td><td>Knowledge of law, independence, misrepresentation, misconduct</td></tr>
+<tr><td>II</td><td>Integrity of capital markets</td><td>Material nonpublic information, market manipulation</td></tr>
+<tr><td>III</td><td>Duties to clients</td><td>Loyalty, prudence, care, suitability, performance presentation, confidentiality</td></tr>
+<tr><td>IV</td><td>Duties to employers</td><td>Loyalty, instructions, supervision</td></tr>
+<tr><td>V</td><td>Investment analysis, recommendations and actions</td><td>Diligence, communication, record retention</td></tr>
+<tr><td>VI</td><td>Conflicts of interest</td><td>Disclosure, priority of transactions, referral fees</td></tr>
+<tr><td>VII</td><td>Responsibilities as a CFA Institute member or candidate</td><td>Conduct in the program, referencing membership</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Knowing which Standard a case falls under is a common exam skill. Use the focus column to match the facts to the heading.</p></div>
+<div class="check"><p><b>Check.</b> Which Standard is most directly concerned with material nonpublic information?</p><ol><li>Standard I, Professionalism</li><li>Standard II, Integrity of capital markets</li><li>Standard VI, Conflicts of interest</li></ol><details><summary>Show answer</summary><div><b>B.</b> Material nonpublic information and market manipulation sit under Standard II.</div></details></div>
+</section>
+
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 4</p>
+<h2>Challenges to ethical behaviour and the decision framework</h2>
+<p class="def"><b>Definition.</b> Ethical failures often come from <b>situational influences</b> (pressure from a boss, the rewards of a high bonus, a culture that tolerates shortcuts) and from biases such as overconfidence. An <b>ethical decision-making framework</b> helps by forcing a pause: identify the facts, consider the influences, decide and act, then reflect.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>A pre-flight checklist. Pilots use it because the moment of pressure is the worst time to rely on memory and gut.</p></div>
+
+<p>People tend to rationalise in the moment: everyone does it, it is only small, my boss told me to. A structure removes the guesswork by asking the same questions each time, which makes it harder to talk yourself into a breach.</p>
+
+<h3>Step by step: four steps</h3>
+<div class="scroll"><table>
+<thead><tr><th>Step</th><th>Question to ask</th></tr></thead>
+<tbody>
+<tr><td>1. Identify</td><td>What are the facts, who is affected, what duties and conflicts are involved?</td></tr>
+<tr><td>2. Consider</td><td>What pressures, incentives or biases could cloud judgment? What do the Code, Standards and firm policy say?</td></tr>
+<tr><td>3. Decide and act</td><td>Which action best protects clients and markets? Act on it and, where appropriate, document and escalate.</td></tr>
+<tr><td>4. Reflect</td><td>What was learned? How can the next case be handled better?</td></tr>
+</tbody></table></div>
+
+<div class="trap"><h4>Exam trap</h4><p>Pressure from a supervisor or a high bonus is a reason to apply the framework more carefully, not a justification for a breach.</p></div>
+<div class="check"><p><b>Check.</b> Which is most likely the first step in an ethical decision-making framework?</p><ol><li>Decide and act.</li><li>Identify the facts, stakeholders and duties.</li><li>Reflect on the outcome.</li></ol><details><summary>Show answer</summary><div><b>B.</b> Start by understanding the situation before deciding. Reflecting comes last.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>Trust is the foundation of the investment profession. Legal does not mean ethical.</li><li>Follow the stricter of applicable law and the Code and Standards.</li><li>Code of Ethics = principles. Seven Standards = rules, from Professionalism (I) to Responsibilities as a member (VII).</li><li>Decision framework: identify, consider, decide and act, reflect.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. Which statement best describes the relationship between ethics and the law?</p><ol><li>Legal conduct is always ethical.</li><li>Conduct can be legal and still unethical.</li><li>Ethical conduct is always legal.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Legal is a minimum, not a guarantee of ethical conduct. <span class="tag">Definition swap</span></div><div><b>B</b> Correct.</div><div><b>C</b> Ethical actions can sometimes break local law. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>2. Local law is stricter than the Code and Standards. The member should follow:</p><ol><li>the Code and Standards.</li><li>the local law.</li><li>neither; use judgment.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Follows the less strict rule. <span class="tag">Direction error</span></div><div><b>B</b> Correct. The stricter rule applies.</div><div><b>C</b> The rules are not optional. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>3. Which of the following is most likely a Code of Ethics principle?</p><ol><li>Maximise the member's compensation.</li><li>Place the interests of clients above the member's own.</li><li>Follow the employer's instructions in all cases.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Not a Code principle. <span class="tag">Concept confusion</span></div><div><b>B</b> Correct.</div><div><b>C</b> Not unconditional; clients and integrity come first. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>4. An analyst is deciding whether to trade on information that has not been made public and could move a stock price. This most likely falls under:</p><ol><li>Standard II, Integrity of capital markets.</li><li>Standard IV, Duties to employers.</li><li>Standard VII, Responsibilities as a member.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct.</div><div><b>B</b> Employer duties concern loyalty and supervision. <span class="tag">Concept confusion</span></div><div><b>C</b> Concerns conduct in the program and membership. <span class="tag">Concept confusion</span></div></div></details></div>
+<div class="q"><p>5. A manager pressures an analyst to soften a negative recommendation. Under an ethical decision-making framework, the analyst should first:</p><ol><li>soften the recommendation to avoid conflict.</li><li>identify the facts, duties and conflicts involved.</li><li>reflect on how the situation went.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Gives in to situational pressure. <span class="tag">Situational pressure</span></div><div><b>B</b> Correct. Understand the situation, then decide.</div><div><b>C</b> Reflection is the last step. <span class="tag">Step order</span></div></div></details></div>
+<div class="q"><p>6. Standard III (duties to clients) most likely covers:</p><ol><li>Suitability and loyalty to clients.</li><li>Market manipulation.</li><li>Referral fees.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct.</div><div><b>B</b> That is Standard II. <span class="tag">Standard confusion</span></div><div><b>C</b> That is Standard VI. <span class="tag">Standard confusion</span></div></div></details></div>
+
+<p class="end">Next in Ethics: the Code and Standards in more detail.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>
