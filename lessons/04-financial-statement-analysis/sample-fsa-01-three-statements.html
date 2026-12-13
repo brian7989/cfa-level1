@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Sample: Intro to FSA</title>
+<meta name="claude:search" content="An English CFA Level 1 study chapter that teaches the balance sheet, accrual accounting, retained earnings, the cash flow statement and audit opinions through one café example, with a glossary, step-by-step walkthroughs and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article>
+<p class="over">CFA Level I · Financial Statement Analysis · FSA-01 · 5 concepts · ~30 min</p>
+<h1>The three statements, one concept at a time</h1>
+<p class="lead">One café (<b>Brew Co</b>), one year of numbers. What the balance sheet, income statement and cash flow statement each show, and how they lock together. Finish one concept before moving to the next.</p>
+
+<div class="los"><b>Terms used here</b>
+<div class="scroll" style="margin:6px 0 0"><table>
+<thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>BS</td><td>Balance sheet</td><td>What the company owns and owes at one point in time</td></tr>
+<tr><td>IS</td><td>Income statement</td><td>Revenues minus expenses over a period</td></tr>
+<tr><td>CFS</td><td>Cash flow statement</td><td>Cash in and out over a period</td></tr>
+<tr><td>A / L / E</td><td>Assets / Liabilities / Equity</td><td>Owns / owes to creditors / belongs to owners</td></tr>
+<tr><td>AR</td><td>Accounts receivable</td><td>Money customers still owe for sales already made</td></tr>
+<tr><td>NI</td><td>Net income</td><td>Profit for the period</td></tr>
+<tr><td>RE</td><td>Retained earnings</td><td>All past profits kept in the business, not paid out</td></tr>
+<tr><td>CFO / CFI / CFF</td><td>Cash flow from operations / investing / financing</td><td>The three cash buckets</td></tr>
+<tr><td>HPR</td><td>Holding period return</td><td>Total return over the time an investment is held</td></tr>
+<tr><td>US GAAP</td><td>US Generally Accepted Accounting Principles</td><td>The US accounting rulebook</td></tr>
+<tr><td>IFRS</td><td>International Financial Reporting Standards</td><td>The international accounting rulebook</td></tr>
+<tr><td>MD&amp;A</td><td>Management's discussion and analysis</td><td>Management's own commentary in the annual report</td></tr>
+<tr><td>ICFR</td><td>Internal control over financial reporting</td><td>The company's processes that keep the numbers reliable</td></tr>
+<tr><td>SOX</td><td>Sarbanes-Oxley Act</td><td>US law requiring auditors to report on ICFR</td></tr>
+<tr><td>$k</td><td>Thousands of dollars</td><td>Unit for all Brew Co numbers</td></tr>
+</tbody></table></div></div>
+
+<div class="pre"><h4>Guess first · 30 seconds</h4>
+<ol>
+<li>Can a company be profitable while its cash goes down?</li>
+<li>A machine is bought for $60k cash. At that moment, do total assets go up or stay the same?</li>
+<li>The auditor concludes the statements are wrong throughout. What is that opinion called?</li>
+</ol></div>
+
+<div class="warm"><h4>Warm-up · Day 1 spaced review · 3 min</h4>
+<div class="q"><p>W1. Annual returns are +30% and −30%. The geometric mean return is closest to:</p><ol><li>0.00%</li><li>−4.61%</li><li>−9.00%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Arithmetic mean. <span class="tag">Wrong mean</span></div><div><b>B</b> Correct. \(\sqrt{1.30 \times 0.70} - 1 = -4.61\%\).</div><div><b>C</b> Two-year cumulative return, not annualized. <span class="tag">Not annualized</span></div></div></details></div>
+<div class="q"><p>W2. A share bought at $25 pays a $0.50 dividend and is sold a year later at $27. The holding period return (HPR) is closest to:</p><ol><li>8.0%</li><li>9.3%</li><li>10.0%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Leaves out the dividend. <span class="tag">Omitted item</span></div><div><b>B</b> Divides by the ending price. <span class="tag">Wrong denominator</span></div><div><b>C</b> Correct. (27 − 25 + 0.50) / 25 = 10%.</div></div></details></div>
+<div class="q"><p>W3. Two 10-year bonds: a Treasury and a thinly traded BB-rated corporate. The yield difference mainly reflects:</p><ol><li>the maturity premium</li><li>the default risk and liquidity premiums</li><li>the inflation premium</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Same maturity, so it cancels out. <span class="tag">Concept confusion</span></div><div><b>B</b> Correct. What remains is default risk and liquidity.</div><div><b>C</b> Common to both bonds. <span class="tag">Concept confusion</span></div></div></details></div>
+</div>
+
+<nav class="toc"><a href="#c1">1. Balance sheet</a><a href="#c2">2. Accrual accounting</a><a href="#c3">3. Retained earnings</a><a href="#c4">4. Cash flow statement</a><a href="#c5">5. Audit opinion</a><a href="#qs">Practice</a></nav>
+
+<!-- ============ CONCEPT 1 ============ -->
+<section class="atom" id="c1">
+<p class="no">Concept 1 / 5</p>
+<h2>Balance sheet (BS): a snapshot at one moment</h2>
+<p class="def"><b>Definition.</b> The balance sheet (also called the statement of financial position) shows, <b>at a specific point in time</b>, what the company owns (assets), what it owes others (liabilities), and what belongs to the owners (owners' equity).</p>
+<div class="eq">\[\text{Assets} = \text{Liabilities} + \text{Owners' equity}\]</div>
+
+<div class="analogy"><h4>Analogy</h4><p>A house worth $500k (asset), with a $300k mortgage (liability) and $200k of my own stake (equity). The house is always worth exactly what was put into it, from whoever's money. Left side = <b>what is owned</b>. Right side = <b>where the money came from</b>.</p></div>
+
+<p>Why it always balances: every asset was paid for with someone's money, either creditors' (liabilities) or owners' (equity). So every transaction either moves both sides by the same amount, or swaps one item for another on the same side.</p>
+
+<h3>Step by step: Brew Co, day 0 ($k)</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>#</th><th>Transaction</th><th>Assets</th><th>Liabilities</th><th>Equity</th><th>A = L + E?</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Owner invests 100 cash</td><td>Cash +100</td><td></td><td>Capital +100</td><td>100 = 0 + 100 ✓</td></tr>
+<tr><td>2</td><td>Borrow 50 from the bank</td><td>Cash +50</td><td>Loan +50</td><td></td><td>150 = 50 + 100 ✓</td></tr>
+<tr><td>3</td><td>Buy espresso machine for 60 cash</td><td>Cash −60<br>Equipment +60</td><td></td><td></td><td>150 = 50 + 100 ✓</td></tr>
+</tbody></table></div>
+<p>#3 is the key one. One asset (cash) became another asset (equipment), so <b>total assets don't change</b>. (Answers guess #2.)</p>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="Brew Co balance sheet on day 0"><text x="170" y="286" text-anchor="middle" class="val">Assets 150</text><rect x="60" y="116.0" width="220" height="144.0" fill="var(--s1)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="170" y="193.0" text-anchor="middle" class="in">Cash 90</text><rect x="60" y="20.0" width="220" height="96.0" fill="var(--s2)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="170" y="73.0" text-anchor="middle" class="in">Equipment 60</text><text x="510" y="286" text-anchor="middle" class="val">Liabilities + Equity 150</text><rect x="400" y="180.0" width="220" height="80.0" fill="var(--s4)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="510" y="225.0" text-anchor="middle" class="in">Loan 50</text><rect x="400" y="20.0" width="220" height="160.0" fill="var(--clay)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="510" y="105.0" text-anchor="middle" class="in">Capital 100</text><text x="340" y="140.0" text-anchor="middle" class="eqs">=</text></svg><figcaption>Figure 1. Brew Co balance sheet on day 0. The left bar (assets) and the right bar (liabilities + equity) are always the same height.</figcaption></figure>
+
+<div class="trap"><h4>Exam trap</h4><p>Only the balance sheet is <b>point in time</b>. The income statement, cash flow statement, statement of changes in equity and statement of comprehensive income all cover <b>a period</b>.</p></div>
+<div class="check"><p><b>Check.</b> A company has total assets of $500 million and total liabilities of $320 million. Owners' equity is:</p><ol><li>$180 million</li><li>$320 million</li><li>$820 million</li></ol><details><summary>Show answer</summary><div><b>A.</b> Equity = assets − liabilities = 500 − 320 = 180. C adds them instead.</div></details></div>
+</section>
+
+<!-- ============ CONCEPT 2 ============ -->
+<section class="atom" id="c2">
+<p class="no">Concept 2 / 5</p>
+<h2>Income statement (IS) and accrual accounting: profit ≠ cash</h2>
+<p class="def"><b>Definition.</b> The income statement shows revenues − expenses = net income (NI) <b>over a period</b>. It uses <b>accrual accounting</b>: revenue is recorded when <b>earned</b>, expenses when <b>incurred</b>, regardless of when cash moves.</p>
+<div class="eq">\[\text{Net income} = \text{Revenues} - \text{Expenses}\]</div>
+
+<div class="analogy"><h4>Analogy</h4><p>A regular customer runs a tab all month and pays next month. The money was earned on the day the coffee was served, not the day the cash arrived. The amount still owed sits on the BS as an asset: <b>accounts receivable (AR)</b>.</p></div>
+
+<p>The core question is <i>when</i> to record. Profit follows the economic event; cash follows the day money moved. The timing gap shows up on the BS (as AR, for example), and the cash flow statement reverses it later (Concept 4).</p>
+
+<h3>Step by step: Brew Co year 1 ($k, taxes ignored)</h3>
+<div class="scroll"><table class="num">
+<thead><tr><th>Item</th><th>Income statement</th><th>Actual cash</th><th>Why different</th></tr></thead>
+<tbody>
+<tr><td>Coffee sales</td><td>Revenue 200</td><td>+170</td><td>30 still owed (AR)</td></tr>
+<tr><td>Beans and supplies</td><td>−80</td><td>−80</td><td></td></tr>
+<tr><td>Wages</td><td>−60</td><td>−60</td><td></td></tr>
+<tr><td>Depreciation (machine)</td><td>−10</td><td>0</td><td>Cash already left on day 0</td></tr>
+<tr><td>Interest</td><td>−5</td><td>−5</td><td></td></tr>
+<tr class="tot"><td>Total</td><td><b>Net income 45</b></td><td><b>Operating cash +25</b></td><td>Gap 20</td></tr>
+</tbody></table></div>
+<p><b>Depreciation</b> spreads the machine's cost of 60 over its useful life (6 years here): 10 of expense a year, zero cash. The machine produces revenue for 6 years, so its cost is matched to those years instead of hitting all at once on day 0 (the <b>matching</b> principle).</p>
+<p>Result: profit 45, operating cash 25. Gap 20 = AR 30 − depreciation 10. Profitable with less cash is normal; if credit sales spike, cash can actually fall. (Answers guess #1: yes.)</p>
+
+<div class="trap"><h4>Exam trap</h4><p>At a credit sale: <b>revenue ↑, AR ↑</b>, not cash ↑. On collection: cash ↑, AR ↓, revenue unchanged.</p></div>
+<div class="check"><p><b>Check.</b> A company sells $10,000 of goods on credit. At the time of the sale, under accrual accounting:</p><ol><li>revenue and cash both increase.</li><li>revenue and accounts receivable both increase.</li><li>no revenue is recorded until cash is collected.</li></ol><details><summary>Show answer</summary><div><b>B.</b> Revenue is recorded when earned; the amount owed is AR. A mixes in cash timing. C describes cash-basis accounting.</div></details></div>
+</section>
+
+<!-- ============ CONCEPT 3 ============ -->
+<section class="atom" id="c3">
+<p class="no">Concept 3 / 5</p>
+<h2>Retained earnings (RE): the bridge from IS to BS</h2>
+<p class="def"><b>Definition.</b> Retained earnings are the <b>cumulative</b> net income the company has kept rather than paid out as dividends. RE is part of owners' equity; its change is shown in the statement of changes in equity.</p>
+<div class="eq">\[\text{Ending RE} = \text{Beginning RE} + \text{Net income} - \text{Dividends}\]</div>
+
+<div class="analogy"><h4>Analogy</h4><p>A piggy bank. Each year's profit goes in; dividends come out. The balance is RE. The IS says "how much went in this year"; the BS says "how much is in the bank now".</p></div>
+
+<p>The IS is a flow over the year; the BS is a balance at a point. RE connects them: this year's NI accumulates, dividends leave, and the result lands in ending equity. So the IS explains why BS equity changed.</p>
+
+<h3>Step by step: Brew Co year 1 ($k)</h3>
+<div class="wf"><div><span>Beginning RE</span><i><em class="t" style="left:0.0%;width:0.8%"></em></i><b>0</b></div><div><span>+ Net income</span><i><em class="p" style="left:0.0%;width:90.0%"></em></i><b>+45</b></div><div><span>− Dividends</span><i><em class="m" style="left:60.0%;width:30.0%"></em></i><b>−15</b></div><div><span>Ending RE</span><i><em class="t" style="left:0.0%;width:60.0%"></em></i><b>30</b></div></div>
+<ol class="walk">
+<li>Beginning RE = <b>0</b> (first year)</li>
+<li>+ Net income <b>45</b> (from Concept 2)</li>
+<li>− Dividends <b>15</b> (cash paid to the owner)</li>
+<li>= Ending RE <b>30</b> → goes into BS equity</li>
+</ol>
+<p>Dividends are <b>not an expense</b>. They are paid out <i>after</i> profit is measured, so they never appear on the IS and come out of RE only.</p>
+
+<div class="trap"><h4>Exam trap</h4><p>Common wrong answers add dividends (sign error) or forget them (omitted item). Another: treating dividends as an expense and subtracting them from NI.</p></div>
+<div class="check"><p><b>Check.</b> Beginning retained earnings are $200 million, net income is $45 million, and dividends are $15 million. Ending retained earnings are:</p><ol><li>$230 million</li><li>$245 million</li><li>$260 million</li></ol><details><summary>Show answer</summary><div><b>A.</b> 200 + 45 − 15 = 230. B forgets dividends; C adds them.</div></details></div>
+</section>
+
+<!-- ============ CONCEPT 4 ============ -->
+<section class="atom" id="c4">
+<p class="no">Concept 4 / 5</p>
+<h2>Cash flow statement (CFS): why and where cash moved</h2>
+<p class="def"><b>Definition.</b> The cash flow statement explains the change in cash over a period in three buckets: <b>cash flow from operations (CFO)</b>, <b>cash flow from investing (CFI)</b> and <b>cash flow from financing (CFF)</b>.</p>
+<div class="eq">\[\text{CFO} + \text{CFI} + \text{CFF} = \Delta\,\text{Cash}\]</div>
+
+<div class="analogy"><h4>Analogy</h4><p>The IS is the report card; the CFS is the bank statement. A good report card doesn't pay wages if the account is empty. In dev terms: the CFS is the <b>log that explains the cash diff</b> between two balance sheets (start and end of year).</p></div>
+
+<div class="scroll"><table>
+<thead><tr><th>Bucket</th><th>What goes in it</th><th>Brew Co year 1</th></tr></thead>
+<tbody>
+<tr><td><b>CFO</b> operating</td><td>Core business: cash from customers; supplies, wages, interest paid</td><td>+25</td></tr>
+<tr><td><b>CFI</b> investing</td><td>Buying or selling long-term assets (machines, stakes in other companies)</td><td>0 (machine bought on day 0)</td></tr>
+<tr><td><b>CFF</b> financing</td><td>Dealings with owners and lenders: borrowing, repaying, issuing shares, paying dividends</td><td>−15 (dividends)</td></tr>
+<tr class="tot"><td>Δ Cash</td><td></td><td><b>+10</b> (90 → 100)</td></tr>
+</tbody></table></div>
+
+<p>NI is on an accrual basis, so it differs from cash (Concept 2). The <b>indirect method</b> starts from NI and backs out the non-cash parts: add back expenses that used no cash; subtract revenue that brought in no cash.</p>
+
+<h3>Step by step: from net income back to CFO (indirect method)</h3>
+<div class="wf"><div><span>Net income</span><i><em class="t" style="left:0.0%;width:75.0%"></em></i><b>45</b></div><div><span>+ Depreciation</span><i><em class="p" style="left:75.0%;width:16.7%"></em></i><b>+10</b></div><div><span>− Increase in AR</span><i><em class="m" style="left:41.7%;width:50.0%"></em></i><b>−30</b></div><div><span>CFO</span><i><em class="t" style="left:0.0%;width:41.7%"></em></i><b>25</b></div></div>
+<ol class="walk">
+<li>Start from net income <b>45</b></li>
+<li>+ Depreciation <b>10</b>: an expense, but no cash left, so add it back</li>
+<li>− Increase in AR <b>30</b>: counted as revenue, but cash hasn't arrived, so subtract it</li>
+<li>= CFO <b>25</b> (matches the cash counted directly in Concept 2)</li>
+</ol>
+<p class="sans" style="font-size:15px;color:var(--mute)">Classification differences: interest paid is CFO under US GAAP (US Generally Accepted Accounting Principles), CFO or CFF under IFRS (International Financial Reporting Standards). Dividends paid are CFF under US GAAP, CFO or CFF under IFRS. Full detail in the cash flow module.</p>
+
+<div class="trap"><h4>Exam trap</h4><p>An <b>increase</b> in a working capital asset (AR, inventory) is <b>subtracted</b> from CFO. A non-cash expense like depreciation is <b>added back</b>. There's always a choice with the signs flipped.</p></div>
+<div class="check"><p><b>Check.</b> Net income is $80, depreciation is $20, and accounts receivable increased by $30. Cash flow from operations is:</p><ol><li>$70</li><li>$90</li><li>$130</li></ol><details><summary>Show answer</summary><div><b>A.</b> 80 + 20 − 30 = 70. B flips both signs (80 − 20 + 30). C adds the AR increase (80 + 20 + 30).</div></details></div>
+</section>
+
+<!-- Ending BS -->
+<section class="atom" id="c4b">
+<p class="no">Checkpoint</p>
+<h2>Brew Co after one year: every number ties</h2>
+<figure><svg viewBox="0 0 680 300" role="img" aria-label="Brew Co balance sheet at end of year 1"><text x="170" y="286" text-anchor="middle" class="val">Assets 180</text><rect x="60" y="126.7" width="220" height="133.3" fill="var(--s1)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="170" y="198.3" text-anchor="middle" class="in">Cash 100</text><rect x="60" y="86.7" width="220" height="40.0" fill="var(--s5)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="170" y="111.7" text-anchor="middle" class="in">AR 30</text><rect x="60" y="20.0" width="220" height="66.7" fill="var(--s2)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="170" y="58.3" text-anchor="middle" class="in">Equipment 50</text><text x="510" y="286" text-anchor="middle" class="val">Liabilities + Equity 180</text><rect x="400" y="193.3" width="220" height="66.7" fill="var(--s4)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="510" y="231.7" text-anchor="middle" class="in">Loan 50</text><rect x="400" y="60.0" width="220" height="133.3" fill="var(--clay)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="510" y="131.7" text-anchor="middle" class="in">Capital 100</text><rect x="400" y="20.0" width="220" height="40.0" fill="var(--clayd)" stroke="var(--bg)" stroke-width="2" rx="4"/><text x="510" y="45.0" text-anchor="middle" class="in">RE 30</text><text x="340" y="140.0" text-anchor="middle" class="eqs">=</text></svg><figcaption>Figure 2. Balance sheet at the end of year 1. 180 = 50 + 130.</figcaption></figure>
+<div class="scroll"><table class="num">
+<thead><tr><th>Number</th><th>Where it came from</th></tr></thead>
+<tbody>
+<tr><td>Cash 100</td><td>Starting 90 + Δ cash 10 (Concept 4)</td></tr>
+<tr><td>AR 30</td><td>Credit sales not yet collected (Concept 2)</td></tr>
+<tr><td>Equipment 50</td><td>60 − depreciation 10 (Concept 2)</td></tr>
+<tr><td>Loan 50</td><td>Unchanged</td></tr>
+<tr><td>Capital 100 + RE 30</td><td>RE = 0 + 45 − 15 (Concept 3)</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============ CONCEPT 5 ============ -->
+<section class="atom" id="c5">
+<p class="no">Concept 5 / 5</p>
+<h2>Audit opinion: who checked these numbers</h2>
+<p class="def"><b>Definition.</b> An external auditor gives an opinion on whether the statements are <b>fairly presented</b> under the applicable framework (IFRS or US GAAP). An audit gives <b>reasonable assurance</b> only, not an absolute guarantee that there is no fraud or error.</p>
+
+<div class="analogy"><h4>Analogy</h4><p>Code review. <b>Approve</b> (unqualified). <b>Approve except this one file</b> (qualified). <b>Request changes, it's wrong throughout</b> (adverse). <b>No repo access, can't review</b> (disclaimer).</p></div>
+
+<p>The auditor asks two questions: is the misstatement material, and is it isolated or pervasive (spread throughout)? If there isn't enough evidence to answer, the result is a disclaimer. Those questions generate all four opinions.</p>
+
+<h3>Step by step: the auditor's decision path</h3>
+<div class="tree">
+<div class="node"><b>Q1</b> Was sufficient audit evidence obtained?</div>
+<div class="br"><span class="no-b">No, and the effect is pervasive</span> → <b class="op">Disclaimer of opinion</b> (no opinion given)</div>
+<div class="node"><b>Q2</b> Is there a material misstatement?</div>
+<div class="br"><span class="ok-b">No</span> → <b class="op">Unqualified</b> (clean opinion)</div>
+<div class="node"><b>Q3</b> Is the misstatement <b>pervasive</b> across the statements?</div>
+<div class="br"><span class="ok-b">No, specific items only</span> → <b class="op">Qualified</b> ("<b>except for</b>")</div>
+<div class="br"><span class="no-b">Yes</span> → <b class="op">Adverse</b> (not fairly presented)</div>
+</div>
+<p>(Answers guess #3: adverse.)</p>
+
+<h3>What in the annual report is audited</h3>
+<div class="scroll"><table>
+<thead><tr><th>Source</th><th>Audited?</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Financial statements (BS, IS, CFS, etc.)</td><td><b>Yes</b></td><td></td></tr>
+<tr><td><b>Notes</b></td><td><b>Yes</b></td><td>Part of the statements: accounting policies, estimates, detail</td></tr>
+<tr><td><b>MD&amp;A</b> (management's discussion and analysis)</td><td><b>No</b></td><td>Management's commentary: trends, risks, critical estimates</td></tr>
+</tbody></table></div>
+<p>Also worth knowing: <b>key audit matters</b> (IFRS audits) / <b>critical audit matters</b> (US) are what the auditor focused on most. Substantial doubt about going concern must be disclosed in the report. US public companies also get an opinion on <b>internal control over financial reporting (ICFR)</b>, required by the <b>Sarbanes-Oxley Act (SOX)</b>.</p>
+
+<div class="trap"><h4>Exam trap</h4><p>Choices that swap the definitions of qualified, adverse and disclaimer. And the overstated "unqualified = guaranteed no fraud".</p></div>
+<div class="check"><p><b>Check.</b> Which is least likely to be audited?</p><ol><li>Notes to the financial statements</li><li>MD&amp;A</li><li>Cash flow statement</li></ol><details><summary>Show answer</summary><div><b>B.</b> MD&amp;A is not audited. Notes are part of the financial statements, so they are.</div></details></div>
+</section>
+
+<div class="sum"><ul>
+<li>Balance sheet = point in time. Assets = liabilities + equity, after every transaction.</li>
+<li>Accrual: record when earned/incurred. Net income ≠ cash.</li>
+<li>Ending RE = beginning RE + NI − dividends. Dividends are not an expense.</li>
+<li>CFO + CFI + CFF = Δ cash. Indirect: NI + non-cash expenses − increases in working capital assets.</li>
+<li>Unqualified · qualified (except for) · adverse (pervasive) · disclaimer (no opinion). Notes audited, MD&amp;A not.</li>
+</ul></div>
+
+<h2 id="qs">Practice Questions</h2>
+<p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. Which financial statement presents a company's financial position at a specific point in time?</p><ol><li>Income statement</li><li>Statement of cash flows</li><li>Statement of financial position</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Covers a period. <span class="tag">Period vs point in time</span></div><div><b>B</b> Covers a period. <span class="tag">Period vs point in time</span></div><div><b>C</b> Correct. Another name for the balance sheet.</div></div></details></div>
+<div class="q"><p>2. A company buys equipment for $60,000 in cash. Immediately after the purchase, total assets:</p><ol><li>increase by $60,000.</li><li>are unchanged.</li><li>decrease by $60,000.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Sees equipment go up but misses cash going down. <span class="tag">Ignored offsetting entry</span></div><div><b>B</b> Correct. Cash −60k, equipment +60k.</div><div><b>C</b> Treats the purchase as an expense. <span class="tag">Purchase treated as expense</span></div></div></details></div>
+<div class="q"><p>3. Which of the following is least likely to reduce a company's net income?</p><ol><li>Wages expense</li><li>Depreciation expense</li><li>Dividends paid to shareholders</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Wages are an expense, so they reduce NI. Misread "least likely". <span class="tag">Misread stem</span></div><div><b>B</b> Depreciation is an expense too. Misread "least likely". <span class="tag">Misread stem</span></div><div><b>C</b> Correct. Dividends come out of RE only; no effect on NI.</div></div></details></div>
+<div class="q"><p>4. Net income is $120. Depreciation is $15. Inventory increased by $25 and accounts receivable decreased by $10. Cash flow from operations is:</p><ol><li>$120</li><li>$150</li><li>$90</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 120 + 15 − 25 + 10 = 120.</div><div><b>B</b> Both working capital signs flipped (120 + 15 + 25 − 10). <span class="tag">Sign error: working capital</span></div><div><b>C</b> Subtracts depreciation (120 − 15 − 25 + 10). <span class="tag">Sign error: non-cash expense</span></div></div></details></div>
+<div class="q"><p>5. An auditor finds material misstatements that are pervasive throughout the financial statements. The auditor will most likely issue:</p><ol><li>a qualified opinion.</li><li>an adverse opinion.</li><li>a disclaimer of opinion.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Qualified is for specific items only (not pervasive). <span class="tag">Definition swap</span></div><div><b>B</b> Correct. Material + pervasive = adverse.</div><div><b>C</b> Disclaimer is when there is not enough evidence to form an opinion. <span class="tag">Definition swap</span></div></div></details></div>
+<div class="q"><p>6. Under US GAAP, dividends paid to shareholders are classified as:</p><ol><li>operating cash flows.</li><li>investing cash flows.</li><li>financing cash flows.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Confused with interest paid. <span class="tag">Bucket confusion</span></div><div><b>B</b> Not a long-term asset transaction. <span class="tag">Bucket confusion</span></div><div><b>C</b> Correct. Dealings with owners = financing. (IFRS allows CFO or CFF.)</div></div></details></div>
+<p class="end">Rest of this module (the six-step FSA framework, other information sources) comes in the next lesson.</p>
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>
