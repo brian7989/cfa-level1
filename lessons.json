@@ -180,6 +180,15 @@
    "title": "Return measures: annualizing, continuous, net, real and leveraged",
    "path": "lessons/01-quantitative-methods/day-002-return-measures.html",
    "minutes": 25
+  },
+  {
+   "day": 3,
+   "date": "2026-12-14",
+   "topic": "QM",
+   "module": "QM-03",
+   "title": "Benchmarking returns: types, SAMURAI, active return, tracking error, information ratio",
+   "path": "lessons/01-quantitative-methods/day-003-benchmarking-returns.html",
+   "minutes": 25
   }
  ]
 }
