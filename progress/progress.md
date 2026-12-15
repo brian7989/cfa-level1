@@ -1,6 +1,6 @@
 # Progress
 
-Next lesson: Day 4 · QM-04
+Next lesson: Day 5 · QM-05
 
 ## Lesson 1 seeded for every topic area (2026-12-13)
 One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
@@ -24,6 +24,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 1 | QM-01 | [Rates and returns](../lessons/01-quantitative-methods/day-001-rates-and-returns.html) | pending |
 | 2 | QM-02 | [Return measures](../lessons/01-quantitative-methods/day-002-return-measures.html) | pending |
 | 3 | QM-03 | [Benchmarking returns](../lessons/01-quantitative-methods/day-003-benchmarking-returns.html) | pending |
+| 4 | QM-04 | [The time value of money](../lessons/01-quantitative-methods/day-004-time-value-of-money.html) | pending |
 
 ## Quiz scores
 (none recorded yet)
