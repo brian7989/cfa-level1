@@ -22,6 +22,7 @@
       if (r.status === 200) { var j = await r.json(); sha = j.sha; try { cur = JSON.parse(unb64(j.content)); } catch (e) {} }
       else if (r.status !== 404) throw new Error(r.status === 401 || r.status === 403 ? "auth" : "http " + r.status);
       cur.done = cur.done || {};
+      if (!!cur.done[file] === done) return; // already in that state: no commit
       if (done) cur.done[file] = new Date().toISOString(); else delete cur.done[file];
       cur.updated_at = new Date().toISOString();
       var p = await call("PUT", { message: "progress: " + file + (done ? " done" : " undone"), branch: "main", content: b64(JSON.stringify(cur, null, 2) + "\n"), sha: sha });
@@ -31,11 +32,17 @@
     }
     throw new Error("conflict");
   }
-  async function sync(done) {
+  var want, timer, running = false;
+  function sync(done) { want = done; clearTimeout(timer); timer = setTimeout(flush, 2000); } // ~2s after the last click
+  async function flush() {
+    if (running) { timer = setTimeout(flush, 500); return; } // one write at a time
+    var done = want;
     if (!token()) return setup(done);
-    ls(PEND, "1");
-    try { await write(done); ls(PEND, null); say("Progress synced ✓", 1800); }
+    running = true; ls(PEND, "1");
+    try { await write(done); if (want === done) ls(PEND, null); say("Progress synced ✓", 1800); }
     catch (e) { if (e.message === "auth") { ls(CFG, null); setup(done, "That token was rejected. Paste a new one."); } else say("Saved here; sync failed (" + e.message + "). Will retry next time.", 3500); }
+    running = false;
+    if (want !== done) flush(); // changed while writing
   }
   function setup(done, why) {
     if (ls("cfa-sync-skip") === "1") return;
