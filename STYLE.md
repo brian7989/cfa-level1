@@ -100,3 +100,6 @@ Already in the template CSS. Light / dark pairs; the page follows the system the
 
 ## Mark done toggle
 Every lesson has a small `Mark done` pill at the top right of the overline (first thing in `<article>`), kept in the template. State lives in `localStorage` key `cfa-done:<filename>` (`"1"` = done; no server, no sync). Code hook: `window.cfaDone = {key, get(), set(bool)}`; `set()` also fires a `cfa-done-change` event on `document` (`detail: {key, done}`). `index.html` shows a clay tick for done lessons (`tools/build_index.py`). Retrofit or refresh any page with `python3 tools/add_done.py <file>` (idempotent).
+
+## Progress sync
+Every lesson loads `assets/sync.js` (kept in the template; `python3 tools/add_sync.py <file>` re-applies it). On `cfa-done-change` it writes `progress/done.json` (`{"done": {"<filename>": "<ISO time>"}}`) on `main` through the GitHub contents API, using a fine-grained token (Contents read/write on this repo only) the reader pastes once; it is kept in that browser's `localStorage`. No token means local-only. Pushes to `progress/done.json` do not trigger a Pages deploy. Nothing about quiz answers is stored.
