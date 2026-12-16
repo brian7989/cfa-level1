@@ -98,5 +98,5 @@ Already in the template CSS. Light / dark pairs; the page follows the system the
 - Do not reveal answers outside `<details>` (including in "how to reply" examples).
 - No images from external hosts; everything is inline HTML/SVG/CSS (only fonts and KaTeX load from CDNs).
 
-## Mark done checkbox
-Every lesson ends with a `Mark done` checkbox (stored in the reader's browser `localStorage`, key `cfa-done:<filename>`; no server, no sync). It is already in `template/lesson-template.html`; keep it. `index.html` shows a clay tick for done lessons (built by `tools/build_index.py`). For any lesson missing it: `python3 tools/add_done.py <file>`.
+## Mark done toggle
+Every lesson has a small `Mark done` pill at the top right of the overline (first thing in `<article>`), kept in the template. State lives in `localStorage` key `cfa-done:<filename>` (`"1"` = done; no server, no sync). Code hook: `window.cfaDone = {key, get(), set(bool)}`; `set()` also fires a `cfa-done-change` event on `document` (`detail: {key, done}`). `index.html` shows a clay tick for done lessons (`tools/build_index.py`). Retrofit or refresh any page with `python3 tools/add_done.py <file>` (idempotent).
