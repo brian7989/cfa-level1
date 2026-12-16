@@ -198,6 +198,15 @@
    "title": "The time value of money: FV, PV, EAR, annuities, perpetuities",
    "path": "lessons/01-quantitative-methods/day-004-time-value-of-money.html",
    "minutes": 25
+  },
+  {
+   "day": 5,
+   "date": "2026-12-16",
+   "topic": "QM",
+   "module": "QM-05",
+   "title": "Statistical characteristics of returns: dispersion, skewness, kurtosis, correlation",
+   "path": "lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html",
+   "minutes": 25
   }
  ]
 }
