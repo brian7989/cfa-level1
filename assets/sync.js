@@ -45,11 +45,12 @@
     if (want !== done) flush(); // changed while writing
   }
   function setup(done, why) {
-    if (ls("cfa-sync-skip") === "1") return;
+    try { if (sessionStorage.getItem("cfa-sync-skip") === "1") return; } catch (e) {}
     var t = say((why ? why + "<br>" : "") + "<b>Sync your progress?</b> Paste a GitHub token (fine-grained, only <code>cfa-level1</code>, Contents: read and write). Stored in this browser only.<input type='password' placeholder='github_pat_…' aria-label='Token'><button>Save</button><a>Not now</a>");
     t.querySelector("button").onclick = function () { var v = t.querySelector("input").value.trim(); if (!v) return; ls(CFG, v); t.remove(); sync(done); };
-    t.querySelector("a").onclick = function () { ls("cfa-sync-skip", "1"); t.remove(); };
+    t.querySelector("a").onclick = function () { try { sessionStorage.setItem("cfa-sync-skip", "1"); } catch (e) {} t.remove(); };
   }
+  if (/[?&]sync\b/.test(location.search) && !token()) setup(window.cfaDone ? window.cfaDone.get() : false); // open any lesson with ?sync to set the token
   document.addEventListener("cfa-done-change", function (e) { sync(e.detail.done); });
   if (ls(PEND) && token() && window.cfaDone) sync(window.cfaDone.get());
 })();
