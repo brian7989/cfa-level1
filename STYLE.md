@@ -97,3 +97,6 @@ Already in the template CSS. Light / dark pairs; the page follows the system the
 - Do not use the Notion palette or other foreign palettes here; stay on the Claude tokens (this page style is the intended place for the clay orange accent).
 - Do not reveal answers outside `<details>` (including in "how to reply" examples).
 - No images from external hosts; everything is inline HTML/SVG/CSS (only fonts and KaTeX load from CDNs).
+
+## Mark done checkbox
+Every lesson ends with a `Mark done` checkbox (stored in the reader's browser `localStorage`, key `cfa-done:<filename>`; no server, no sync). It is already in `template/lesson-template.html`; keep it. `index.html` shows a clay tick for done lessons (built by `tools/build_index.py`). For any lesson missing it: `python3 tools/add_done.py <file>`.

@@ -14,7 +14,7 @@ A daily CFA Level I lesson, 15–30 minutes, in curriculum order (10 topic areas
 All of them live in [`STYLE.md`](STYLE.md): language (English only), tone, lesson structure, abbreviations and glossary, math, design tokens, visuals and the Do/Don't list. Do not restate them here.
 
 ## Before pushing a lesson (checklist)
-- Copied from `template/lesson-template.html`; CSS and `<head>` unchanged.
+- Copied from `template/lesson-template.html`; CSS and `<head>` unchanged; the `Mark done` checkbox block (before `</article>` and `</body>`) is kept.
 - No `{{placeholders}}` left; no Korean characters; every abbreviation in the glossary.
 - Every formula is KaTeX and renders (no `\[`-less raw LaTeX, no code-style equations).
 - 6–8 practice questions, every wrong option tagged; no answer visible outside `<details>`.

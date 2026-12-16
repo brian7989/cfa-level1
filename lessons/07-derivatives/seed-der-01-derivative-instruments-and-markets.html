@@ -227,9 +227,12 @@ svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mu
 <div class="q"><p>6. A long futures position (100 units) has an initial margin of $5,000 and a maintenance margin of $4,000. The price falls $15. The account balance and any deposit required is:</p><ol><li>$3,500; deposit $1,500</li><li>$3,500; deposit $500</li><li>$3,500; no deposit</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 5,000 − 1,500 = 3,500, below 4,000; a call restores it to the initial margin ($1,500).</div><div><b>B</b> Deposits only enough to reach maintenance. <span class="tag">Margin level confusion</span></div><div><b>C</b> Balance is below maintenance, so a call is required. <span class="tag">Omitted step</span></div></div></details></div>
 
 <p class="end">Next in Derivatives: how derivatives benefit markets, and arbitrage.</p>
+<style>.done{display:flex;align-items:center;gap:10px;margin:40px 0 0;padding:14px 18px;background:var(--card,#fff);border:1px solid var(--line,#e8e6dc);border-radius:14px;font:600 16px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}.done input{width:20px;height:20px;accent-color:#d97757;margin:0}.done small{margin-left:auto;font-weight:400;font-size:13px;color:var(--mute,#6b6a64)}</style>
+<label class="done"><input type="checkbox" id="mark-done"> Mark done<small>Saved in this browser only</small></label>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+<script>{var k="cfa-done:"+location.pathname.split("/").pop(),c=document.getElementById("mark-done");try{c.checked=localStorage.getItem(k)==="1";c.onchange=function(){c.checked?localStorage.setItem(k,"1"):localStorage.removeItem(k)}}catch(e){}}</script>
 </body>
 </html>

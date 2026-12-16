@@ -12,7 +12,7 @@ e = html.escape
 
 def row(l):
     tag = f'Day {l["day"]}' if l.get("day") else ("Lesson 1" if l.get("seed") else "Sample")
-    return (f'<li><a href="{e(l["path"])}"><span class="d">{tag}</span>'
+    return (f'<li><a href="{e(l["path"])}"><span class="ck"></span><span class="d">{tag}</span>'
             f'<span class="t">{e(l["title"])}</span>'
             f'<span class="m">{e(l["module"])} · {l.get("minutes", 25)} min · {e(l["date"])}</span></a></li>')
 
@@ -44,7 +44,8 @@ main{{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 9
 .today:hover{{border-color:var(--clay)}}.today span{{display:block}}.today .k{{font-size:13px;font-weight:600;color:var(--clayd)}}.today .h{{font-size:22px;font-weight:700;margin:4px 0}}.today .m{{font-size:14px;color:var(--mute)}}
 section{{border-top:1px solid var(--line);padding:18px 0}}
 h2{{display:flex;align-items:baseline;gap:12px;font-size:19px;margin:0 0 6px}}h2 .n{{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}}h2 .c{{margin-left:auto;font-size:13px;font-weight:500;color:var(--mute)}}
-ul{{list-style:none;margin:6px 0 0;padding:0}}li a{{display:grid;grid-template-columns:72px 1fr;gap:2px 12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:inherit}}li a:hover{{background:var(--sunk)}}
+ul{{list-style:none;margin:6px 0 0;padding:0}}li a{{display:grid;grid-template-columns:20px 72px 1fr;gap:2px 12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:inherit}}li a:hover{{background:var(--sunk)}}
+.ck{{grid-row:span 2;width:16px;height:16px;margin-top:5px;border:1.5px solid var(--line);border-radius:50%}}li a.done .ck{{background:var(--clay);border-color:var(--clay);box-shadow:inset 0 0 0 3px var(--card)}}
 .d{{font-size:13px;font-weight:600;color:var(--clayd);grid-row:span 2;padding-top:3px}}.t{{font-weight:600}}.m{{font-size:13px;color:var(--mute)}}
 .empty{{font-size:14px;color:var(--mute);margin:0 0 0 37px}}
 </style></head><body><main>
@@ -55,7 +56,9 @@ ul{{list-style:none;margin:6px 0 0;padding:0}}li a{{display:grid;grid-template-c
 <p class="stat">{len(d["lessons"])} lessons · {len(done_mods)} of {total} modules started</p>
 {hero}
 {''.join(sections)}
-</main></body></html>
+</main>
+<script>document.querySelectorAll("li a").forEach(function(a){{try{{if(localStorage.getItem("cfa-done:"+a.getAttribute("href").split("/").pop())==="1")a.classList.add("done")}}catch(e){{}}}})</script>
+</body></html>
 """
 open("index.html", "w").write(page)
 print("index.html:", len(d["lessons"]), "lessons")
