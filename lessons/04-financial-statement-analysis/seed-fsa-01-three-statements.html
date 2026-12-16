@@ -100,8 +100,6 @@ svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mu
 </head>
 <body>
 <article>
-<style>.done{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px;padding:0;border:0;background:none;color:var(--mute,#6b6a64);font:500 13px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;user-select:none;opacity:.8;transition:color .15s,opacity .15s}.done:hover{opacity:1;color:var(--clayd,#b85c3e)}.done input{position:absolute;opacity:0;pointer-events:none}.done .ic{width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-content:center;font-size:9px;line-height:1}.done .on{display:none}.done:has(input:checked){color:var(--clayd,#b85c3e);opacity:1}.done:has(input:checked) .ic{color:#fff;background:#d97757;border-color:#d97757}.done:has(input:checked) .ic::after{content:"\2713"}.done:has(input:checked) .off{display:none}.done:has(input:checked) .on{display:inline}.done:has(input:focus-visible) .ic{outline:2px solid #d97757;outline-offset:2px}.over{text-wrap:balance}</style>
-<label class="done" title="Saved in this browser only"><input type="checkbox" id="mark-done"><span class="ic"></span><span class="off">Mark done</span><span class="on">Done</span></label>
 <p class="over">CFA Level I&nbsp;· Financial Statement Analysis&nbsp;· Lesson&nbsp;1&nbsp;· 5&nbsp;concepts&nbsp;· ~30&nbsp;min</p>
 <h1>The three statements, one concept at a time</h1>
 <p class="lead">One café (<b>Brew Co</b>), one year of numbers. What the balance sheet, income statement and cash flow statement each show, and how they lock together. Finish one concept before moving to the next.</p>
@@ -326,11 +324,28 @@ svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mu
 <div class="q"><p>6. Under US GAAP, dividends paid to shareholders are classified as:</p><ol><li>operating cash flows.</li><li>investing cash flows.</li><li>financing cash flows.</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Confused with interest paid. <span class="tag">Bucket confusion</span></div><div><b>B</b> Not a long-term asset transaction. <span class="tag">Bucket confusion</span></div><div><b>C</b> Correct. Dealings with owners = financing. (IFRS allows CFO or CFF.)</div></div></details></div>
 <p class="end">Rest of this module (the six-step FSA framework, other information sources) comes in the next lesson.</p>
 </article>
+<style id="done-css">article{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.donebar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,0);transition:transform .25s ease,opacity .25s ease,color .15s;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 9px;border:1px solid var(--line,#e8e6dc);border-radius:999px;background:color-mix(in srgb,var(--bg,#faf9f5) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 4px 18px rgba(20,20,19,.10);color:var(--mute,#6b6a64);font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.donebar.hide{transform:translate(-50%,calc(100% + 28px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+.donebar:hover,.donebar[aria-pressed=true]{color:var(--clayd,#b85c3e)}
+.donebar svg{width:24px;height:24px;flex:none}.donebar .tr{fill:none;stroke:var(--line,#e8e6dc);stroke-width:2.5}.donebar .pg{fill:none;stroke:#d97757;stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .12s}.donebar .ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.donebar[aria-pressed=true] .ctr{fill:#d97757}.donebar[aria-pressed=true] .ck{opacity:1}.donebar .ctr{fill:none}.donebar .on{display:none}.donebar[aria-pressed=true] .on{display:inline}.donebar[aria-pressed=true] .off{display:none}
+.donebar:focus-visible{outline:2px solid #d97757;outline-offset:2px}@media print{.donebar{display:none}}</style>
+<button type="button" class="donebar" id="mark-done" aria-pressed="false" title="Saved in this browser only"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="10"/><circle class="pg" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/><circle class="ctr" cx="12" cy="12" r="8"/><path class="ck" d="M8.3 12.4l2.6 2.6 4.8-5.2"/></svg><span class="off">Mark done</span><span class="on">Done</span></button>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
-<script>window.cfaDone=(function(){var k="cfa-done:"+location.pathname.split("/").pop(),c=document.getElementById("mark-done");function get(){try{return localStorage.getItem(k)==="1"}catch(e){return false}}function set(v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}c.checked=v;document.dispatchEvent(new CustomEvent("cfa-done-change",{detail:{key:k,done:v}}))}c.checked=get();c.onchange=function(){set(c.checked)};return{key:k,get:get,set:set}})()</script>
 <script src="../../assets/sync.js" defer></script>
+<script id="done-js">window.cfaDone=(function(){var k="cfa-done:"+location.pathname.split("/").pop(),b=document.getElementById("mark-done"),pg=b.querySelector(".pg"),de=document.documentElement,last=0;
+function get(){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
+function paint(v){b.setAttribute("aria-pressed",v?"true":"false")}
+function set(v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}paint(v);document.dispatchEvent(new CustomEvent("cfa-done-change",{detail:{key:k,done:v}}))}
+b.onclick=function(){set(!get())};paint(get());
+function upd(){var y=window.scrollY,max=de.scrollHeight-innerHeight,p=max>0?Math.min(1,y/max):1;pg.style.strokeDashoffset=62.83*(1-p);
+b.classList.toggle("hide",y>last+4&&y>120&&max-y>160);if(Math.abs(y-last)>4)last=y}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+return{key:k,get:get,set:set}})()</script>
 </body>
 </html>

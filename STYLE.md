@@ -98,8 +98,8 @@ Already in the template CSS. Light / dark pairs; the page follows the system the
 - Do not reveal answers outside `<details>` (including in "how to reply" examples).
 - No images from external hosts; everything is inline HTML/SVG/CSS (only fonts and KaTeX load from CDNs).
 
-## Mark done toggle
-Every lesson has a small `Mark done` pill at the top right of the overline (first thing in `<article>`), kept in the template. State lives in `localStorage` key `cfa-done:<filename>` (`"1"` = done; no server, no sync). Code hook: `window.cfaDone = {key, get(), set(bool)}`; `set()` also fires a `cfa-done-change` event on `document` (`detail: {key, done}`). `index.html` shows a clay tick for done lessons (`tools/build_index.py`). Retrofit or refresh any page with `python3 tools/add_done.py <file>` (idempotent).
+## Mark done pill
+Every lesson has a floating `Mark done` pill, bottom-center (frosted ivory; `○ Mark done` → clay `✓ Done`), with a thin ring that fills with scroll progress. It hides while scrolling down and shows on scroll up or near the end; `article` has extra bottom padding and the pill respects iPhone safe-area insets. It lives right after `</article>` plus a script before the other scripts' end; keep it from the template. State: `localStorage` key `cfa-done:<filename>` (`"1"` = done; no server). Hook: `window.cfaDone = {key, get(), set(bool)}`; `set()` fires `cfa-done-change` on `document` (`detail: {key, done}`), which `assets/sync.js` uses. `index.html` shows done ticks. Re-apply with `python3 tools/add_done.py <file>` (idempotent, replaces any older variant).
 
 ## Progress sync
 Every lesson loads `assets/sync.js` (kept in the template; `python3 tools/add_sync.py <file>` re-applies it). On `cfa-done-change` it writes `progress/done.json` (`{"done": {"<filename>": "<ISO time>"}}`) on `main` through the GitHub contents API, using a fine-grained token (Contents read/write on this repo only) the reader pastes once; it is kept in that browser's `localStorage`. No token means local-only. Pushes to `progress/done.json` do not trigger a Pages deploy. Nothing about quiz answers is stored.
