@@ -207,6 +207,15 @@
    "title": "Statistical characteristics of returns: dispersion, skewness, kurtosis, correlation",
    "path": "lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html",
    "minutes": 25
+  },
+  {
+   "day": 6,
+   "date": "2026-12-17",
+   "topic": "QM",
+   "module": "QM-06",
+   "title": "Statistical distributions for prices and returns: binomial, normal, z-scores, safety-first, lognormal",
+   "path": "lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html",
+   "minutes": 25
   }
  ]
 }

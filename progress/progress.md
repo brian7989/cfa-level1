@@ -1,6 +1,6 @@
 # Progress
 
-Next lesson: Day 6 · QM-06
+Next lesson: Day 7 · review day (Quantitative Methods)
 
 ## Lesson 1 seeded for every topic area (2026-12-13)
 One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
@@ -26,6 +26,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 3 | QM-03 | [Benchmarking returns](../lessons/01-quantitative-methods/day-003-benchmarking-returns.html) | pending |
 | 4 | QM-04 | [The time value of money](../lessons/01-quantitative-methods/day-004-time-value-of-money.html) | pending |
 | 5 | QM-05 | [Statistical characteristics of returns](../lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html) | pending |
+| 6 | QM-06 | [Distributions for prices and returns](../lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html) | pending |
 
 ## Quiz scores
 (none recorded yet)
