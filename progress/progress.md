@@ -27,6 +27,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 4 | QM-04 | [The time value of money](../lessons/01-quantitative-methods/day-004-time-value-of-money.html) | pending |
 | 5 | QM-05 | [Statistical characteristics of returns](../lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html) | pending |
 | 6 | QM-06 | [Distributions for prices and returns](../lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html) | pending |
+| 7 | QM review | [Quantitative Methods review, Days 1 to 6](../lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html) | pending |
 
 ## Quiz scores
 (none recorded yet)
