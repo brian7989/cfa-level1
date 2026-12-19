@@ -225,6 +225,15 @@
    "title": "Quantitative Methods review: Days 1 to 6",
    "path": "lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html",
    "minutes": 25
+  },
+  {
+   "day": 8,
+   "date": "2026-12-19",
+   "topic": "QM",
+   "module": "QM-07",
+   "title": "Estimation and hypothesis testing: standard error, confidence intervals, t-tests, p-values",
+   "path": "lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html",
+   "minutes": 25
   }
  ]
 }

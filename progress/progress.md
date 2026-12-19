@@ -1,6 +1,6 @@
 # Progress
 
-Next lesson: Day 7 · review day (Quantitative Methods)
+Next lesson: Day 9 · QM-08 The return and risk of a financial portfolio
 
 ## Lesson 1 seeded for every topic area (2026-12-13)
 One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
@@ -28,6 +28,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 5 | QM-05 | [Statistical characteristics of returns](../lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html) | pending |
 | 6 | QM-06 | [Distributions for prices and returns](../lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html) | pending |
 | 7 | QM review | [Quantitative Methods review, Days 1 to 6](../lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html) | pending |
+| 8 | QM-07 | [Estimation and hypothesis testing](../lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html) | pending |
 
 ## Quiz scores
 (none recorded yet)
