@@ -29,6 +29,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 6 | QM-06 | [Distributions for prices and returns](../lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html) | pending |
 | 7 | QM review | [Quantitative Methods review, Days 1 to 6](../lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html) | pending |
 | 8 | QM-07 | [Estimation and hypothesis testing](../lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html) | pending |
+| 9 | QM-08 | [Portfolio return and risk](../lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

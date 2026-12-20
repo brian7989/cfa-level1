@@ -234,6 +234,15 @@
    "title": "Estimation and hypothesis testing: standard error, confidence intervals, t-tests, p-values",
    "path": "lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html",
    "minutes": 25
+  },
+  {
+   "day": 9,
+   "date": "2026-12-20",
+   "topic": "QM",
+   "module": "QM-08",
+   "title": "The return and risk of a portfolio: weighted return, two-asset variance, diversification",
+   "path": "lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html",
+   "minutes": 25
   }
  ]
 }

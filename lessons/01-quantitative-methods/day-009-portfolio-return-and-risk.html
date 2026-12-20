@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Day 9: The return and risk of a portfolio</title>
+<meta name="claude:search" content="A CFA Level 1 study chapter on portfolio return and risk: weighted-average return, covariance and correlation, two-asset portfolio variance, diversification, and the covariance floor for many assets, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article><p class="over">CFA Level I&nbsp;· Quantitative Methods&nbsp;· Day&nbsp;9&nbsp;· 5&nbsp;concepts&nbsp;· ~25&nbsp;min</p><h1>The return and risk of a portfolio</h1><p class="lead">A portfolio's return is a simple weighted average, but its risk is not. Risk depends on how the assets move together, which is why mixing two risky assets can lower risk. This chapter builds portfolio return, two-asset variance and the diversification effect, then shows why risk stops falling once enough assets are added. Running example: Maple Stock Fund and Birch Bond Fund.</p>
+<div class="warm"><h4>Warm-up from Day 8 · 2 minutes</h4>
+<div class="q"><p>W1. A sample of 64 monthly returns has a standard deviation of 12%. The standard error of the sample mean is closest to:</p><ol><li>0.19%</li><li>1.50%</li><li>12.00%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> \(12/64\): divides by n. <span class="tag">Divided by n instead of √n</span></div><div><b>B</b> Correct. \(12/\sqrt{64}=1.50\%\).</div><div><b>C</b> The SD of individual returns, not of the mean. <span class="tag">SD used for SE</span></div></div></details></div>
+<div class="q"><p>W2. A Type I error occurs when an analyst:</p><ol><li>Rejects a null hypothesis that is true</li><li>Fails to reject a null hypothesis that is false</li><li>Rejects a null hypothesis that is false</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Its probability is α.</div><div><b>B</b> This is a Type II error (probability β). <span class="tag">Type I/II swapped</span></div><div><b>C</b> A correct decision; its probability is the power, 1 − β. <span class="tag">Power confused with error</span></div></div></details></div></div>
+<div class="los"><b>Terms used here</b><div class="scroll"><table><thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>E(R)</td><td>Expected return</td><td>Probability-weighted average return an asset or portfolio is expected to earn</td></tr>
+<tr><td>w</td><td>Weight</td><td>Share of the portfolio's market value held in an asset; weights sum to 1</td></tr>
+<tr><td>σ</td><td>Sigma: standard deviation (SD)</td><td>Spread of returns; the usual measure of risk</td></tr>
+<tr><td>σ²</td><td>Variance</td><td>SD squared</td></tr>
+<tr><td>Cov</td><td>Covariance</td><td>How two returns move together, in squared-return units</td></tr>
+<tr><td>ρ</td><td>Rho: correlation coefficient</td><td>Covariance scaled to a range of −1 to +1</td></tr>
+<tr><td>n</td><td>Number of assets</td><td>Count of holdings in the portfolio</td></tr>
+<tr><td>SE</td><td>Standard error</td><td>Standard deviation of the sample mean (warm-up only)</td></tr></tbody></table></div></div>
+<div class="los"><b>By the end of this chapter you can</b><ol><li>Compute a portfolio's expected return as a weighted average.</li><li>Convert between covariance and correlation.</li><li>Compute the variance and standard deviation of a two-asset portfolio.</li><li>Explain how correlation drives the diversification benefit, including the ρ = +1, 0 and −1 cases.</li><li>Explain why portfolio risk of many assets is limited by average covariance, and count the covariance terms.</li></ol></div>
+<div class="pre"><h4>Guess first · 30 seconds</h4><ol><li>A 60/40 mix of a 20% SD fund and an 8% SD fund: is the portfolio SD above, equal to, or below 15.2%?</li><li>Can a portfolio of two risky assets have lower risk than either one?</li><li>If you hold 1,000 stocks, is portfolio risk about zero?</li></ol></div>
+<nav class="toc"><a href="#c1">1. Portfolio return</a><a href="#c2">2. Covariance and correlation</a><a href="#c3">3. Two-asset variance</a><a href="#c4">4. Diversification</a><a href="#c5">5. Many assets</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1"><p class="no">Concept 1 / 5</p><h2>Portfolio return: a weighted average</h2>
+<p class="def"><b>Definition.</b> A <b>portfolio</b> is a set of holdings treated as one investment. The <b>weight</b> (w) of an asset is its market value divided by total portfolio value, so the weights sum to 1. The portfolio's expected return, E(R<sub>p</sub>), is the weighted average of the assets' expected returns.</p>
+<div class="eq">\[E(R_p)=\sum_{i=1}^{n} w_i\,E(R_i)\]<small>w<sub>i</sub> weight of asset i · E(R<sub>i</sub>) expected return of asset i · n number of assets.</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Blended grade: a course with 60% weight on one exam and 40% on another. Each part contributes in proportion to its weight.</p></div>
+<p>Return is linear in the weights, so nothing interacts: a dollar in either asset earns what that asset earns. Risk will turn out not to be linear (Concept 3), and that gap is the whole point of diversification. The same weighted average works for realized period returns, as long as the weights are the start-of-period market values.</p>
+<h3>Step by step: Maple Stock Fund 10%, Birch Bond Fund 4%, 60/40</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Asset</th><th>Weight</th><th>E(R)</th><th>Contribution</th></tr></thead><tbody><tr><td>Maple Stock Fund</td><td>0.60</td><td>10%</td><td>6.0%</td></tr><tr><td>Birch Bond Fund</td><td>0.40</td><td>4%</td><td>1.6%</td></tr><tr class="tot"><td>Portfolio</td><td>1.00</td><td></td><td>7.6%</td></tr></tbody></table></div>
+<ol class="walk"><li>Check the weights sum to 1.</li><li>Multiply each weight by its expected return.</li><li>Add: 6.0% + 1.6% = <b>7.6%</b>.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Using the simple average (7.0%) when weights differ; weights that do not sum to 1; using book value instead of market value for weights.</p></div>
+<div class="check"><p><b>Check.</b> 25% in an asset returning 12% and 75% in an asset returning 4%. Portfolio return is closest to:</p><ol><li>6.0%</li><li>8.0%</li><li>16.0%</li></ol><details><summary>Show answer</summary><div><b>A.</b> 0.25 × 12 + 0.75 × 4 = 3 + 3 = 6%. B is the simple average. C adds the returns.</div></details></div></section>
+
+<section class="atom" id="c2"><p class="no">Concept 2 / 5</p><h2>Covariance and correlation: how two assets move together</h2>
+<p class="def"><b>Definition.</b> <b>Covariance</b> (Cov) measures whether two returns tend to be above or below their own means at the same time: positive if they move together, negative if they move opposite, near zero if unrelated. <b>Correlation</b> (ρ) is covariance divided by the product of the two standard deviations, which forces it into the range −1 to +1.</p>
+<div class="eq">\[\rho_{12}=\frac{\text{Cov}_{12}}{\sigma_1\sigma_2}\qquad\Longleftrightarrow\qquad \text{Cov}_{12}=\rho_{12}\,\sigma_1\sigma_2\]<small>Cov<sub>12</sub> covariance of assets 1 and 2 · σ<sub>1</sub>, σ<sub>2</sub> their standard deviations.</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Covariance is correlation in raw units, like a distance in miles; correlation is the unit-free version, like "closeness from 0 to 1".</p></div>
+<p>Day 5 introduced both. Here the useful direction is the second form: portfolio math needs covariance, but data sources usually quote correlation, so Cov = ρσ<sub>1</sub>σ<sub>2</sub> is the bridge. Covariance has no bounds and no easy size reading, while ρ = +1 means perfect lockstep, ρ = −1 perfect opposites, and ρ = 0 no linear relationship.</p>
+<h3>Step by step: Maple Stock vs Birch Bond, ρ = 0.2</h3>
+<ol class="walk"><li>σ<sub>Maple</sub> = 0.20 and σ<sub>Birch</sub> = 0.08 (as decimals, so the units stay squared returns).</li><li>Cov = 0.2 × 0.20 × 0.08 = <b>0.0032</b>.</li><li>Check: 0.0032 ÷ (0.20 × 0.08) = 0.2, back to ρ.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Treating covariance as bounded by ±1; forgetting to multiply by both SDs; reading ρ = 0 as "move in opposite directions" (that is ρ &lt; 0).</p></div>
+<div class="check"><p><b>Check.</b> ρ = −0.5, σ<sub>1</sub> = 10%, σ<sub>2</sub> = 30%. The covariance is closest to:</p><ol><li>−0.0150</li><li>−0.5000</li><li>−0.0015</li></ol><details><summary>Show answer</summary><div><b>A.</b> −0.5 × 0.10 × 0.30 = −0.015. B is ρ alone. C drops a factor of 10 (percent mishandled).</div></details></div></section>
+
+<section class="atom" id="c3"><p class="no">Concept 3 / 5</p><h2>Two-asset portfolio variance and standard deviation</h2>
+<p class="def"><b>Definition.</b> Portfolio variance is the variance of the portfolio's return. For two assets it has three parts: each asset's own variance scaled by the square of its weight, plus a cross term for how they move together.</p>
+<div class="eq">\[\sigma_p^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2\,w_1w_2\,\rho_{12}\sigma_1\sigma_2\qquad \sigma_p=\sqrt{\sigma_p^2}\]<small>The last term equals 2w<sub>1</sub>w<sub>2</sub>Cov<sub>12</sub>. The SD is the square root of the variance.</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Two noisy sensors averaged together: if their errors are independent they partly cancel; if the errors are identical they do not cancel at all.</p></div>
+<p>The cross term is what makes risk non-linear. When ρ is below 1 it is smaller than the straight weighted average of SDs would imply, so the portfolio is less risky than the average of its parts. Always compute the variance first, then take the square root at the end; the SD is not the weighted average of SDs.</p>
+<h3>Step by step: Maple 60%, Birch 40%, ρ = 0.2</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Term</th><th>Calculation</th><th>Value</th></tr></thead><tbody>
+<tr><td>Maple own</td><td>0.60² × 0.20² = 0.36 × 0.04</td><td>0.014400</td></tr>
+<tr><td>Birch own</td><td>0.40² × 0.08² = 0.16 × 0.0064</td><td>0.001024</td></tr>
+<tr><td>Cross</td><td>2 × 0.60 × 0.40 × 0.0032</td><td>0.001536</td></tr>
+<tr class="tot"><td>Variance</td><td>sum</td><td>0.016960</td></tr>
+<tr class="tot"><td>SD</td><td>√0.016960</td><td><b>13.02%</b></td></tr></tbody></table></div>
+<ol class="walk"><li>Square each weight and each SD, and multiply within each asset.</li><li>Build the cross term with the covariance 0.0032 from Concept 2 and the factor 2.</li><li>Add the three terms, then take the square root: 13.02%, below the weighted-average SD of 0.6 × 20 + 0.4 × 8 = 15.2%.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Forgetting the factor 2 in the cross term; not squaring the weights; reporting the variance (0.01696) as the SD; averaging SDs with the weights.</p></div>
+<div class="check"><p><b>Check.</b> 50/50 in two assets, each with σ = 10% and ρ = 0.5. The portfolio SD is closest to:</p><ol><li>7.50%</li><li>8.66%</li><li>10.00%</li></ol><details><summary>Show answer</summary><div><b>B.</b> Variance = 0.25 × 0.01 + 0.25 × 0.01 + 2 × 0.25 × 0.5 × 0.01 = 0.0075; SD = 8.66%. A is the variance read as an SD. C ignores correlation (ρ = 1 case).</div></details></div></section>
+
+<section class="atom" id="c4"><p class="no">Concept 4 / 5</p><h2>Diversification: correlation sets the benefit</h2>
+<p class="def"><b>Definition.</b> <b>Diversification</b> is spreading money across assets whose returns are not perfectly correlated, so that part of each asset's risk cancels. The <b>diversification benefit</b> is the drop in portfolio SD below the weighted average of the assets' SDs.</p>
+<div class="analogy"><h4>Analogy</h4><p>An umbrella seller and an ice-cream seller on one beach. Rain hurts one and helps the other, so the combined income is steadier than either alone.</p></div>
+<p>With the same weights and SDs as Concept 3, only ρ changes in the table below. At ρ = +1 the cross term is as large as it can be and the portfolio SD is exactly the weighted average (15.2%), so there is no benefit. Each step down in ρ shrinks the cross term, and at ρ = −1 the SDs can offset fully. Expected return stays at 7.6% throughout: the benefit comes free, with no loss of return.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Correlation ρ</th><th>Portfolio variance</th><th>Portfolio SD</th><th>Benefit vs 15.2%</th></tr></thead><tbody>
+<tr><td>+1.0</td><td>0.023104</td><td>15.20%</td><td>0.00</td></tr>
+<tr><td>+0.2</td><td>0.016960</td><td>13.02%</td><td>2.18</td></tr>
+<tr><td>0.0</td><td>0.015424</td><td>12.42%</td><td>2.78</td></tr>
+<tr><td>−1.0</td><td>0.007744</td><td>8.80%</td><td>6.40</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 680 270" role="img" aria-label="Line chart of portfolio standard deviation against the weight in Maple Stock Fund for correlations of plus 1, plus 0.2 and minus 1"><line x1="70" y1="190" x2="640" y2="190" class="grid"/><line x1="70" y1="40" x2="70" y2="190" class="grid"/>
+<text x="62" y="194" text-anchor="end" class="lab">0%</text><text x="62" y="119" text-anchor="end" class="lab">10%</text><text x="62" y="44" text-anchor="end" class="lab">20%</text>
+<line x1="70" y1="115" x2="640" y2="115" class="grid" opacity=".5"/><line x1="70" y1="40" x2="640" y2="40" class="grid" opacity=".5"/>
+<text x="70" y="210" text-anchor="middle" class="lab">0%</text><text x="355" y="210" text-anchor="middle" class="lab">50%</text><text x="640" y="210" text-anchor="middle" class="lab">100%</text>
+<polyline points="70.0,130.0 75.7,129.1 81.4,128.2 87.1,127.3 92.8,126.4 98.5,125.5 104.2,124.6 109.9,123.7 115.6,122.8 121.3,121.9 127.0,121.0 132.7,120.1 138.4,119.2 144.1,118.3 149.8,117.4 155.5,116.5 161.2,115.6 166.9,114.7 172.6,113.8 178.3,112.9 184.0,112.0 189.7,111.1 195.4,110.2 201.1,109.3 206.8,108.4 212.5,107.5 218.2,106.6 223.9,105.7 229.6,104.8 235.3,103.9 241.0,103.0 246.7,102.1 252.4,101.2 258.1,100.3 263.8,99.4 269.5,98.5 275.2,97.6 280.9,96.7 286.6,95.8 292.3,94.9 298.0,94.0 303.7,93.1 309.4,92.2 315.1,91.3 320.8,90.4 326.5,89.5 332.2,88.6 337.9,87.7 343.6,86.8 349.3,85.9 355.0,85.0 360.7,84.1 366.4,83.2 372.1,82.3 377.8,81.4 383.5,80.5 389.2,79.6 394.9,78.7 400.6,77.8 406.3,76.9 412.0,76.0 417.7,75.1 423.4,74.2 429.1,73.3 434.8,72.4 440.5,71.5 446.2,70.6 451.9,69.7 457.6,68.8 463.3,67.9 469.0,67.0 474.7,66.1 480.4,65.2 486.1,64.3 491.8,63.4 497.5,62.5 503.2,61.6 508.9,60.7 514.6,59.8 520.3,58.9 526.0,58.0 531.7,57.1 537.4,56.2 543.1,55.3 548.8,54.4 554.5,53.5 560.2,52.6 565.9,51.7 571.6,50.8 577.3,49.9 583.0,49.0 588.7,48.1 594.4,47.2 600.1,46.3 605.8,45.4 611.5,44.5 617.2,43.6 622.9,42.7 628.6,41.8 634.3,40.9 640.0,40.0" fill="none" stroke="var(--s5)" stroke-width="2.5" stroke-dasharray="6 5"/>
+<polyline points="70.0,130.0 75.7,130.3 81.4,130.5 87.1,130.7 92.8,130.9 98.5,131.0 104.2,131.1 109.9,131.2 115.6,131.2 121.3,131.2 127.0,131.1 132.7,131.0 138.4,130.9 144.1,130.7 149.8,130.5 155.5,130.3 161.2,130.0 166.9,129.7 172.6,129.3 178.3,128.9 184.0,128.5 189.7,128.1 195.4,127.6 201.1,127.1 206.8,126.5 212.5,125.9 218.2,125.3 223.9,124.7 229.6,124.0 235.3,123.3 241.0,122.6 246.7,121.8 252.4,121.1 258.1,120.3 263.8,119.5 269.5,118.6 275.2,117.8 280.9,116.9 286.6,116.0 292.3,115.0 298.0,114.1 303.7,113.1 309.4,112.2 315.1,111.2 320.8,110.2 326.5,109.2 332.2,108.1 337.9,107.1 343.6,106.0 349.3,104.9 355.0,103.8 360.7,102.7 366.4,101.6 372.1,100.5 377.8,99.4 383.5,98.2 389.2,97.0 394.9,95.9 400.6,94.7 406.3,93.5 412.0,92.3 417.7,91.1 423.4,89.9 429.1,88.7 434.8,87.5 440.5,86.2 446.2,85.0 451.9,83.8 457.6,82.5 463.3,81.2 469.0,80.0 474.7,78.7 480.4,77.4 486.1,76.1 491.8,74.9 497.5,73.6 503.2,72.3 508.9,71.0 514.6,69.7 520.3,68.4 526.0,67.0 531.7,65.7 537.4,64.4 543.1,63.1 548.8,61.7 554.5,60.4 560.2,59.1 565.9,57.7 571.6,56.4 577.3,55.0 583.0,53.7 588.7,52.3 594.4,51.0 600.1,49.6 605.8,48.2 611.5,46.9 617.2,45.5 622.9,44.1 628.6,42.8 634.3,41.4 640.0,40.0" fill="none" stroke="var(--clay)" stroke-width="3.5"/>
+<polyline points="70.0,130.0 75.7,132.1 81.4,134.2 87.1,136.3 92.8,138.4 98.5,140.5 104.2,142.6 109.9,144.7 115.6,146.8 121.3,148.9 127.0,151.0 132.7,153.1 138.4,155.2 144.1,157.3 149.8,159.4 155.5,161.5 161.2,163.6 166.9,165.7 172.6,167.8 178.3,169.9 184.0,172.0 189.7,174.1 195.4,176.2 201.1,178.3 206.8,180.4 212.5,182.5 218.2,184.6 223.9,186.7 229.6,188.8 232.9,190.0 235.3,189.1 241.0,187.0 246.7,184.9 252.4,182.8 258.1,180.7 263.8,178.6 269.5,176.5 275.2,174.4 280.9,172.3 286.6,170.2 292.3,168.1 298.0,166.0 303.7,163.9 309.4,161.8 315.1,159.7 320.8,157.6 326.5,155.5 332.2,153.4 337.9,151.3 343.6,149.2 349.3,147.1 355.0,145.0 360.7,142.9 366.4,140.8 372.1,138.7 377.8,136.6 383.5,134.5 389.2,132.4 394.9,130.3 400.6,128.2 406.3,126.1 412.0,124.0 417.7,121.9 423.4,119.8 429.1,117.7 434.8,115.6 440.5,113.5 446.2,111.4 451.9,109.3 457.6,107.2 463.3,105.1 469.0,103.0 474.7,100.9 480.4,98.8 486.1,96.7 491.8,94.6 497.5,92.5 503.2,90.4 508.9,88.3 514.6,86.2 520.3,84.1 526.0,82.0 531.7,79.9 537.4,77.8 543.1,75.7 548.8,73.6 554.5,71.5 560.2,69.4 565.9,67.3 571.6,65.2 577.3,63.1 583.0,61.0 588.7,58.9 594.4,56.8 600.1,54.7 605.8,52.6 611.5,50.5 617.2,48.4 622.9,46.3 628.6,44.2 634.3,42.1 640.0,40.0" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+<circle cx="412.0" cy="92.3" r="5" fill="var(--clay)"/>
+<text x="404.0" y="80.3" text-anchor="end" class="val">60/40, ρ = 0.2: 13.0%</text>
+<text x="170" y="110" class="lab" transform="rotate(-20 170 110)">ρ = +1 (straight line)</text>
+<text x="150" y="168" class="lab">ρ = −1</text>
+<text x="355" y="236" text-anchor="middle" class="lab">Weight in Maple Stock Fund (rest in Birch Bond Fund)</text><text x="355" y="256" text-anchor="middle" class="lab">Vertical axis: portfolio standard deviation</text></svg><figcaption>Figure 1. Portfolio standard deviation against the weight in the stock fund. Lower correlation bends the curve below the straight line; at ρ = −1 it touches 0% near 29% stock.</figcaption></figure>
+<h3>Step by step: the two extreme cases</h3>
+<ol class="walk"><li>ρ = +1: the formula collapses to \(\sigma_p=w_1\sigma_1+w_2\sigma_2=12+3.2=15.2\%\).</li><li>ρ = −1: it collapses to \(\sigma_p=|w_1\sigma_1-w_2\sigma_2|=|12-3.2|=8.8\%\).</li><li>At ρ = −1 a mix exists with zero risk: set \(w_1\sigma_1=w_2\sigma_2\), giving about 28.6% Maple and 71.4% Birch.</li><li>For any ρ &lt; +1 the SD is below the weighted average. This is the "free lunch" of diversification.</li></ol>
+<p><b>Guess #1 and #2 answers:</b> below 15.2% (13.02%); and yes, but only when ρ is low enough. Here the 60/40 mix at ρ = 0.2 (13.02%) is still above Birch alone (8%), while at ρ = −1 a 29/71 mix reaches 0%.</p>
+<div class="trap"><h4>Exam trap</h4><p>Thinking ρ = 0 gives the maximum benefit (ρ = −1 does); expecting a benefit when ρ = +1; assuming diversification lowers expected return (it does not).</p></div>
+<div class="check"><p><b>Check.</b> Which correlation gives the portfolio the lowest risk, all else equal?</p><ol><li>+0.8</li><li>0.0</li><li>−0.4</li></ol><details><summary>Show answer</summary><div><b>C.</b> A lower (more negative) correlation shrinks the cross term the most. A is closest to no benefit. B treats zero as the minimum.</div></details></div></section>
+
+<section class="atom" id="c5"><p class="no">Concept 5 / 5</p><h2>Many assets: the covariance floor</h2>
+<p class="def"><b>Definition.</b> With n assets, portfolio variance has n variance terms and n(n − 1)/2 distinct covariance pairs (each pair appears twice in the full matrix of all covariances). For an <b>equal-weighted</b> portfolio (each w = 1/n) it simplifies to a mix of the average variance and the average covariance.</p>
+<div class="eq">\[\sigma_p^2=\frac{1}{n}\,\overline{\sigma^2}+\left(1-\frac{1}{n}\right)\overline{\text{Cov}}\]<small>Overlined terms are averages across the assets and pairs. As n grows, the first term vanishes and the second approaches the average covariance.</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Crowd noise: the individual quirks of many people average out, but the shared mood of the whole crowd does not.</p></div>
+<p>Each added asset brings its own idiosyncratic risk, which averages away as 1/n, but the covariances pile up much faster than the variances. So risk falls quickly at first and then flattens at the average covariance: the market-wide risk shared by all the assets, which cannot be diversified away. Zero risk is reachable only if the average covariance is zero.</p>
+<h3>Step by step: every asset SD = 20%, every pair ρ = 0.3</h3>
+<ol class="walk"><li>Average variance = 0.04; average covariance = 0.3 × 0.04 = 0.012.</li><li>n = 5: 0.04/5 + 0.8 × 0.012 = 0.008 + 0.0096 = 0.0176, SD = 13.27%.</li><li>n = 20: 0.002 + 0.95 × 0.012 = 0.0134, SD = 11.58%.</li><li>n → ∞: variance → 0.012, SD → <b>10.95%</b>, the floor.</li><li>Covariance pairs: n = 2 → 1, n = 5 → 10, n = 20 → 190.</li></ol>
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Bar chart: equal-weighted portfolio standard deviation falls from 20.0 to 10.9 percent as the number of assets grows"><line x1="30" y1="190" x2="660" y2="190" class="grid"/><rect x="90" y="-10.0" width="80" height="200.0" rx="4" fill="var(--s5)"/><text x="130" y="-18.0" text-anchor="middle" class="val">20.0%</text><text x="130" y="212" text-anchor="middle" class="lab">n = 1</text><rect x="215" y="28.8" width="80" height="161.2" rx="4" fill="var(--s5)"/><text x="255" y="20.8" text-anchor="middle" class="val">16.1%</text><text x="255" y="212" text-anchor="middle" class="lab">n = 2</text><rect x="340" y="57.3" width="80" height="132.7" rx="4" fill="var(--s5)"/><text x="380" y="49.3" text-anchor="middle" class="val">13.3%</text><text x="380" y="212" text-anchor="middle" class="lab">n = 5</text><rect x="465" y="74.2" width="80" height="115.8" rx="4" fill="var(--s5)"/><text x="505" y="66.2" text-anchor="middle" class="val">11.6%</text><text x="505" y="212" text-anchor="middle" class="lab">n = 20</text><rect x="590" y="80.5" width="80" height="109.5" rx="4" fill="var(--clay)"/><text x="630" y="72.5" text-anchor="middle" class="val">11.0%</text><text x="630" y="212" text-anchor="middle" class="lab">n = ∞</text><text x="340" y="238" text-anchor="middle" class="lab">Equal-weighted portfolio SD; every asset has SD 20% and every pair has correlation 0.3</text></svg><figcaption>Figure 2. Risk falls fast for the first few assets, then flattens at the average-covariance floor (10.95%).</figcaption></figure>
+<p><b>Guess #3 answer:</b> no. With 1,000 stocks the idiosyncratic part is gone, but market-wide risk (the average covariance) remains.</p>
+<div class="trap"><h4>Exam trap</h4><p>Claiming enough assets drives risk to zero; counting n² or n(n − 1) pairs instead of n(n − 1)/2; assuming the benefit keeps growing at the same rate with each added asset.</p></div>
+<div class="check"><p><b>Check.</b> How many distinct covariance terms does a 6-asset portfolio have?</p><ol><li>15</li><li>30</li><li>36</li></ol><details><summary>Show answer</summary><div><b>A.</b> 6 × 5 / 2 = 15. B counts each pair twice. C is n².</div></details></div></section>
+
+<div class="sum"><ul><li>Portfolio return is the weighted average of asset returns; weights are market values and sum to 1.</li><li>Cov = ρσ<sub>1</sub>σ<sub>2</sub>; ρ lies between −1 and +1, covariance has no bounds.</li><li>Two-asset variance = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂; take the square root last.</li><li>Portfolio SD ≤ weighted-average SD, with equality only at ρ = +1. ρ = −1 gives the largest benefit.</li><li>Diversification lowers risk without lowering expected return.</li><li>With many assets, risk falls to the average covariance, never to zero; n assets have n(n − 1)/2 covariance pairs.</li></ul></div>
+
+<h2 id="qs">Practice Questions</h2><p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. A portfolio holds 30% in a fund with an expected return of 12% and 70% in a fund with an expected return of 5%. The portfolio expected return is closest to:</p><ol><li>8.5%</li><li>7.1%</li><li>17.0%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> The simple average, ignoring weights. <span class="tag">Equal weights assumed</span></div><div><b>B</b> Correct. 0.30 × 12 + 0.70 × 5 = 3.6 + 3.5 = 7.1%.</div><div><b>C</b> Sums the two returns. <span class="tag">Added instead of weighted</span></div></div></details></div><div class="q"><p>2. Two assets are combined in the same proportions in three different portfolios. All else equal, the portfolio with the lowest standard deviation has an asset correlation of:</p><ol><li>+0.8</li><li>0.0</li><li>−0.4</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Highest correlation, smallest benefit. <span class="tag">Reversed property</span></div><div><b>B</b> Zero is not the lowest possible value. <span class="tag">Zero treated as minimum</span></div><div><b>C</b> Correct. The lowest correlation shrinks the cross term the most.</div></div></details></div><div class="q"><p>3. Two assets have standard deviations of 10% and 20% and a correlation of 0.5. Their covariance is closest to:</p><ol><li>0.0100</li><li>0.0200</li><li>0.1500</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 0.5 × 0.10 × 0.20 = 0.0100.</div><div><b>B</b> Product of the SDs without ρ. <span class="tag">Omitted item</span></div><div><b>C</b> 0.5 × (0.10 + 0.20): adds the SDs instead of multiplying. <span class="tag">Added instead of multiplied</span></div></div></details></div><div class="q"><p>4. A portfolio is 50% asset X and 50% asset Y. Each has a standard deviation of 10% and the correlation is 0.5. The portfolio standard deviation is closest to:</p><ol><li>10.00%</li><li>8.66%</li><li>7.50%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Weighted-average SD, which assumes ρ = +1. <span class="tag">Correlation ignored</span></div><div><b>B</b> Correct. Variance = 0.0025 + 0.0025 + 2 × 0.25 × 0.5 × 0.01 = 0.0075; SD = √0.0075 = 8.66%.</div><div><b>C</b> The variance (0.0075) reported as a percentage. <span class="tag">Variance used for SD</span></div></div></details></div><div class="q"><p>5. Two assets have a correlation of −1 and standard deviations of 20% and 10%. A portfolio with 1/3 in the first and 2/3 in the second has a standard deviation closest to:</p><ol><li>13.3%</li><li>6.7%</li><li>0.0%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Weighted-average SD (the ρ = +1 result). <span class="tag">Wrong correlation case</span></div><div><b>B</b> Only the first asset's contribution, 20% ÷ 3. <span class="tag">Omitted item</span></div><div><b>C</b> Correct. At ρ = −1, SD = |⅓ × 20 − ⅔ × 10| = |6.67 − 6.67| = 0.</div></div></details></div><div class="q"><p>6. As the number of assets in an equal-weighted portfolio becomes very large, portfolio variance approaches:</p><ol><li>The average covariance between the assets</li><li>Zero</li><li>The average variance of the individual assets</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. The 1/n variance term vanishes; the shared (covariance) risk remains.</div><div><b>B</b> Diversification removes only the non-shared risk. <span class="tag">Risk fully eliminated</span></div><div><b>C</b> That is the n = 1 case. <span class="tag">Single-asset case</span></div></div></details></div><div class="q"><p>7. The number of distinct covariance terms in a 10-asset portfolio is:</p><ol><li>90</li><li>45</li><li>100</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> n(n − 1) counts each pair twice. <span class="tag">Pairs double counted</span></div><div><b>B</b> Correct. 10 × 9 / 2 = 45.</div><div><b>C</b> n², which also includes the variances. <span class="tag">Squared n</span></div></div></details></div><div class="q"><p>8. Which statement about covariance and correlation is most accurate?</p><ol><li>Covariance is bounded between −1 and +1</li><li>A correlation of zero means the assets move in opposite directions</li><li>Correlation is covariance divided by the product of the two standard deviations</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> That bound belongs to correlation. <span class="tag">Covariance confused with correlation</span></div><div><b>B</b> Opposite movement is ρ &lt; 0; zero means no linear relationship. <span class="tag">Zero treated as negative</span></div><div><b>C</b> Correct. ρ = Cov ÷ (σ₁σ₂).</div></div></details></div></article>
+<style id="done-css">article{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.donebar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,0);transition:transform .25s ease,opacity .25s ease,color .15s;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 9px;border:1px solid var(--line,#e8e6dc);border-radius:999px;background:color-mix(in srgb,var(--bg,#faf9f5) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 4px 18px rgba(20,20,19,.10);color:var(--mute,#6b6a64);font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.donebar.hide{transform:translate(-50%,calc(100% + 28px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+.donebar:hover,.donebar[aria-pressed=true]{color:var(--clayd,#b85c3e)}
+.donebar svg{width:24px;height:24px;flex:none}.donebar .tr{fill:none;stroke:var(--line,#e8e6dc);stroke-width:2.5}.donebar .pg{fill:none;stroke:#d97757;stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .12s}.donebar .ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.donebar[aria-pressed=true] .ctr{fill:#d97757}.donebar[aria-pressed=true] .ck{opacity:1}.donebar .ctr{fill:none}.donebar .on{display:none}.donebar[aria-pressed=true] .on{display:inline}.donebar[aria-pressed=true] .off{display:none}
+.donebar:focus-visible{outline:2px solid #d97757;outline-offset:2px}@media print{.donebar{display:none}}</style>
+<button type="button" class="donebar" id="mark-done" aria-pressed="false" title="Saved in this browser only"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="10"/><circle class="pg" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/><circle class="ctr" cx="12" cy="12" r="8"/><path class="ck" d="M8.3 12.4l2.6 2.6 4.8-5.2"/></svg><span class="off">Mark done</span><span class="on">Done</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+<script src="../../assets/sync.js" defer></script>
+<script id="done-js">window.cfaDone=(function(){var k="cfa-done:"+location.pathname.split("/").pop(),b=document.getElementById("mark-done"),pg=b.querySelector(".pg"),de=document.documentElement,last=0;
+function get(){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
+function paint(v){b.setAttribute("aria-pressed",v?"true":"false")}
+function set(v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}paint(v);document.dispatchEvent(new CustomEvent("cfa-done-change",{detail:{key:k,done:v}}))}
+b.onclick=function(){set(!get())};paint(get());
+function upd(){var y=window.scrollY,max=de.scrollHeight-innerHeight,p=max>0?Math.min(1,y/max):1;pg.style.strokeDashoffset=62.83*(1-p);
+b.classList.toggle("hide",y>last+4&&y>120&&max-y>160);if(Math.abs(y-last)>4)last=y}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+return{key:k,get:get,set:set}})()</script>
+</body>
+</html>
