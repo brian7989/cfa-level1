@@ -30,6 +30,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 7 | QM review | [Quantitative Methods review, Days 1 to 6](../lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html) | pending |
 | 8 | QM-07 | [Estimation and hypothesis testing](../lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html) | pending |
 | 9 | QM-08 | [Portfolio return and risk](../lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html) | pending |
+| 10 | QM-09 | [Simulation: Monte Carlo and bootstrap](../lessons/01-quantitative-methods/day-010-simulation-monte-carlo-bootstrap.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

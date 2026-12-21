@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Day 10: Simulation: Monte Carlo and bootstrap resampling</title>
+<meta name="claude:search" content="A CFA Level 1 study chapter on simulation methods: why simulate, the Monte Carlo steps, how the number of trials sets accuracy, bootstrap resampling, and when to use each, with worked examples and mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article><p class="over">CFA Level I&nbsp;· Quantitative Methods&nbsp;· Day&nbsp;10&nbsp;· 5&nbsp;concepts&nbsp;· ~25&nbsp;min</p><h1>Simulation: Monte Carlo and bootstrap resampling</h1><p class="lead">Some questions have no tidy formula: the value of a security whose payoff depends on the whole price path, or the odds that a retirement plan runs dry. Simulation answers them by brute force: generate thousands of random scenarios and look at the results. This chapter covers the two methods the curriculum names, Monte Carlo simulation and bootstrap resampling, plus how accuracy depends on the number of trials.</p>
+<div class="warm"><h4>Warm-up from Day 9 · 2 minutes</h4><div class="q"><p>W1. A portfolio is 50% asset X and 50% asset Y. Each has a standard deviation (SD) of 10% and the correlation (ρ) is 0.5. The portfolio SD is closest to:</p><ol><li>10.00%</li><li>8.66%</li><li>7.50%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Weighted-average SD, which assumes ρ = +1. <span class="tag">Correlation ignored</span></div><div><b>B</b> Correct. Variance = 0.0025 + 0.0025 + 2 × 0.25 × 0.5 × 0.01 = 0.0075; SD = √0.0075 = 8.66%.</div><div><b>C</b> The variance (0.0075) reported as a percentage. <span class="tag">Variance used for SD</span></div></div></details></div><div class="q"><p>W2. The number of distinct covariance terms in a 10-asset portfolio is:</p><ol><li>90</li><li>45</li><li>100</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> n(n − 1) counts each pair twice. <span class="tag">Pairs double counted</span></div><div><b>B</b> Correct. 10 × 9 / 2 = 45.</div><div><b>C</b> n², which also includes the variances. <span class="tag">Squared n</span></div></div></details></div></div>
+<div class="los"><b>Terms used here</b><div class="scroll"><table><thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead><tbody><tr><td>MC</td><td>Monte Carlo (simulation)</td><td>Method that estimates an outcome by running many random trials; named after the casino</td></tr><tr><td>N</td><td>Number of trials</td><td>How many random trials a Monte Carlo simulation runs</td></tr><tr><td>B</td><td>Number of resamples</td><td>How many bootstrap resamples are drawn</td></tr><tr><td>μ</td><td>Mu: expected return</td><td>Mean of the return distribution assumed in the model</td></tr><tr><td>σ</td><td>Sigma: standard deviation (SD)</td><td>Spread of returns; the usual measure of risk</td></tr><tr><td>z</td><td>Standard normal draw</td><td>Random value from a normal distribution with mean 0 and SD 1</td></tr><tr><td>V₀, V<sub>T</sub></td><td>Starting and ending value</td><td>Value now and at the end of the horizon T</td></tr><tr><td>s</td><td>Sample standard deviation</td><td>SD of the simulated outcomes or of the data</td></tr><tr><td>SE</td><td>Standard error</td><td>Standard deviation of an estimate; how much it would vary from run to run</td></tr><tr><td>ρ</td><td>Rho: correlation coefficient</td><td>Scaled covariance, from −1 to +1 (warm-up only)</td></tr></tbody></table></div></div>
+<div class="los"><b>By the end of this chapter you can</b><ol><li>Explain why simulation is used when no closed-form answer exists.</li><li>List the steps of a Monte Carlo simulation and run a small one by hand.</li><li>Compute the standard error of a Monte Carlo estimate and explain how the number of trials affects it.</li><li>Describe bootstrap resampling, including why sampling is with replacement.</li><li>Distinguish Monte Carlo from bootstrap and state the limitations of each.</li></ol></div>
+<div class="pre"><h4>Guess first · 30 seconds</h4><ol><li>You average 10 random trials. Is the answer exact?</li><li>To make a simulation 10 times more accurate, do you need 10 times more trials?</li><li>Can you bootstrap by picking data points without putting them back?</li></ol></div>
+<nav class="toc"><a href="#c1">1. Why simulate</a><a href="#c2">2. Monte Carlo steps</a><a href="#c3">3. Trials and accuracy</a><a href="#c4">4. Bootstrap</a><a href="#c5">5. Which method</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1"><p class="no">Concept 1 / 5</p><h2>Why simulate: when no formula exists</h2>
+<p class="def"><b>Definition.</b> <b>Simulation</b> estimates the distribution of an outcome by generating many random scenarios, computing the outcome in each, and summarizing the results. It is used when an <b>analytic</b> (closed-form formula) answer is unavailable or too hard.</p>
+<div class="analogy"><h4>Analogy</h4><p>Load testing instead of proving a bound: you cannot derive the server's behavior on paper, so you fire a million random requests and measure.</p></div>
+<p>Everything so far in Quantitative Methods had a formula: portfolio variance, confidence intervals, t-tests. Those formulas lean on tidy assumptions such as normal returns and simple payoffs. Real problems break the assumptions: payoffs that depend on the path the price took, several correlated risk factors at once, or odd distributions. Simulation trades elegance for flexibility: if you can describe how one scenario unfolds, you can run it many times.</p>
+<div class="scroll"><table><thead><tr><th>Typical use</th><th>Why a formula struggles</th></tr></thead><tbody>
+<tr><td>Value a complex derivative or mortgage-backed security</td><td>Payoff depends on the whole price or rate path</td></tr>
+<tr><td>Estimate loss risk of a portfolio (for example value at risk)</td><td>Many correlated risk factors, non-normal returns</td></tr>
+<tr><td>Test a retirement plan or investment strategy</td><td>Returns, withdrawals and inflation interact over decades</td></tr></tbody></table></div>
+<div class="trap"><h4>Exam trap</h4><p>Treating simulation as a way to get an exact answer. It produces an estimate with sampling error, and it is not needed when a simple formula already works.</p></div>
+<div class="check"><p><b>Check.</b> Simulation is most useful when:</p><ol><li>The outcome follows a simple, known formula</li><li>No closed-form answer exists or the payoff depends on a path</li><li>The sample is too small to compute a mean</li></ol><details><summary>Show answer</summary><div><b>B.</b> The point of simulation is problems without a tidy formula. A does not need it. C confuses simulation with small-sample statistics.</div></details></div></section>
+
+<section class="atom" id="c2"><p class="no">Concept 2 / 5</p><h2>Monte Carlo simulation: the steps</h2>
+<p class="def"><b>Definition.</b> <b>Monte Carlo (MC) simulation</b> draws random values for the uncertain inputs from <b>assumed</b> probability distributions, computes the outcome for each draw, repeats for N trials, and summarizes the N outcomes (mean, standard deviation, percentiles).</p>
+<div class="analogy"><h4>Analogy</h4><p>Rolling weighted dice thousands of times to learn the game's odds instead of deriving them.</p></div>
+<p>The random draws come from a random number generator that produces uniform values between 0 and 1; software then converts them into draws from the chosen distribution (for example a standard normal z). Because the inputs are assumed, the quality of the answer is capped by the quality of the assumptions.</p>
+<div class="steps"><div><b>1</b><span>Specify the quantity to estimate and the model that links inputs to it.</span></div><div><b>2</b><span>Assume a distribution for each uncertain input (and correlations between inputs).</span></div><div><b>3</b><span>Draw random values for the inputs: one trial.</span></div><div><b>4</b><span>Compute the outcome for that trial.</span></div><div><b>5</b><span>Repeat steps 3 and 4 for N trials.</span></div><div><b>6</b><span>Summarize the N outcomes: mean, SD, percentiles, probability of loss.</span></div></div>
+<div class="eq">\[V_T=V_0\,(1+R)\qquad R=\mu+\sigma z\]<small>V<sub>0</sub> starting value · R one-year return · μ assumed expected return · σ assumed SD · z random standard normal draw.</small></div>
+<h3>Step by step: Maple Growth Fund, $100, μ = 8%, σ = 20%, five trials</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Trial</th><th>z draw</th><th>Return R = 0.08 + 0.20z</th><th>Ending value</th></tr></thead><tbody>
+<tr><td>1</td><td>−1.2</td><td>−16%</td><td>$84</td></tr><tr><td>2</td><td>0.3</td><td>14%</td><td>$114</td></tr><tr><td>3</td><td>0.9</td><td>26%</td><td>$126</td></tr><tr><td>4</td><td>−0.4</td><td>0%</td><td>$100</td></tr><tr><td>5</td><td>1.5</td><td>38%</td><td>$138</td></tr>
+<tr class="tot"><td>Mean</td><td></td><td></td><td>$112.40</td></tr></tbody></table></div>
+<ol class="walk"><li>Turn each z into a return: trial 1 is 0.08 + 0.20 × (−1.2) = −16%.</li><li>Turn each return into a value: 100 × (1 − 0.16) = $84.</li><li>Average the five values: 562 ÷ 5 = <b>$112.40</b>. The sample SD is about $21.2.</li><li>The true expected value is 100 × 1.08 = $108. Five trials landed $4.40 away: that gap is sampling error, shrunk by running more trials (Concept 3).</li></ol>
+<p><b>Guess #1 answer:</b> no. Ten trials give a rough estimate with noticeable error.</p>
+<div class="trap"><h4>Exam trap</h4><p>Believing MC discovers the true distribution: it only propagates the assumed one. Bad inputs (wrong distribution, ignored correlation) give a precise but wrong answer.</p></div>
+<div class="check"><p><b>Check.</b> Which step comes right after specifying the model?</p><ol><li>Draw random values for the inputs</li><li>Assume a probability distribution for each uncertain input</li><li>Average the simulated outcomes</li></ol><details><summary>Show answer</summary><div><b>B.</b> Distributions are assumed before any draws. A is step 3. C is the last step.</div></details></div></section>
+
+<section class="atom" id="c3"><p class="no">Concept 3 / 5</p><h2>Number of trials and accuracy; limitations</h2>
+<p class="def"><b>Definition.</b> The <b>standard error</b> (SE) of a Monte Carlo estimate is the standard deviation of the simulated outcomes divided by the square root of the number of trials. It measures how far the estimated mean is likely to sit from the true model value.</p>
+<div class="eq">\[SE=\frac{s}{\sqrt{N}}\]<small>s sample standard deviation of the N simulated outcomes · N number of trials.</small></div>
+<div class="analogy"><h4>Analogy</h4><p>Polling: surveying 4 times as many voters only halves the margin of error.</p></div>
+<p>This is the same standard error of the mean from Day 8, applied to simulated draws. The square root is the catch: accuracy has diminishing returns, so each extra digit of precision costs 100 times more trials. Running more trials is cheap on a computer but never free.</p>
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Bar chart: Monte Carlo standard error falls from 2.00 dollars at 100 trials to 0.20 dollars at 10,000 trials"><line x1="30" y1="190" x2="660" y2="190" class="grid"/><rect x="90" y="30.0" width="80" height="160.0" rx="4" fill="var(--s5)"/><text x="130" y="22.0" text-anchor="middle" class="val">$2.00</text><text x="130" y="212" text-anchor="middle" class="lab">N = 100</text><rect x="230" y="110.0" width="80" height="80.0" rx="4" fill="var(--s5)"/><text x="270" y="102.0" text-anchor="middle" class="val">$1.00</text><text x="270" y="212" text-anchor="middle" class="lab">N = 400</text><rect x="370" y="158.0" width="80" height="32.0" rx="4" fill="var(--s5)"/><text x="410" y="150.0" text-anchor="middle" class="val">$0.40</text><text x="410" y="212" text-anchor="middle" class="lab">N = 2,500</text><rect x="510" y="174.0" width="80" height="16.0" rx="4" fill="var(--clay)"/><text x="550" y="166.0" text-anchor="middle" class="val">$0.20</text><text x="550" y="212" text-anchor="middle" class="lab">N = 10,000</text><text x="340" y="240" text-anchor="middle" class="lab">Number of trials N (outcome SD = $20)</text></svg><figcaption>Figure 1. Monte Carlo standard error against number of trials. A 100-fold increase in trials buys only a 10-fold gain in accuracy.</figcaption></figure>
+<h3>Step by step: outcome SD of $20</h3>
+<ol class="walk"><li>N = 100: SE = 20 ÷ √100 = 20 ÷ 10 = <b>$2.00</b>.</li><li>N = 400: 20 ÷ 20 = <b>$1.00</b>. Four times the trials, half the error.</li><li>N = 10,000: 20 ÷ 100 = <b>$0.20</b>. A 95% range is roughly the estimate ± 1.96 × 0.20, about ± $0.39.</li></ol>
+<p><b>Guess #2 answer:</b> no. Ten times more accuracy needs 100 times more trials.</p>
+<h3>Limitations</h3>
+<ul><li><b>Garbage in, garbage out:</b> results depend on the assumed distributions, parameters and correlations.</li><li><b>Estimate only:</b> it gives numbers, not an analytic cause-and-effect formula showing why the outcome moves.</li><li><b>Computing cost:</b> complex models with many trials can be slow.</li></ul>
+<div class="trap"><h4>Exam trap</h4><p>Dividing s by N instead of √N; thinking doubling the trials halves the error (it cuts it by about 29%); assuming more trials fix a wrong model (they only shrink sampling error).</p></div>
+<div class="check"><p><b>Check.</b> A simulation uses 2,500 trials with s = $30. The standard error is closest to:</p><ol><li>$0.60</li><li>$0.012</li><li>$6.00</li></ol><details><summary>Show answer</summary><div><b>A.</b> 30 ÷ √2,500 = 30 ÷ 50 = 0.60. B divides by N. C divides by √N after using the wrong N (about 25).</div></details></div></section>
+
+<section class="atom" id="c4"><p class="no">Concept 4 / 5</p><h2>Bootstrap resampling: let the data speak</h2>
+<p class="def"><b>Definition.</b> <b>Bootstrap</b> resampling treats the observed sample as the stand-in for the population. Draw n observations <b>with replacement</b> from the original n observations, compute the statistic of interest, repeat B times, and use the spread of the B statistics as the estimate of its standard error.</p>
+<div class="analogy"><h4>Analogy</h4><p>Pulling numbered balls from a bag, writing the number down and dropping the ball back in, again and again.</p></div>
+<p>Monte Carlo needs an assumed distribution. Bootstrap needs none: the empirical distribution of the data is the model. Sampling with replacement matters because without it every resample would be the same n values in a different order, and the mean would never change. With replacement, some values repeat and others are left out, which is what creates variation.</p>
+<div class="eq">\[\widehat{SE}=\sqrt{\frac{\sum_{b=1}^{B}\left(\bar{x}^{*}_{b}-\mu^{*}\right)^{2}}{B-1}}\]<small>x̄*<sub>b</sub> mean of resample b · μ* average of the B resample means · B number of resamples.</small></div>
+<h3>Step by step: five annual returns {2%, 4%, 6%, 8%, 10%}</h3>
+<div class="scroll"><table class="num"><thead><tr><th>Resample</th><th>Five draws with replacement (%)</th><th>Mean</th></tr></thead><tbody><tr><td>1</td><td>10, 2, 8, 8, 10</td><td>7.6%</td></tr><tr><td>2</td><td>2, 4, 8, 8, 6</td><td>5.6%</td></tr><tr><td>3</td><td>4, 2, 10, 8, 6</td><td>6.0%</td></tr><tr><td>4</td><td>2, 4, 6, 2, 8</td><td>4.4%</td></tr></tbody></table></div>
+<ol class="walk"><li>Each resample has the same size as the data (5), with repeats allowed, as in resample 1 if a value shows up twice.</li><li>Compute the statistic for each resample (here the mean).</li><li>Repeat B = 1,000 times: the means centre on 6.07% (the original sample mean is 6%).</li><li>Their SD, 1.26%, estimates the standard error. It is in the neighborhood of the formula value s ÷ √n = 3.16 ÷ √5 = 1.41% (a little lower, because the bootstrap treats the five values as the whole population).</li></ol>
+<figure><svg viewBox="0 0 680 250" role="img" aria-label="Histogram of 1,000 bootstrap sample means centred near 6 percent"><line x1="60" y1="190" x2="620" y2="190" class="grid"/><rect x="70" y="186.9" width="52" height="3.1" rx="3" fill="var(--s5)"/><text x="96" y="180.9" text-anchor="middle" class="val">8</text><text x="96" y="212" text-anchor="middle" class="lab">2–3</text><rect x="130" y="177.9" width="52" height="12.1" rx="3" fill="var(--s5)"/><text x="156" y="171.9" text-anchor="middle" class="val">31</text><text x="156" y="212" text-anchor="middle" class="lab">3–4</text><rect x="190" y="127.1" width="52" height="62.9" rx="3" fill="var(--s5)"/><text x="216" y="121.1" text-anchor="middle" class="val">161</text><text x="216" y="212" text-anchor="middle" class="lab">4–5</text><rect x="250" y="111.5" width="52" height="78.5" rx="3" fill="var(--s5)"/><text x="276" y="105.5" text-anchor="middle" class="val">201</text><text x="276" y="212" text-anchor="middle" class="lab">5–6</text><rect x="310" y="40.0" width="52" height="150.0" rx="3" fill="var(--clay)"/><text x="336" y="34.0" text-anchor="middle" class="val">384</text><text x="336" y="212" text-anchor="middle" class="lab">6–7</text><rect x="370" y="138.4" width="52" height="51.6" rx="3" fill="var(--s5)"/><text x="396" y="132.4" text-anchor="middle" class="val">132</text><text x="396" y="212" text-anchor="middle" class="lab">7–8</text><rect x="430" y="161.1" width="52" height="28.9" rx="3" fill="var(--s5)"/><text x="456" y="155.1" text-anchor="middle" class="val">74</text><text x="456" y="212" text-anchor="middle" class="lab">8–9</text><rect x="490" y="186.5" width="52" height="3.5" rx="3" fill="var(--s5)"/><text x="516" y="180.5" text-anchor="middle" class="val">9</text><text x="516" y="212" text-anchor="middle" class="lab">9–10</text><rect x="550" y="190.0" width="52" height="0.0" rx="3" fill="var(--s5)"/><text x="576" y="184.0" text-anchor="middle" class="val">0</text><text x="576" y="212" text-anchor="middle" class="lab">10</text><text x="340" y="240" text-anchor="middle" class="lab">Mean of the resample, % (bin width 1)</text></svg><figcaption>Figure 2. 1,000 bootstrap resamples of the five returns {2, 4, 6, 8, 10}. The means centre on 6.07% and their standard deviation, 1.26%, is the bootstrap estimate of the standard error.</figcaption></figure>
+<p><b>Guess #3 answer:</b> no. Without replacement each resample is a reshuffle of the same data.</p>
+<div class="trap"><h4>Exam trap</h4><p>Sampling without replacement; making resamples a different size from the original sample; confusing B (number of resamples) with n (size of each).</p></div>
+<div class="check"><p><b>Check.</b> A bootstrap starts from 30 observed returns. Each resample should contain:</p><ol><li>30 observations drawn with replacement</li><li>1,000 observations drawn with replacement</li><li>30 distinct observations drawn without replacement</li></ol><details><summary>Show answer</summary><div><b>A.</b> Each resample matches the original size and uses replacement. B confuses size with the number of resamples. C would just reproduce the same data.</div></details></div></section>
+
+<section class="atom" id="c5"><p class="no">Concept 5 / 5</p><h2>Monte Carlo vs bootstrap: which to use</h2>
+<p class="def"><b>Definition.</b> Both methods use random draws to approximate a distribution, and they differ in where the draws come from: Monte Carlo from an <b>assumed</b> distribution, bootstrap from the <b>observed</b> data.</p>
+<div class="analogy"><h4>Analogy</h4><p>Monte Carlo is a flight simulator running the physics you wrote; bootstrap replays recorded flights shuffled together.</p></div>
+<p>The choice follows from what is known. With a trusted model and no (or too little) data, as for a new security, assume the distributions and run Monte Carlo. With a decent historical sample and no wish to assume normality, resample the data. Bootstrap can only reuse what already happened, so it cannot produce scenarios outside the observed range.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Monte Carlo</th><th>Bootstrap</th></tr></thead><tbody>
+<tr><td>Source of draws</td><td>Assumed probability distributions</td><td>The observed sample, with replacement</td></tr>
+<tr><td>Needs a distribution assumption</td><td>Yes (and correlations)</td><td>No</td></tr>
+<tr><td>Needs historical data</td><td>Only to calibrate inputs</td><td>Yes, it is the model</td></tr>
+<tr><td>Main limitation</td><td>Wrong assumptions give wrong answers</td><td>Only as good as, and limited to, the sample</td></tr>
+<tr><td>Typical use</td><td>Complex securities, what-if analysis</td><td>Standard errors and confidence intervals for a statistic</td></tr></tbody></table></div>
+<div class="trap"><h4>Exam trap</h4><p>Swapping the two definitions: Monte Carlo draws from an assumed distribution; bootstrap resamples the data. Also: calling either one a way to prove a hypothesis rather than estimate a distribution.</p></div>
+<div class="check"><p><b>Check.</b> An analyst has 60 monthly returns and does not want to assume they are normal. Which method fits best?</p><ol><li>Monte Carlo with a normal distribution</li><li>Bootstrap resampling of the 60 returns</li><li>An analytic formula assuming normality</li></ol><details><summary>Show answer</summary><div><b>B.</b> Bootstrap uses the observed data directly. A and C both assume normality.</div></details></div></section>
+
+<div class="sum"><ul><li>Simulation estimates outcome distributions by random scenarios when no closed-form answer exists; the result is an estimate, not exact.</li><li>Monte Carlo: specify model, assume input distributions, draw, compute, repeat N times, summarize.</li><li>\(SE=s/\sqrt{N}\): 4 times the trials halve the error; 100 times the trials give 10 times the accuracy.</li><li>Monte Carlo is only as good as its assumed distributions and correlations, and it gives no analytic insight.</li><li>Bootstrap: resample the data with replacement, same size as the original, repeat B times; the spread of the statistic is its standard error.</li><li>Monte Carlo assumes a distribution; bootstrap uses the observed one.</li></ul></div>
+
+<h2 id="qs">Practice Questions</h2><p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. Which description best fits a Monte Carlo simulation?</p><ol><li>Resampling the observed data with replacement</li><li>Repeatedly drawing random inputs from assumed distributions and computing the outcome each time</li><li>Deriving a closed-form formula for the outcome</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> This is bootstrap resampling. <span class="tag">Bootstrap confused with Monte Carlo</span></div><div><b>B</b> Correct. The inputs come from assumed distributions.</div><div><b>C</b> A formula is an analytic solution, the thing simulation replaces. <span class="tag">Analytic solution confused with simulation</span></div></div></details></div>
+<div class="q"><p>2. In a Monte Carlo simulation, the step that comes immediately before generating random draws is:</p><ol><li>Assuming probability distributions for the uncertain inputs</li><li>Computing the mean and standard deviation of the outcomes</li><li>Resampling the observed data</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Distributions (and correlations) are assumed before drawing.</div><div><b>B</b> This is the final summarizing step. <span class="tag">Steps out of order</span></div><div><b>C</b> This is the bootstrap, not Monte Carlo. <span class="tag">Bootstrap confused with Monte Carlo</span></div></div></details></div>
+<div class="q"><p>3. A Monte Carlo simulation of 900 trials produces outcomes with a sample standard deviation of 30. The standard error of the estimated mean is closest to:</p><ol><li>0.03</li><li>30.00</li><li>1.00</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> 30 ÷ 900: divides by N. <span class="tag">Divided by n instead of √n</span></div><div><b>B</b> The SD of the outcomes, not the SE of their mean. <span class="tag">SD used for SE</span></div><div><b>C</b> Correct. 30 ÷ √900 = 30 ÷ 30 = 1.00.</div></div></details></div>
+<div class="q"><p>4. To cut the standard error of a Monte Carlo estimate in half, the number of trials should be:</p><ol><li>Doubled</li><li>Quadrupled</li><li>Left unchanged, because accuracy depends only on the model</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Doubling cuts the SE by only about 29% (divide by √2). <span class="tag">Linear instead of square-root scaling</span></div><div><b>B</b> Correct. Half the SE needs √N to double, so N quadruples.</div><div><b>C</b> Trials directly reduce sampling error; the model fixes only what the estimate converges to. <span class="tag">Trials treated as irrelevant</span></div></div></details></div>
+<div class="q"><p>5. Compared with Monte Carlo simulation, bootstrap resampling:</p><ol><li>Draws from the observed data with replacement and assumes no particular distribution</li><li>Draws from a fitted normal distribution</li><li>Draws from the population without replacement</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct.</div><div><b>B</b> A fitted normal distribution is a Monte Carlo input. <span class="tag">Bootstrap confused with Monte Carlo</span></div><div><b>C</b> Bootstrap draws from the sample, with replacement. <span class="tag">Replacement ignored</span></div></div></details></div>
+<div class="q"><p>6. An analyst bootstraps a sample of 40 monthly returns using 1,000 resamples. Each resample should contain:</p><ol><li>1,000 observations</li><li>40 observations drawn without replacement</li><li>40 observations drawn with replacement</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> 1,000 is the number of resamples. <span class="tag">Resamples confused with sample size</span></div><div><b>B</b> Without replacement, every resample is the original data reordered, so the statistic never varies. <span class="tag">Replacement ignored</span></div><div><b>C</b> Correct.</div></div></details></div>
+<div class="q"><p>7. Which statement about Monte Carlo simulation is most accurate?</p><ol><li>It cannot be used for securities with path-dependent payoffs</li><li>Its results are only as good as the assumed distributions and parameters</li><li>It gives an analytic formula showing how each input drives the outcome</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Path-dependent payoffs are a main use. <span class="tag">Reversed property</span></div><div><b>B</b> Correct. Wrong assumptions give a precise but wrong answer.</div><div><b>C</b> Simulation gives numbers, not a closed-form relationship. <span class="tag">Simulation confused with analytic insight</span></div></div></details></div>
+<div class="q"><p>8. Five bootstrap resamples produce sample means of 4, 6, 5, 7 and 8. The bootstrap estimate of the standard error (using the sample standard deviation of these means) is closest to:</p><ol><li>1.58</li><li>1.41</li><li>2.50</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Mean = 6; squared deviations = 4 + 0 + 1 + 1 + 4 = 10; 10 ÷ 4 = 2.5; √2.5 = 1.58.</div><div><b>B</b> √(10 ÷ 5): divides by B instead of B − 1. <span class="tag">Population instead of sample</span></div><div><b>C</b> The variance (2.5) reported as the SD. <span class="tag">Variance used for SD</span></div></div></details></div></article>
+
+<style id="done-css">article{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.donebar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,0);transition:transform .25s ease,opacity .25s ease,color .15s;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 9px;border:1px solid var(--line,#e8e6dc);border-radius:999px;background:color-mix(in srgb,var(--bg,#faf9f5) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 4px 18px rgba(20,20,19,.10);color:var(--mute,#6b6a64);font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.donebar.hide{transform:translate(-50%,calc(100% + 28px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+.donebar:hover,.donebar[aria-pressed=true]{color:var(--clayd,#b85c3e)}
+.donebar svg{width:24px;height:24px;flex:none}.donebar .tr{fill:none;stroke:var(--line,#e8e6dc);stroke-width:2.5}.donebar .pg{fill:none;stroke:#d97757;stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .12s}.donebar .ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.donebar[aria-pressed=true] .ctr{fill:#d97757}.donebar[aria-pressed=true] .ck{opacity:1}.donebar .ctr{fill:none}.donebar .on{display:none}.donebar[aria-pressed=true] .on{display:inline}.donebar[aria-pressed=true] .off{display:none}
+.donebar:focus-visible{outline:2px solid #d97757;outline-offset:2px}@media print{.donebar{display:none}}</style>
+<button type="button" class="donebar" id="mark-done" aria-pressed="false" title="Saved in this browser only"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="10"/><circle class="pg" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/><circle class="ctr" cx="12" cy="12" r="8"/><path class="ck" d="M8.3 12.4l2.6 2.6 4.8-5.2"/></svg><span class="off">Mark done</span><span class="on">Done</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+<script src="../../assets/sync.js" defer></script>
+<script id="done-js">window.cfaDone=(function(){var k="cfa-done:"+location.pathname.split("/").pop(),b=document.getElementById("mark-done"),pg=b.querySelector(".pg"),de=document.documentElement,last=0;
+function get(){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
+function paint(v){b.setAttribute("aria-pressed",v?"true":"false")}
+function set(v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}paint(v);document.dispatchEvent(new CustomEvent("cfa-done-change",{detail:{key:k,done:v}}))}
+b.onclick=function(){set(!get())};paint(get());
+function upd(){var y=window.scrollY,max=de.scrollHeight-innerHeight,p=max>0?Math.min(1,y/max):1;pg.style.strokeDashoffset=62.83*(1-p);
+b.classList.toggle("hide",y>last+4&&y>120&&max-y>160);if(Math.abs(y-last)>4)last=y}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+return{key:k,get:get,set:set}})()</script>
+</body>
+</html>

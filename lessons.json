@@ -243,6 +243,15 @@
    "title": "The return and risk of a portfolio: weighted return, two-asset variance, diversification",
    "path": "lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html",
    "minutes": 25
+  },
+  {
+   "day": 10,
+   "date": "2026-12-21",
+   "topic": "QM",
+   "module": "QM-09",
+   "title": "Simulation: Monte Carlo and bootstrap resampling",
+   "path": "lessons/01-quantitative-methods/day-010-simulation-monte-carlo-bootstrap.html",
+   "minutes": 25
   }
  ]
 }
