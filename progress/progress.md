@@ -1,6 +1,6 @@
 # Progress
 
-Next lesson: Day 9 · QM-08 The return and risk of a financial portfolio
+Next lesson: Day 13
 
 ## Lesson 1 seeded for every topic area (2026-12-13)
 One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
@@ -32,6 +32,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 9 | QM-08 | [Portfolio return and risk](../lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html) | pending |
 | 10 | QM-09 | [Simulation: Monte Carlo and bootstrap](../lessons/01-quantitative-methods/day-010-simulation-monte-carlo-bootstrap.html) | pending |
 | 11 | QM-10 | [Simple linear regression](../lessons/01-quantitative-methods/day-011-simple-linear-regression.html) | pending |
+| 12 | QM-11 | [Introduction to financial data science](../lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

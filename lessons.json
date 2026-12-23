@@ -261,6 +261,15 @@
    "title": "Simple linear regression: OLS, assumptions, R², and testing the slope",
    "path": "lessons/01-quantitative-methods/day-011-simple-linear-regression.html",
    "minutes": 25
+  },
+  {
+   "day": 12,
+   "date": "2026-12-23",
+   "topic": "QM",
+   "module": "QM-11",
+   "title": "Introduction to financial data science: data types, cleaning, text, machine learning, evaluation",
+   "path": "lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html",
+   "minutes": 25
   }
  ]
 }
