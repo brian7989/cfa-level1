@@ -33,6 +33,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 10 | QM-09 | [Simulation: Monte Carlo and bootstrap](../lessons/01-quantitative-methods/day-010-simulation-monte-carlo-bootstrap.html) | pending |
 | 11 | QM-10 | [Simple linear regression](../lessons/01-quantitative-methods/day-011-simple-linear-regression.html) | pending |
 | 12 | QM-11 | [Introduction to financial data science](../lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html) | pending |
+| 13 | EC-02 | [Understanding business cycles](../lessons/02-economics/day-013-understanding-business-cycles.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

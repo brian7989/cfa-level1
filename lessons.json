@@ -270,6 +270,15 @@
    "title": "Introduction to financial data science: data types, cleaning, text, machine learning, evaluation",
    "path": "lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html",
    "minutes": 25
+  },
+  {
+   "day": 13,
+   "date": "2026-12-24",
+   "topic": "EC",
+   "module": "EC-02",
+   "title": "Understanding business cycles: phases, inflation, unemployment, indicators",
+   "path": "lessons/02-economics/day-013-understanding-business-cycles.html",
+   "minutes": 25
   }
  ]
 }
