@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Day 14: Review of regression, data science and business cycles</title>
+<meta name="claude:search" content="A CFA Level 1 review chapter covering simple linear regression, financial data science and business cycles (Days 11 to 13), with a glossary, worked examples, exam traps and eight mixed mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article><p class="over">CFA Level I&nbsp;· Review&nbsp;· Day&nbsp;14&nbsp;· Regression, data science, business cycles&nbsp;· ~25&nbsp;min</p>
+<h1>Review: regression, data science and business cycles</h1>
+<p class="lead">No new material today. Days 11 to 13 covered how to fit and test a line, how to judge a machine learning model, and how to read the economy's cycle. Each is compressed below to its core rule, one worked example and the trap examiners use, followed by eight mixed questions. No quiz answers have been received yet, so every day gets equal weight.</p>
+<div class="los"><b>Terms used here</b><div class="scroll"><table class=""><thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead><tbody><tr><td>OLS</td><td>Ordinary least squares</td><td>Fits the line that minimizes the sum of squared errors</td></tr><tr><td>X, Y, Ŷ</td><td>Independent, dependent, predicted value</td><td>Variable that explains; variable explained; fitted value of Y</td></tr><tr><td>b<sub>0</sub>, b<sub>1</sub></td><td>Intercept, slope</td><td>Y when X = 0; change in Y per one-unit change in X</td></tr><tr><td>Cov, Var</td><td>Covariance, variance</td><td>How two variables move together; squared spread of one</td></tr><tr><td>SST, SSR, SSE</td><td>Total, regression, error sum of squares</td><td>Total variation; explained part; unexplained part (SST = SSR + SSE)</td></tr><tr><td>R²</td><td>Coefficient of determination</td><td>Share of Y's variation explained by X (SSR ÷ SST)</td></tr><tr><td>SEE</td><td>Standard error of the estimate</td><td>Typical size of a prediction error (√(SSE ÷ (n − 2)))</td></tr><tr><td>n, df</td><td>Number of observations, degrees of freedom</td><td>Sample size; n − 2 in simple regression</td></tr><tr><td>t, F</td><td>t-statistic, F-statistic</td><td>Test statistics for one slope; for the regression as a whole</td></tr><tr><td>H<sub>0</sub></td><td>Null hypothesis</td><td>The claim tested; here, the slope equals a stated value</td></tr><tr><td>ML</td><td>Machine learning</td><td>Algorithms that learn patterns from data</td></tr><tr><td>TP, FP, FN, TN</td><td>True positive, false positive, false negative, true negative</td><td>Cells of the confusion matrix (predicted vs actual)</td></tr><tr><td>F1</td><td>F1 score</td><td>Harmonic mean of precision and recall</td></tr><tr><td>GDP</td><td>Gross domestic product</td><td>Total value of goods and services produced in a country</td></tr><tr><td>CPI</td><td>Consumer price index</td><td>Cost of a fixed basket today ÷ cost in the base year × 100</td></tr></tbody></table></div></div>
+<div class="los"><b>By the end of this chapter you can</b><ol><li>Compute a regression slope, intercept and prediction, and read R², SEE and the slope t-test.</li><li>Name the regression assumptions and the symptom of each violation.</li><li>Prepare data and judge a classifier with the confusion matrix, spotting overfitting.</li><li>Identify cycle phases and turning points, and compute inflation and unemployment correctly.</li><li>Classify indicators as leading, coincident or lagging.</li></ol></div>
+<nav class="toc"><a href="#c1">1. Regression</a><a href="#c2">2. Data science</a><a href="#c3">3. Business cycles</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1"><p class="no">Review 1 / 3 · Day 11</p><h2>Simple linear regression</h2>
+<p class="def"><b>Definition.</b> <b>Simple linear regression</b> explains a dependent variable Y with one independent variable X using a straight line. <b>Ordinary least squares</b> (OLS) picks the line with the smallest total squared error. The <b>slope</b> is the change in Y per one-unit change in X; the <b>intercept</b> is Y when X is zero.</p>
+<div class="analogy"><h4>Analogy</h4><p>OLS is a best-fit line that penalizes big misses most, like a loss function that squares errors.</p></div>
+<p>The slope scales how X and Y move together (covariance) by how much X moves alone (variance). The intercept then forces the line through the point of sample means, so the two formulas below always travel together.</p>
+<div class="eq">\[b_1=\frac{\mathrm{Cov}(X,Y)}{\mathrm{Var}(X)}\qquad b_0=\bar Y-b_1\bar X\qquad \hat Y=b_0+b_1X\]<small>b<sub>1</sub> slope · b<sub>0</sub> intercept · \(\bar X,\bar Y\) sample means · \(\hat Y\) predicted value.</small></div>
+<figure><svg viewBox="0 0 640 300" role="img" aria-label="Scatter of fund return against market return with the fitted line through the point (6, 9)"><line class="grid" x1="60" x2="600" y1="250" y2="250"/><text class="lab" x="52" y="254" text-anchor="end">0</text><line class="grid" x1="60" x2="600" y1="180" y2="180"/><text class="lab" x="52" y="184" text-anchor="end">6</text><line class="grid" x1="60" x2="600" y1="110" y2="110"/><text class="lab" x="52" y="114" text-anchor="end">12</text><line class="grid" x1="60" x2="600" y1="40" y2="40"/><text class="lab" x="52" y="44" text-anchor="end">18</text><text class="lab" x="60" y="270" text-anchor="middle">0</text><text class="lab" x="150" y="270" text-anchor="middle">2</text><text class="lab" x="240" y="270" text-anchor="middle">4</text><text class="lab" x="330" y="270" text-anchor="middle">6</text><text class="lab" x="420" y="270" text-anchor="middle">8</text><text class="lab" x="510" y="270" text-anchor="middle">10</text><text class="lab" x="600" y="270" text-anchor="middle">12</text><line x1="60" y1="229" x2="600" y2="61" class="line"/><circle cx="150" cy="209" r="5" fill="var(--ink)"/><circle cx="195" cy="180" r="5" fill="var(--ink)"/><circle cx="285" cy="170" r="5" fill="var(--ink)"/><circle cx="375" cy="122" r="5" fill="var(--ink)"/><circle cx="465" cy="108" r="5" fill="var(--ink)"/><circle cx="555" cy="68" r="5" fill="var(--ink)"/>
+<line x1="330" y1="145" x2="330" y2="250" class="dash"/><line x1="60" y1="145" x2="330" y2="145" class="dash"/>
+<circle cx="330" cy="145" r="7" fill="var(--clay)"/>
+<text class="val clayt" x="342" y="167">(6, 9) = (X̄, Ȳ)</text>
+<circle cx="510" cy="89" r="6" fill="none" stroke="var(--clayd)" stroke-width="2.5"/>
+<text class="val" x="496" y="75" text-anchor="end">X = 10 → Ŷ = 13.8</text>
+<text class="lab" x="330" y="292" text-anchor="middle">Market return X (%)</text>
+<text class="lab" x="14" y="145" transform="rotate(-90 14 145)" text-anchor="middle">Fund return Y (%)</text></svg>
+<figcaption>Illustrative points. The fitted line \(\hat Y = 1.8 + 1.2X\) always passes through the sample means (6, 9). At X = 10 it predicts 13.8, inside the range of the data.</figcaption></figure>
+<p>Fit quality and significance come from the same decomposition: total variation splits into the part the line explains and the part it leaves over. Standard error of the estimate (SEE) divides the leftover by n − 2 because two parameters were estimated.</p>
+<div class="eq">\[R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}\qquad SEE=\sqrt{\frac{SSE}{n-2}}\qquad t=\frac{b_1-b_{1,H_0}}{s_{b_1}},\ df=n-2\qquad F=\frac{SSR/1}{SSE/(n-2)}\]<small>SST total sum of squares · SSR regression (explained) · SSE error (unexplained) · s<sub>b1</sub> standard error of the slope. In simple regression F = t² and r = ±√R², with the sign of the slope.</small></div>
+<div class="scroll"><table class=""><thead><tr><th>Plum Fund, n = 20</th><th>Value</th><th>How</th></tr></thead><tbody><tr><td>Slope b<sub>1</sub></td><td>1.2</td><td>Cov 36 ÷ Var 30</td></tr><tr><td>Intercept b<sub>0</sub></td><td>1.8</td><td>9 − 1.2 × 6</td></tr><tr><td>SST = SSR + SSE</td><td>500 = 320 + 180</td><td></td></tr><tr><td>R²</td><td>0.64</td><td>320 ÷ 500; r = +0.80</td></tr><tr><td>SEE</td><td>3.16</td><td>√(180 ÷ 18)</td></tr><tr><td>F</td><td>32</td><td>320 ÷ (180 ÷ 18)</td></tr><tr><td>Slope t-test, H<sub>0</sub>: slope = 0</td><td>t = 5.66</td><td>√32; s<sub>b1</sub> = 0.212; critical 2.101 (df 18) → reject</td></tr><tr><td>Slope t-test, H<sub>0</sub>: slope = 1</td><td>t = 0.94</td><td>(1.2 − 1) ÷ 0.212 → fail to reject</td></tr></tbody></table></div>
+<ol class="walk"><li>Slope = covariance ÷ variance; intercept from the means.</li><li>Split SST into SSR and SSE; R² is the explained share.</li><li>Test the slope with t = (estimate − hypothesized) ÷ standard error, df = n − 2, and compare with the critical t.</li></ol>
+<div class="scroll"><table class=""><thead><tr><th>Assumption</th><th>Violation</th><th>Symptom</th></tr></thead><tbody><tr><td>Linearity</td><td>Curved relationship</td><td>Residuals show a pattern</td></tr><tr><td>Constant error variance (homoskedasticity)</td><td>Heteroskedasticity</td><td>Residual spread changes with X</td></tr><tr><td>Independent errors</td><td>Autocorrelation</td><td>Residuals follow each other in time</td></tr><tr><td>Normally distributed errors</td><td>Non-normality</td><td>Fat tails in residuals</td></tr></tbody></table></div>
+<div class="trap"><h4>Exam trap</h4><p>Comparing the coefficient with the critical value instead of the t-statistic, dividing SSE by n instead of n − 2, forgetting the intercept in a prediction, and trusting predictions for X far outside the sample range (extrapolation).</p></div></section>
+
+<section class="atom" id="c2"><p class="no">Review 2 / 3 · Day 12</p><h2>Financial data science</h2>
+<p class="def"><b>Definition.</b> <b>Numerical</b> data are measured quantities (continuous or discrete); <b>categorical</b> data are labels, either <b>nominal</b> (no order) or <b>ordinal</b> (ranked). <b>Machine learning</b> (ML) finds patterns from data: <b>supervised</b> learning uses labeled outcomes, <b>unsupervised</b> learning does not.</p>
+<div class="analogy"><h4>Analogy</h4><p>Overfitting is a test suite that passes only on the fixtures it was written against.</p></div>
+<p>Models are only as good as their inputs, so cleaning comes first: handle missing values, duplicates, inconsistent formats and outliers, then put features on a common scale. Text is cleaned the same way, then split into tokens that the model can count.</p>
+<div class="eq">\[x_{\text{min-max}}=\frac{x-x_{\min}}{x_{\max}-x_{\min}}\qquad z=\frac{x-\mu}{\sigma}\]<small>Min-max rescales to 0 to 1; standardization centers on 0 with SD 1 (μ mean, σ standard deviation).</small></div>
+<p>A value of 80 in a column from 20 to 120 becomes (80 − 20) ÷ 100 = 0.60. With mean 70 and SD 20 the standardized value is 0.50. For text, <b>stemming</b> chops word endings by rule (crude), while <b>lemmatization</b> returns the dictionary base form, so "ran" becomes "run". <b>Stop words</b> (the, of, and) are removed before counting.</p>
+<p>Classification is judged with the confusion matrix. Each metric answers a different question, so the right one depends on which error costs more. Plum Lending flags likely defaulters among 1,000 borrowers:</p>
+<div class="scroll"><table class=""><thead><tr><th></th><th>Predicted default</th><th>Predicted no default</th></tr></thead><tbody><tr><td>Actual default</td><td>TP = 40</td><td>FN = 20</td></tr><tr><td>Actual no default</td><td>FP = 10</td><td>TN = 930</td></tr></tbody></table></div>
+<div class="eq">\[\text{Precision}=\frac{TP}{TP+FP}\qquad \text{Recall}=\frac{TP}{TP+FN}\qquad \text{Accuracy}=\frac{TP+TN}{n}\qquad F1=\frac{2\cdot P\cdot R}{P+R}\]<small>Precision: how many flags were right. Recall: how many true cases were caught.</small></div>
+<div class="scroll"><table class=""><thead><tr><th>Metric</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>Precision</td><td>40 ÷ 50</td><td>80.0%</td></tr><tr><td>Recall</td><td>40 ÷ 60</td><td>66.7%</td></tr><tr><td>Accuracy</td><td>970 ÷ 1,000</td><td>97.0%</td></tr><tr><td>F1</td><td>2 × 0.800 × 0.667 ÷ 1.467</td><td>0.727</td></tr></tbody></table></div>
+<p>Only 6% of borrowers default, so a model that flags nobody scores 94% accuracy with zero recall. That is why accuracy misleads on imbalanced data. Overfitting shows up as low in-sample error but high out-of-sample error; underfitting is poor on both.</p>
+<div class="trap"><h4>Exam trap</h4><p>Swapping precision and recall, trusting accuracy when one class is rare, mixing up stemming and lemmatization, and judging a model by its training results alone.</p></div></section>
+
+<section class="atom" id="c3"><p class="no">Review 3 / 3 · Day 13</p><h2>Business cycles, inflation and unemployment</h2>
+<p class="def"><b>Definition.</b> The <b>business cycle</b> is the recurring rise and fall of real gross domestic product (GDP). An <b>expansion</b> runs from trough to peak and a <b>contraction</b> from peak to trough. The <b>consumer price index</b> (CPI) tracks the cost of a fixed basket; <b>inflation</b> is its percentage change.</p>
+<div class="analogy"><h4>Analogy</h4><p>The cycle is a load graph with a trend: peaks and troughs are the local maximum and minimum, not the rising or falling stretches.</p></div>
+<figure><svg viewBox="0 0 640 275" role="img" aria-label="Business cycle with two peaks and a trough between them">
+<line class="grid" x1="40" x2="620" y1="215" y2="215"/>
+<polyline points="40.0,150.0 44.7,145.4 49.3,140.9 54.0,136.4 58.7,132.0 63.3,127.7 68.0,123.5 72.7,119.5 77.3,115.7 82.0,112.0 86.7,108.6 91.3,105.4 96.0,102.5 100.7,99.9 105.3,97.5 110.0,95.4 114.7,93.7 119.3,92.3 124.0,91.2 128.7,90.4 133.3,90.0 138.0,89.9 142.7,90.2 147.3,90.8 152.0,91.7 156.7,92.9 161.3,94.5 166.0,96.4 170.7,98.5 175.3,100.9 180.0,103.6 184.7,106.5 189.3,109.7 194.0,113.0 198.7,116.5 203.3,120.2 208.0,124.0 212.7,127.9 217.3,131.9 222.0,135.9 226.7,140.0 231.3,144.1 236.0,148.1 240.7,152.1 245.3,156.0 250.0,159.8 254.7,163.5 259.3,167.0 264.0,170.3 268.7,173.5 273.3,176.4 278.0,179.1 282.7,181.5 287.3,183.6 292.0,185.5 296.7,187.1 301.3,188.3 306.0,189.2 310.7,189.8 315.3,190.1 320.0,190.0 324.7,189.6 329.3,188.8 334.0,187.7 338.7,186.3 343.3,184.6 348.0,182.5 352.7,180.1 357.3,177.5 362.0,174.6 366.7,171.4 371.3,168.0 376.0,164.3 380.7,160.5 385.3,156.5 390.0,152.3 394.7,148.0 399.3,143.6 404.0,139.1 408.7,134.6 413.3,130.0 418.0,125.4 422.7,120.9 427.3,116.4 432.0,112.0 436.7,107.7 441.3,103.5 446.0,99.5 450.7,95.7 455.3,92.0 460.0,88.6 464.7,85.4 469.3,82.5 474.0,79.9 478.7,77.5 483.3,75.4 488.0,73.7 492.7,72.3 497.3,71.2 502.0,70.4 506.7,70.0 511.3,69.9 516.0,70.2 520.7,70.8 525.3,71.7 530.0,72.9 534.7,74.5 539.3,76.4 544.0,78.5 548.7,80.9 553.3,83.6 558.0,86.5 562.7,89.7 567.3,93.0 572.0,96.5 576.7,100.2 581.3,104.0 586.0,107.9 590.7,111.9 595.3,115.9 600.0,120.0" class="line"/>
+<circle cx="133" cy="90" r="6" fill="var(--ink)"/><circle cx="320" cy="190" r="6" fill="var(--ink)"/><circle cx="507" cy="70" r="6" fill="var(--ink)"/>
+<text class="val" x="133" y="76" text-anchor="middle">Peak</text><text class="val" x="320" y="216" text-anchor="middle">Trough</text><text class="val" x="507" y="56" text-anchor="middle">Peak</text>
+<text class="lab" x="197" y="262" text-anchor="middle">Contraction</text>
+<text class="lab" x="413" y="262" text-anchor="middle">Expansion</text>
+<text class="lab" x="40" y="20">Real GDP</text></svg>
+<figcaption>Peak and trough are turning points. Expansion and contraction are the phases between them. Real output trends upward, so the troughs and peaks usually sit higher over time.</figcaption></figure>
+<p>Inflation has two textbook causes. <b>Demand-pull</b> inflation comes from spending that outruns capacity, so output rises and unemployment falls. <b>Cost-push</b> inflation comes from a cost shock such as oil, so prices rise while output falls and unemployment rises. The pattern names differ: <b>disinflation</b> is a falling but still positive inflation rate, and <b>deflation</b> is a negative one.</p>
+<div class="eq">\[\text{CPI}=\frac{\text{cost of basket today}}{\text{cost in base year}}\times100\qquad \pi=\frac{\text{CPI}_t}{\text{CPI}_{t-1}}-1\]<small>π inflation rate, from the old CPI as base.</small></div>
+<div class="eq">\[\text{Unemployment rate}=\frac{\text{unemployed}}{\text{labor force}}\qquad \text{Labor force}=\text{employed}+\text{unemployed}\]<small>Participation rate = labor force ÷ working-age population.</small></div>
+<div class="scroll"><table class=""><thead><tr><th>Plum economy</th><th>Value</th><th>Calculation</th></tr></thead><tbody><tr><td>Basket cost: base year, today</td><td>2,000; 2,496</td><td></td></tr><tr><td>CPI today</td><td>124.8</td><td>2,496 ÷ 2,000 × 100</td></tr><tr><td>Inflation vs last year (CPI 120.0)</td><td>4.0%</td><td>124.8 ÷ 120.0 − 1</td></tr><tr><td>Labor force</td><td>6,500</td><td>6,000 employed + 500 unemployed</td></tr><tr><td>Unemployment rate</td><td>7.7%</td><td>500 ÷ 6,500</td></tr><tr><td>Participation rate</td><td>65%</td><td>6,500 ÷ 10,000 working age</td></tr><tr><td>After 100 discouraged workers quit</td><td>6.25%</td><td>400 ÷ 6,400</td></tr></tbody></table></div>
+<div class="scroll"><table class=""><thead><tr><th>Indicator type</th><th>Timing</th><th>Examples</th></tr></thead><tbody><tr><td>Leading</td><td>Turns before the economy</td><td>Stock prices, building permits, new orders</td></tr><tr><td>Coincident</td><td>Moves with the economy</td><td>Employment, industrial production, personal income</td></tr><tr><td>Lagging</td><td>Turns after the economy</td><td>Duration of unemployment, inventories, loan volumes</td></tr></tbody></table></div>
+<div class="trap"><h4>Exam trap</h4><p>Reading index points as a percentage, dividing by the new CPI, using population or employed as the unemployment denominator, and forgetting that discouraged workers lower the rate without any job being created.</p></div></section>
+
+<div class="sum"><ul><li>Slope = Cov ÷ Var; intercept = Ȳ − b<sub>1</sub>X̄; the line passes through the means.</li><li>R² = SSR ÷ SST; SEE uses n − 2; slope t = (estimate − hypothesis) ÷ SE with df = n − 2.</li><li>Confusion matrix: precision divides by predicted positives, recall by actual positives; accuracy fails on rare classes.</li><li>Overfitting = great in-sample, poor out-of-sample.</li><li>Inflation uses the old CPI as base; unemployment divides by the labor force.</li><li>Leading turns first, coincident together, lagging last.</li></ul></div>
+
+<h2 id="qs">Practice Questions</h2><p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. In a Plum Fund regression of fund return Y on market return X, the sample Cov(X, Y) = 48, Var(X) = 40, \(\bar X = 5\) and \(\bar Y = 12\). The predicted Y when X = 10 is closest to:</p><ol><li>12.0</li><li>16.2</li><li>18.0</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Slope × X only: the intercept was left out. <span class="tag">Omitted item</span></div><div><b>B</b> Slope computed as Var ÷ Cov, then used with its own intercept. <span class="tag">Formula reversed</span></div><div><b>C</b> Correct. Slope = 48 ÷ 40 = 1.2, intercept = 12 − 1.2 × 5 = 6.0, so Ŷ = 6.0 + 1.2 × 10 = 18.0.</div></div></details></div><div class="q"><p>2. A regression of Y on X has SST = 400 and SSE = 100, and a positive slope. The sample correlation between X and Y is closest to:</p><ol><li>0.87</li><li>0.75</li><li>0.50</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. R² = (400 − 100) ÷ 400 = 0.75, and r = +√0.75 = 0.87.</div><div><b>B</b> This is R², not the correlation. <span class="tag">R² reported as r</span></div><div><b>C</b> √0.25: the unexplained share was used instead of the explained share. <span class="tag">Unexplained taken as explained</span></div></div></details></div><div class="q"><p>3. In a regression with n = 27, the slope estimate is 0.90 with a standard error of 0.30. The two-tailed 5% critical t-value is 2.060. Testing H<sub>0</sub>: slope = 0, the most appropriate conclusion is:</p><ol><li>Fail to reject, because the slope of 0.90 is below 2.060</li><li>Reject, because t = 3.0 exceeds 2.060</li><li>Fail to reject, because t = 0.33 is below 2.060</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> A coefficient is never compared with the critical value; the t-statistic is. <span class="tag">Coefficient compared with critical value</span></div><div><b>B</b> Correct. t = (0.90 − 0) ÷ 0.30 = 3.0 with 25 degrees of freedom, beyond ±2.060.</div><div><b>C</b> t was inverted: standard error ÷ slope. <span class="tag">Formula reversed</span></div></div></details></div><div class="q"><p>4. A model flags borrowers likely to default. Out of 1,000 borrowers it produces TP = 30, FP = 10, FN = 30 and TN = 930. Recall is closest to:</p><ol><li>0.75</li><li>0.96</li><li>0.50</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> 30 ÷ (30 + 10) is precision, which divides by predicted positives. <span class="tag">Precision confused with recall</span></div><div><b>B</b> (30 + 930) ÷ 1,000 is accuracy, which is inflated because defaults are rare. <span class="tag">Accuracy trusted on imbalanced data</span></div><div><b>C</b> Correct. Recall = TP ÷ (TP + FN) = 30 ÷ 60 = 0.50.</div></div></details></div><div class="q"><p>5. A classifier scores 99% accuracy on its training data and 71% on new data. This result most likely indicates:</p><ol><li>Overfitting</li><li>Underfitting</li><li>A well-fitted model, because training accuracy is high</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. A large gap between in-sample and out-of-sample performance is the sign of overfitting.</div><div><b>B</b> Underfitting means poor results on both the training and the new data. <span class="tag">Overfitting confused with underfitting</span></div><div><b>C</b> Only out-of-sample performance shows how well the model generalizes. <span class="tag">Ignored out-of-sample error</span></div></div></details></div><div class="q"><p>6. The CPI was 120.0 a year ago and is 124.8 today. Inflation over the year is closest to:</p><ol><li>4.8%</li><li>4.0%</li><li>3.8%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> This is the change in index points, not a percentage. <span class="tag">Index points taken as percent</span></div><div><b>B</b> Correct. 124.8 ÷ 120.0 − 1 = 4.0%.</div><div><b>C</b> 4.8 ÷ 124.8: divides by the new CPI instead of the old one. <span class="tag">Wrong base</span></div></div></details></div><div class="q"><p>7. A country has a working-age population of 10,000, with 6,000 employed and 500 unemployed. Then 100 unemployed people give up searching and leave the labor force. The new unemployment rate is closest to:</p><ol><li>4.0%</li><li>6.7%</li><li>6.3%</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> 400 ÷ 10,000: divides by the whole working-age population. <span class="tag">Wrong denominator: population</span></div><div><b>B</b> 400 ÷ 6,000: divides by the employed only. <span class="tag">Wrong denominator: employed</span></div><div><b>C</b> Correct. 400 ÷ (6,000 + 400) = 6.25%. The rate fell from 7.7% although no job was created.</div></div></details></div><div class="q"><p>8. Which of the following is most likely a leading economic indicator?</p><ol><li>Residential building permits</li><li>Industrial production</li><li>Average duration of unemployment</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Permits are issued before construction and spending, so they turn ahead of the economy.</div><div><b>B</b> Moves with current output, so it is coincident. <span class="tag">Coincident confused with leading</span></div><div><b>C</b> Turns after the economy does, so it is lagging. <span class="tag">Lagging confused with leading</span></div></div></details></div>
+<p class="end">Reply in chat with your letters, e.g. <b>1C 2A 3B 4C 5A 6B 7C 8A</b>. Day 15 is Economics: fiscal policy.</p></article>
+<style id="done-css">article{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.donebar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,0);transition:transform .25s ease,opacity .25s ease,color .15s;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 9px;border:1px solid var(--line,#e8e6dc);border-radius:999px;background:color-mix(in srgb,var(--bg,#faf9f5) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 4px 18px rgba(20,20,19,.10);color:var(--mute,#6b6a64);font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.donebar.hide{transform:translate(-50%,calc(100% + 28px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+.donebar:hover,.donebar[aria-pressed=true]{color:var(--clayd,#b85c3e)}
+.donebar svg{width:24px;height:24px;flex:none}.donebar .tr{fill:none;stroke:var(--line,#e8e6dc);stroke-width:2.5}.donebar .pg{fill:none;stroke:#d97757;stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .12s}.donebar .ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.donebar[aria-pressed=true] .ctr{fill:#d97757}.donebar[aria-pressed=true] .ck{opacity:1}.donebar .ctr{fill:none}.donebar .on{display:none}.donebar[aria-pressed=true] .on{display:inline}.donebar[aria-pressed=true] .off{display:none}
+.donebar:focus-visible{outline:2px solid #d97757;outline-offset:2px}@media print{.donebar{display:none}}</style>
+<button type="button" class="donebar" id="mark-done" aria-pressed="false" title="Saved in this browser only"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="10"/><circle class="pg" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/><circle class="ctr" cx="12" cy="12" r="8"/><path class="ck" d="M8.3 12.4l2.6 2.6 4.8-5.2"/></svg><span class="off">Mark done</span><span class="on">Done</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+<script src="../../assets/sync.js" defer></script>
+<script id="done-js">window.cfaDone=(function(){var k="cfa-done:"+location.pathname.split("/").pop(),b=document.getElementById("mark-done"),pg=b.querySelector(".pg"),de=document.documentElement,last=0;
+function get(){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
+function paint(v){b.setAttribute("aria-pressed",v?"true":"false")}
+function set(v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}paint(v);document.dispatchEvent(new CustomEvent("cfa-done-change",{detail:{key:k,done:v}}))}
+b.onclick=function(){set(!get())};paint(get());
+function upd(){var y=window.scrollY,max=de.scrollHeight-innerHeight,p=max>0?Math.min(1,y/max):1;pg.style.strokeDashoffset=62.83*(1-p);
+b.classList.toggle("hide",y>last+4&&y>120&&max-y>160);if(Math.abs(y-last)>4)last=y}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+return{key:k,get:get,set:set}})()</script>
+</body>
+</html>

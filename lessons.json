@@ -279,6 +279,15 @@
    "title": "Understanding business cycles: phases, inflation, unemployment, indicators",
    "path": "lessons/02-economics/day-013-understanding-business-cycles.html",
    "minutes": 25
+  },
+  {
+   "day": 14,
+   "date": "2026-12-25",
+   "topic": "QM",
+   "module": "QM-R2",
+   "title": "Review: regression, data science and business cycles (Days 11 to 13)",
+   "path": "lessons/01-quantitative-methods/day-014-review-regression-data-science-business-cycles.html",
+   "minutes": 25
   }
  ]
 }
