@@ -35,6 +35,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 12 | QM-11 | [Introduction to financial data science](../lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html) | pending |
 | 13 | EC-02 | [Understanding business cycles](../lessons/02-economics/day-013-understanding-business-cycles.html) | pending |
 | 14 | QM review | [Review: regression, data science, business cycles](../lessons/01-quantitative-methods/day-014-review-regression-data-science-business-cycles.html) | pending |
+| 15 | EC-03 | [Fiscal policy](../lessons/02-economics/day-015-fiscal-policy.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

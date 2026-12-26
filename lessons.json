@@ -258,7 +258,7 @@
    "date": "2026-12-22",
    "topic": "QM",
    "module": "QM-10",
-   "title": "Simple linear regression: OLS, assumptions, R², and testing the slope",
+   "title": "Simple linear regression: OLS, assumptions, R\u00b2, and testing the slope",
    "path": "lessons/01-quantitative-methods/day-011-simple-linear-regression.html",
    "minutes": 25
   },
@@ -287,6 +287,15 @@
    "module": "QM-R2",
    "title": "Review: regression, data science and business cycles (Days 11 to 13)",
    "path": "lessons/01-quantitative-methods/day-014-review-regression-data-science-business-cycles.html",
+   "minutes": 25
+  },
+  {
+   "day": 15,
+   "date": "2026-12-26",
+   "topic": "EC",
+   "module": "EC-03",
+   "title": "Fiscal policy: budget, stance, multiplier, deficits and debt, stabilizers and lags",
+   "path": "lessons/02-economics/day-015-fiscal-policy.html",
    "minutes": 25
   }
  ]
