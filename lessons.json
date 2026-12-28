@@ -258,7 +258,7 @@
    "date": "2026-12-22",
    "topic": "QM",
    "module": "QM-10",
-   "title": "Simple linear regression: OLS, assumptions, R\u00b2, and testing the slope",
+   "title": "Simple linear regression: OLS, assumptions, R², and testing the slope",
    "path": "lessons/01-quantitative-methods/day-011-simple-linear-regression.html",
    "minutes": 25
   },
@@ -305,6 +305,15 @@
    "module": "EC-04",
    "title": "Monetary policy: money creation, central bank tools, neutral rate, transmission and limits",
    "path": "lessons/02-economics/day-016-monetary-policy.html",
+   "minutes": 25
+  },
+  {
+   "day": 17,
+   "date": "2026-12-28",
+   "topic": "EC",
+   "module": "EC-05",
+   "title": "Introduction to geopolitics: globalization, actors, tools, risk types, scenario analysis",
+   "path": "lessons/02-economics/day-017-introduction-to-geopolitics.html",
    "minutes": 25
   }
  ]
