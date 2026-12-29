@@ -38,6 +38,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 15 | EC-03 | [Fiscal policy](../lessons/02-economics/day-015-fiscal-policy.html) | pending |
 | 16 | EC-04 | [Monetary policy](../lessons/02-economics/day-016-monetary-policy.html) | pending |
 | 17 | EC-05 | [Introduction to geopolitics](../lessons/02-economics/day-017-introduction-to-geopolitics.html) | pending |
+| 18 | EC-06 | [International trade](../lessons/02-economics/day-018-international-trade.html) | pending |
 
 ## Quiz scores
 (none recorded yet)
