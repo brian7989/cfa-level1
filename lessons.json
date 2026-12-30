@@ -1,329 +1,338 @@
 {
- "exam": "CFA Level I",
- "topics": [
-  {
-   "n": 1,
-   "code": "QM",
-   "name": "Quantitative Methods",
-   "dir": "01-quantitative-methods",
-   "modules": 11
-  },
-  {
-   "n": 2,
-   "code": "EC",
-   "name": "Economics",
-   "dir": "02-economics",
-   "modules": 8
-  },
-  {
-   "n": 3,
-   "code": "CF",
-   "name": "Corporate Finance",
-   "dir": "03-corporate-finance",
-   "modules": 7
-  },
-  {
-   "n": 4,
-   "code": "FSA",
-   "name": "Financial Statement Analysis",
-   "dir": "04-financial-statement-analysis",
-   "modules": 12
-  },
-  {
-   "n": 5,
-   "code": "EQ",
-   "name": "Equities",
-   "dir": "05-equities",
-   "modules": 12
-  },
-  {
-   "n": 6,
-   "code": "FI",
-   "name": "Fixed Income",
-   "dir": "06-fixed-income",
-   "modules": 19
-  },
-  {
-   "n": 7,
-   "code": "DER",
-   "name": "Derivatives and Risk Management",
-   "dir": "07-derivatives",
-   "modules": 10
-  },
-  {
-   "n": 8,
-   "code": "ALT",
-   "name": "Alternative Investments",
-   "dir": "08-alternative-investments",
-   "modules": 7
-  },
-  {
-   "n": 9,
-   "code": "PC",
-   "name": "Portfolio Construction",
-   "dir": "09-portfolio-construction",
-   "modules": 6
-  },
-  {
-   "n": 10,
-   "code": "ETH",
-   "name": "Ethical and Professional Standards",
-   "dir": "10-ethics",
-   "modules": 10
-  }
- ],
- "lessons": [
-  {
-   "day": 1,
-   "date": "2026-12-12",
-   "topic": "QM",
-   "module": "QM-01",
-   "title": "Rates and returns",
-   "path": "lessons/01-quantitative-methods/day-001-rates-and-returns.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "FSA",
-   "module": "FSA-01",
-   "title": "The three statements, one concept at a time",
-   "path": "lessons/04-financial-statement-analysis/seed-fsa-01-three-statements.html",
-   "minutes": 30
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "EC",
-   "module": "EC-01",
-   "title": "The firm and market structures",
-   "path": "lessons/02-economics/seed-ec-01-firm-and-market-structures.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "CF",
-   "module": "CF-01",
-   "title": "Organizational forms, issuer features and ownership",
-   "path": "lessons/03-corporate-finance/seed-cf-01-organizational-forms-and-ownership.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "EQ",
-   "module": "EQ-01",
-   "title": "Equity instrument features",
-   "path": "lessons/05-equities/seed-eq-01-equity-instrument-features.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "FI",
-   "module": "FI-01",
-   "title": "Fixed-income instrument features",
-   "path": "lessons/06-fixed-income/seed-fi-01-fixed-income-instrument-features.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "DER",
-   "module": "DER-01",
-   "title": "Derivative instruments and markets",
-   "path": "lessons/07-derivatives/seed-der-01-derivative-instruments-and-markets.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "ALT",
-   "module": "ALT-01",
-   "title": "Alternative investment features",
-   "path": "lessons/08-alternative-investments/seed-alt-01-alternative-investment-features.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "PC",
-   "module": "PC-01",
-   "title": "Portfolio risk and return, part I",
-   "path": "lessons/09-portfolio-construction/seed-pc-01-portfolio-risk-and-return-part-1.html",
-   "minutes": 25
-  },
-  {
-   "day": null,
-   "seed": true,
-   "date": "2026-12-13",
-   "topic": "ETH",
-   "module": "ETH-01",
-   "title": "Ethics and trust in the investment profession",
-   "path": "lessons/10-ethics/seed-eth-01-ethics-and-trust.html",
-   "minutes": 25
-  },
-  {
-   "day": 2,
-   "date": "2026-12-13",
-   "topic": "QM",
-   "module": "QM-02",
-   "title": "Return measures: annualizing, continuous, net, real and leveraged",
-   "path": "lessons/01-quantitative-methods/day-002-return-measures.html",
-   "minutes": 25
-  },
-  {
-   "day": 3,
-   "date": "2026-12-14",
-   "topic": "QM",
-   "module": "QM-03",
-   "title": "Benchmarking returns: types, SAMURAI, active return, tracking error, information ratio",
-   "path": "lessons/01-quantitative-methods/day-003-benchmarking-returns.html",
-   "minutes": 25
-  },
-  {
-   "day": 4,
-   "date": "2026-12-15",
-   "topic": "QM",
-   "module": "QM-04",
-   "title": "The time value of money: FV, PV, EAR, annuities, perpetuities",
-   "path": "lessons/01-quantitative-methods/day-004-time-value-of-money.html",
-   "minutes": 25
-  },
-  {
-   "day": 5,
-   "date": "2026-12-16",
-   "topic": "QM",
-   "module": "QM-05",
-   "title": "Statistical characteristics of returns: dispersion, skewness, kurtosis, correlation",
-   "path": "lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html",
-   "minutes": 25
-  },
-  {
-   "day": 6,
-   "date": "2026-12-17",
-   "topic": "QM",
-   "module": "QM-06",
-   "title": "Statistical distributions for prices and returns: binomial, normal, z-scores, safety-first, lognormal",
-   "path": "lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html",
-   "minutes": 25
-  },
-  {
-   "day": 7,
-   "date": "2026-12-18",
-   "topic": "QM",
-   "module": "QM-R1",
-   "title": "Quantitative Methods review: Days 1 to 6",
-   "path": "lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html",
-   "minutes": 25
-  },
-  {
-   "day": 8,
-   "date": "2026-12-19",
-   "topic": "QM",
-   "module": "QM-07",
-   "title": "Estimation and hypothesis testing: standard error, confidence intervals, t-tests, p-values",
-   "path": "lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html",
-   "minutes": 25
-  },
-  {
-   "day": 9,
-   "date": "2026-12-20",
-   "topic": "QM",
-   "module": "QM-08",
-   "title": "The return and risk of a portfolio: weighted return, two-asset variance, diversification",
-   "path": "lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html",
-   "minutes": 25
-  },
-  {
-   "day": 10,
-   "date": "2026-12-21",
-   "topic": "QM",
-   "module": "QM-09",
-   "title": "Simulation: Monte Carlo and bootstrap resampling",
-   "path": "lessons/01-quantitative-methods/day-010-simulation-monte-carlo-bootstrap.html",
-   "minutes": 25
-  },
-  {
-   "day": 11,
-   "date": "2026-12-22",
-   "topic": "QM",
-   "module": "QM-10",
-   "title": "Simple linear regression: OLS, assumptions, R², and testing the slope",
-   "path": "lessons/01-quantitative-methods/day-011-simple-linear-regression.html",
-   "minutes": 25
-  },
-  {
-   "day": 12,
-   "date": "2026-12-23",
-   "topic": "QM",
-   "module": "QM-11",
-   "title": "Introduction to financial data science: data types, cleaning, text, machine learning, evaluation",
-   "path": "lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html",
-   "minutes": 25
-  },
-  {
-   "day": 13,
-   "date": "2026-12-24",
-   "topic": "EC",
-   "module": "EC-02",
-   "title": "Understanding business cycles: phases, inflation, unemployment, indicators",
-   "path": "lessons/02-economics/day-013-understanding-business-cycles.html",
-   "minutes": 25
-  },
-  {
-   "day": 14,
-   "date": "2026-12-25",
-   "topic": "QM",
-   "module": "QM-R2",
-   "title": "Review: regression, data science and business cycles (Days 11 to 13)",
-   "path": "lessons/01-quantitative-methods/day-014-review-regression-data-science-business-cycles.html",
-   "minutes": 25
-  },
-  {
-   "day": 15,
-   "date": "2026-12-26",
-   "topic": "EC",
-   "module": "EC-03",
-   "title": "Fiscal policy: budget, stance, multiplier, deficits and debt, stabilizers and lags",
-   "path": "lessons/02-economics/day-015-fiscal-policy.html",
-   "minutes": 25
-  },
-  {
-   "day": 16,
-   "date": "2026-12-27",
-   "topic": "EC",
-   "module": "EC-04",
-   "title": "Monetary policy: money creation, central bank tools, neutral rate, transmission and limits",
-   "path": "lessons/02-economics/day-016-monetary-policy.html",
-   "minutes": 25
-  },
-  {
-   "day": 17,
-   "date": "2026-12-28",
-   "topic": "EC",
-   "module": "EC-05",
-   "title": "Introduction to geopolitics: globalization, actors, tools, risk types, scenario analysis",
-   "path": "lessons/02-economics/day-017-introduction-to-geopolitics.html",
-   "minutes": 25
-  },
-  {
-   "day": 18,
-   "date": "2026-12-29",
-   "topic": "EC",
-   "module": "EC-06",
-   "title": "International trade: comparative advantage, tariffs, quotas, trade agreements",
-   "path": "lessons/02-economics/day-018-international-trade.html",
-   "minutes": 25
-  }
- ]
+  "exam": "CFA Level I",
+  "topics": [
+    {
+      "n": 1,
+      "code": "QM",
+      "name": "Quantitative Methods",
+      "dir": "01-quantitative-methods",
+      "modules": 11
+    },
+    {
+      "n": 2,
+      "code": "EC",
+      "name": "Economics",
+      "dir": "02-economics",
+      "modules": 8
+    },
+    {
+      "n": 3,
+      "code": "CF",
+      "name": "Corporate Finance",
+      "dir": "03-corporate-finance",
+      "modules": 7
+    },
+    {
+      "n": 4,
+      "code": "FSA",
+      "name": "Financial Statement Analysis",
+      "dir": "04-financial-statement-analysis",
+      "modules": 12
+    },
+    {
+      "n": 5,
+      "code": "EQ",
+      "name": "Equities",
+      "dir": "05-equities",
+      "modules": 12
+    },
+    {
+      "n": 6,
+      "code": "FI",
+      "name": "Fixed Income",
+      "dir": "06-fixed-income",
+      "modules": 19
+    },
+    {
+      "n": 7,
+      "code": "DER",
+      "name": "Derivatives and Risk Management",
+      "dir": "07-derivatives",
+      "modules": 10
+    },
+    {
+      "n": 8,
+      "code": "ALT",
+      "name": "Alternative Investments",
+      "dir": "08-alternative-investments",
+      "modules": 7
+    },
+    {
+      "n": 9,
+      "code": "PC",
+      "name": "Portfolio Construction",
+      "dir": "09-portfolio-construction",
+      "modules": 6
+    },
+    {
+      "n": 10,
+      "code": "ETH",
+      "name": "Ethical and Professional Standards",
+      "dir": "10-ethics",
+      "modules": 10
+    }
+  ],
+  "lessons": [
+    {
+      "day": 1,
+      "date": "2026-12-12",
+      "topic": "QM",
+      "module": "QM-01",
+      "title": "Rates and returns",
+      "path": "lessons/01-quantitative-methods/day-001-rates-and-returns.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "FSA",
+      "module": "FSA-01",
+      "title": "The three statements, one concept at a time",
+      "path": "lessons/04-financial-statement-analysis/seed-fsa-01-three-statements.html",
+      "minutes": 30
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "EC",
+      "module": "EC-01",
+      "title": "The firm and market structures",
+      "path": "lessons/02-economics/seed-ec-01-firm-and-market-structures.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "CF",
+      "module": "CF-01",
+      "title": "Organizational forms, issuer features and ownership",
+      "path": "lessons/03-corporate-finance/seed-cf-01-organizational-forms-and-ownership.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "EQ",
+      "module": "EQ-01",
+      "title": "Equity instrument features",
+      "path": "lessons/05-equities/seed-eq-01-equity-instrument-features.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "FI",
+      "module": "FI-01",
+      "title": "Fixed-income instrument features",
+      "path": "lessons/06-fixed-income/seed-fi-01-fixed-income-instrument-features.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "DER",
+      "module": "DER-01",
+      "title": "Derivative instruments and markets",
+      "path": "lessons/07-derivatives/seed-der-01-derivative-instruments-and-markets.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "ALT",
+      "module": "ALT-01",
+      "title": "Alternative investment features",
+      "path": "lessons/08-alternative-investments/seed-alt-01-alternative-investment-features.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "PC",
+      "module": "PC-01",
+      "title": "Portfolio risk and return, part I",
+      "path": "lessons/09-portfolio-construction/seed-pc-01-portfolio-risk-and-return-part-1.html",
+      "minutes": 25
+    },
+    {
+      "day": null,
+      "seed": true,
+      "date": "2026-12-13",
+      "topic": "ETH",
+      "module": "ETH-01",
+      "title": "Ethics and trust in the investment profession",
+      "path": "lessons/10-ethics/seed-eth-01-ethics-and-trust.html",
+      "minutes": 25
+    },
+    {
+      "day": 2,
+      "date": "2026-12-13",
+      "topic": "QM",
+      "module": "QM-02",
+      "title": "Return measures: annualizing, continuous, net, real and leveraged",
+      "path": "lessons/01-quantitative-methods/day-002-return-measures.html",
+      "minutes": 25
+    },
+    {
+      "day": 3,
+      "date": "2026-12-14",
+      "topic": "QM",
+      "module": "QM-03",
+      "title": "Benchmarking returns: types, SAMURAI, active return, tracking error, information ratio",
+      "path": "lessons/01-quantitative-methods/day-003-benchmarking-returns.html",
+      "minutes": 25
+    },
+    {
+      "day": 4,
+      "date": "2026-12-15",
+      "topic": "QM",
+      "module": "QM-04",
+      "title": "The time value of money: FV, PV, EAR, annuities, perpetuities",
+      "path": "lessons/01-quantitative-methods/day-004-time-value-of-money.html",
+      "minutes": 25
+    },
+    {
+      "day": 5,
+      "date": "2026-12-16",
+      "topic": "QM",
+      "module": "QM-05",
+      "title": "Statistical characteristics of returns: dispersion, skewness, kurtosis, correlation",
+      "path": "lessons/01-quantitative-methods/day-005-statistical-characteristics-of-returns.html",
+      "minutes": 25
+    },
+    {
+      "day": 6,
+      "date": "2026-12-17",
+      "topic": "QM",
+      "module": "QM-06",
+      "title": "Statistical distributions for prices and returns: binomial, normal, z-scores, safety-first, lognormal",
+      "path": "lessons/01-quantitative-methods/day-006-distributions-for-prices-and-returns.html",
+      "minutes": 25
+    },
+    {
+      "day": 7,
+      "date": "2026-12-18",
+      "topic": "QM",
+      "module": "QM-R1",
+      "title": "Quantitative Methods review: Days 1 to 6",
+      "path": "lessons/01-quantitative-methods/day-007-review-quantitative-methods-1-6.html",
+      "minutes": 25
+    },
+    {
+      "day": 8,
+      "date": "2026-12-19",
+      "topic": "QM",
+      "module": "QM-07",
+      "title": "Estimation and hypothesis testing: standard error, confidence intervals, t-tests, p-values",
+      "path": "lessons/01-quantitative-methods/day-008-estimation-and-hypothesis-testing.html",
+      "minutes": 25
+    },
+    {
+      "day": 9,
+      "date": "2026-12-20",
+      "topic": "QM",
+      "module": "QM-08",
+      "title": "The return and risk of a portfolio: weighted return, two-asset variance, diversification",
+      "path": "lessons/01-quantitative-methods/day-009-portfolio-return-and-risk.html",
+      "minutes": 25
+    },
+    {
+      "day": 10,
+      "date": "2026-12-21",
+      "topic": "QM",
+      "module": "QM-09",
+      "title": "Simulation: Monte Carlo and bootstrap resampling",
+      "path": "lessons/01-quantitative-methods/day-010-simulation-monte-carlo-bootstrap.html",
+      "minutes": 25
+    },
+    {
+      "day": 11,
+      "date": "2026-12-22",
+      "topic": "QM",
+      "module": "QM-10",
+      "title": "Simple linear regression: OLS, assumptions, R², and testing the slope",
+      "path": "lessons/01-quantitative-methods/day-011-simple-linear-regression.html",
+      "minutes": 25
+    },
+    {
+      "day": 12,
+      "date": "2026-12-23",
+      "topic": "QM",
+      "module": "QM-11",
+      "title": "Introduction to financial data science: data types, cleaning, text, machine learning, evaluation",
+      "path": "lessons/01-quantitative-methods/day-012-introduction-to-financial-data-science.html",
+      "minutes": 25
+    },
+    {
+      "day": 13,
+      "date": "2026-12-24",
+      "topic": "EC",
+      "module": "EC-02",
+      "title": "Understanding business cycles: phases, inflation, unemployment, indicators",
+      "path": "lessons/02-economics/day-013-understanding-business-cycles.html",
+      "minutes": 25
+    },
+    {
+      "day": 14,
+      "date": "2026-12-25",
+      "topic": "QM",
+      "module": "QM-R2",
+      "title": "Review: regression, data science and business cycles (Days 11 to 13)",
+      "path": "lessons/01-quantitative-methods/day-014-review-regression-data-science-business-cycles.html",
+      "minutes": 25
+    },
+    {
+      "day": 15,
+      "date": "2026-12-26",
+      "topic": "EC",
+      "module": "EC-03",
+      "title": "Fiscal policy: budget, stance, multiplier, deficits and debt, stabilizers and lags",
+      "path": "lessons/02-economics/day-015-fiscal-policy.html",
+      "minutes": 25
+    },
+    {
+      "day": 16,
+      "date": "2026-12-27",
+      "topic": "EC",
+      "module": "EC-04",
+      "title": "Monetary policy: money creation, central bank tools, neutral rate, transmission and limits",
+      "path": "lessons/02-economics/day-016-monetary-policy.html",
+      "minutes": 25
+    },
+    {
+      "day": 17,
+      "date": "2026-12-28",
+      "topic": "EC",
+      "module": "EC-05",
+      "title": "Introduction to geopolitics: globalization, actors, tools, risk types, scenario analysis",
+      "path": "lessons/02-economics/day-017-introduction-to-geopolitics.html",
+      "minutes": 25
+    },
+    {
+      "day": 18,
+      "date": "2026-12-29",
+      "topic": "EC",
+      "module": "EC-06",
+      "title": "International trade: comparative advantage, tariffs, quotas, trade agreements",
+      "path": "lessons/02-economics/day-018-international-trade.html",
+      "minutes": 25
+    },
+    {
+      "day": 19,
+      "date": "2026-12-30",
+      "topic": "EC",
+      "module": "EC-07",
+      "title": "Capital flows and the FX market: quotes, real rates, BoP, FDI vs FPI, regimes, Marshall-Lerner",
+      "path": "lessons/02-economics/day-019-capital-flows-and-fx-market.html",
+      "minutes": 28
+    }
+  ]
 }
