@@ -1,6 +1,6 @@
 # Progress
 
-Next lesson: Day 13
+Next lesson: Day 21 (review)
 
 ## Lesson 1 seeded for every topic area (2026-12-13)
 One lesson already exists for the first module of each topic. When the daily sequence reaches one of these modules, continue with its remaining content ("part 2") or skip to the next module; do not repeat the seeded lesson.
@@ -40,6 +40,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 17 | EC-05 | [Introduction to geopolitics](../lessons/02-economics/day-017-introduction-to-geopolitics.html) | pending |
 | 18 | EC-06 | [International trade](../lessons/02-economics/day-018-international-trade.html) | pending |
 | 19 | EC-07 | [Capital flows and the FX market](../lessons/02-economics/day-019-capital-flows-and-fx-market.html) | pending |
+| 20 | EC-08 | [Exchange rate calculations](../lessons/02-economics/day-020-exchange-rate-calculations.html) | pending |
 
 ## Quiz scores
 (none recorded yet)

@@ -333,6 +333,15 @@
       "title": "Capital flows and the FX market: quotes, real rates, BoP, FDI vs FPI, regimes, Marshall-Lerner",
       "path": "lessons/02-economics/day-019-capital-flows-and-fx-market.html",
       "minutes": 28
+    },
+    {
+      "day": 20,
+      "date": "2026-12-31",
+      "topic": "EC",
+      "module": "EC-08",
+      "title": "Exchange rate calculations: bid/offer, cross rates, triangular arbitrage, forward points, covered interest parity, forward mark-to-market",
+      "path": "lessons/02-economics/day-020-exchange-rate-calculations.html",
+      "minutes": 28
     }
   ]
 }
