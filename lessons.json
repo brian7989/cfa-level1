@@ -342,6 +342,15 @@
       "title": "Exchange rate calculations: bid/offer, cross rates, triangular arbitrage, forward points, covered interest parity, forward mark-to-market",
       "path": "lessons/02-economics/day-020-exchange-rate-calculations.html",
       "minutes": 28
+    },
+    {
+      "day": 21,
+      "date": "2027-01-01",
+      "topic": "EC",
+      "module": "EC-R1",
+      "title": "Review: capital flows, FX quotes and exchange rate calculations (Days 19 to 20)",
+      "path": "lessons/02-economics/day-021-review-fx-and-exchange-rate-calculations.html",
+      "minutes": 25
     }
   ]
 }

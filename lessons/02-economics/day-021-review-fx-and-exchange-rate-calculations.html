@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Day 21: Review: capital flows, FX quotes and exchange rate calculations</title>
+<meta name="claude:search" content="A CFA Level 1 review chapter covering exchange rate quotes, balance of payments, capital flows, regimes, cross rates, triangular arbitrage, forward rates and forward mark-to-market (Days 19 and 20), with a glossary, worked examples, exam traps and eight mistake-tagged practice questions.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--card:light-dark(#fff,#30302e);--sunk:light-dark(#f0eee6,#1f1e1d);--ink:light-dark(#141413,#f5f4ee);--mute:light-dark(#6b6a64,#a6a39b);--line:light-dark(#e8e6dc,#3e3e3a);--clay:#d97757;--clayd:light-dark(#b85c3d,#e8906f);--claysoft:light-dark(#f6e3da,#40302a);--s1:light-dark(#cfccc0,#5a5852);--s2:light-dark(#a8a597,#7a776e);--s4:light-dark(#e8b49c,#a8664b);--s5:light-dark(#6b6a64,#bdb9ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:17px/1.75 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+article{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 96px}
+.over{font:500 14px/1.4 inherit;color:var(--mute);margin:0 0 14px}
+h1{font-size:clamp(32px,5.6vw,44px);line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3.4vw,27px);line-height:1.3;font-weight:700;margin:52px 0 12px;letter-spacing:-.02em}
+h3{font:600 17px/1.4 inherit;margin:30px 0 8px}
+p{margin:0 0 18px}
+.sans,.box,.trap,figcaption,table,.toc,.q,.los{font-family:inherit}
+.lead{font-size:19px;line-height:1.65;color:var(--mute)}
+.los{background:var(--sunk);border-radius:14px;padding:18px 22px;font-size:15.5px;line-height:1.6;margin:28px 0}
+.los b{display:block;margin-bottom:6px}
+.los ol{margin:0;padding-left:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 8px}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--clayd)}
+.eq{font-size:17px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:8px 0 20px;overflow-x:auto;}
+.eq small{display:block;text-align:left;font:14px/1.5 inherit;color:var(--mute);white-space:normal;margin-top:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.box h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 8px}
+.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.box code,.trap code{font:14.5px ui-monospace,Menlo,monospace;background:var(--sunk);padding:1px 5px;border-radius:5px}
+.trap{background:var(--claysoft);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px;line-height:1.6}
+.trap h4{font:600 13px/1.4 inherit;color:var(--clayd);margin:0 0 6px}
+.trap p{margin:0}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.5}
+svg .lab{font:13px inherit;fill:var(--mute)}
+svg .val{font:600 13px inherit;fill:var(--ink)}
+svg .clayt{fill:var(--clayd)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .dash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
+svg .line{fill:none;stroke:var(--clay);stroke-width:3}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--mute)}
+.sum{background:var(--sunk);border-radius:14px;padding:6px 22px;margin:20px 0}
+.sum ul{margin:14px 0;padding-left:20px}.sum li{margin:6px 0;font-size:16.5px}
+.q{border-top:1px solid var(--line);padding:20px 0;font-size:16px;line-height:1.6}
+.q p{margin:0 0 10px;font-weight:500}
+.q ol{list-style:upper-alpha;margin:0 0 12px;padding-left:24px}
+details{background:var(--sunk);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--clayd);min-height:28px}
+details div{margin-top:8px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.end{font:15px/1.6 inherit;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+article>ul{padding-left:22px;margin:0 0 18px}article>ul li{margin:6px 0}
+.katex{font-size:1.08em}.eq .katex-display{margin:4px 0}
+.pre,.warm{border-radius:14px;padding:18px 22px;margin:22px 0;font-size:16px;line-height:1.6}
+.pre{background:var(--claysoft)}.warm{background:var(--sunk)}
+.pre h4,.warm h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 8px}
+.pre ol{margin:8px 0 0;padding-left:22px}.pre li{margin:4px 0}
+.warm .q{padding:14px 0}.warm .q:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--claysoft);color:var(--clayd);margin-left:4px;white-space:nowrap}
+.steps{display:grid;gap:8px;margin:14px 0 20px}
+.steps div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.55}
+.steps div>b{width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center}
+svg .bx rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}svg .bx.hi rect{fill:var(--claysoft);stroke:none}
+svg .ln{fill:none;stroke:var(--clayd);stroke-width:2}
+section.atom{border-top:2px solid var(--ink);margin-top:56px;padding-top:6px}
+section.atom h2{margin-top:6px}
+.no{font-size:13px;font-weight:600;color:var(--clayd);margin:10px 0 0}
+.def{font-size:17px}
+.analogy{border:1px dashed var(--clay);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.6}
+.analogy h4{font-size:13px;font-weight:600;color:var(--clayd);margin:0 0 6px}.analogy p{margin:0}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.6}
+.check p{margin:0 0 8px}.check ol{list-style:upper-alpha;margin:0 0 10px;padding-left:24px}
+table.num td:nth-child(n+3){white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+ol.walk{padding-left:22px;margin:10px 0 18px}ol.walk li{margin:6px 0}
+.wf{margin:14px 0;font-size:15px}
+.wf div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.wf i{position:relative;height:26px;background:var(--sunk);border-radius:6px}
+.wf em{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf em.t{background:var(--ink)}.wf em.p{background:var(--s5)}.wf em.m{background:var(--clay)}
+.wf b{text-align:right}
+.tree{display:grid;gap:6px;margin:14px 0 18px;font-size:15.5px}
+.tree .node{background:var(--sunk);border-radius:10px;padding:10px 14px}
+.tree .br{padding:6px 14px 6px 30px;border-left:3px solid var(--line);margin-left:14px}
+.tree .op{color:var(--clayd)}
+.ok-b,.no-b{font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk)}
+svg .in{font:600 14px "Pretendard Variable",Pretendard,sans-serif;fill:#141413}
+svg .eqs{font:700 34px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+</head>
+<body>
+<article><p class="over">CFA Level I&nbsp;· Review&nbsp;· Day&nbsp;21&nbsp;· Capital flows, FX quotes, exchange rate calculations&nbsp;· ~25&nbsp;min</p>
+<h1>Review: capital flows, FX quotes and exchange rate calculations</h1>
+<p class="lead">No new material today. Days 19 and 20 covered how currencies are quoted, how the balance of payments and regimes work, and how to calculate with bid/offer quotes, cross rates and forwards. Each is compressed below to its core rule, one worked example and the exam trap, followed by eight mixed questions. No quiz answers have been received yet, so both days get equal weight.</p>
+<div class="warm"><h4>Warm-up from Day 20 · 2 minutes</h4><div class="q"><p>W1. Spot USD/EUR is 1.2500 and spot USD/GBP is 1.4000. GBP/EUR (GBP per EUR) is closest to:</p><ol><li>1.7500</li><li>1.1200</li><li>0.8929</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Multiplies the two quotes, which does not cancel the USD. <span class="tag">Multiplied instead of divided</span></div><div><b>B</b> That is EUR per GBP, the inverse cross. <span class="tag">Cross inverted</span></div><div><b>C</b> Correct. 1.2500 ÷ 1.4000 = 0.8929.</div></div></details></div><div class="q"><p>W2. A client is long EUR 5,000,000 forward bought at USD/EUR 1.2400. The current forward for the remaining 120 days is 1.2650 and the 120-day USD rate is 4.80% (actual/360). The mark-to-market value to the client is closest to:</p><ol><li>+USD 123,031</li><li>+USD 125,000</li><li>−USD 123,031</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 5,000,000 × 0.0250 ÷ (1 + 0.048 × 120 ÷ 360) = 123,031.</div><div><b>B</b> The undiscounted value at settlement, not today's value. <span class="tag">Ignored discounting</span></div><div><b>C</b> A gain for the long position, not a loss. <span class="tag">Sign error: position</span></div></div></details></div></div><div class="los"><b>Terms used here</b><div class="scroll"><table class=""><thead><tr><th>Abbreviation</th><th>Full term</th><th>Meaning</th></tr></thead><tbody><tr><td>FX</td><td>Foreign exchange</td><td>Market for swapping one currency for another</td></tr><tr><td>USD, EUR, GBP, JPY</td><td>US dollar, euro, British pound, Japanese yen</td><td>Currency codes; "USD/EUR" = USD per 1 EUR</td></tr><tr><td>CPI</td><td>Consumer price index</td><td>Cost of a fixed basket of goods, used for price levels</td></tr><tr><td>BoP</td><td>Balance of payments</td><td>Record of all cross-border transactions</td></tr><tr><td>CA, KA, FA</td><td>Current, capital, financial account</td><td>The three BoP accounts; CA + KA + FA = 0</td></tr><tr><td>FDI, FPI</td><td>Foreign direct, foreign portfolio investment</td><td>Controlling, lasting stake; passive holding of securities</td></tr><tr><td>GDP</td><td>Gross domestic product</td><td>Total value of goods and services produced in a country</td></tr><tr><td>ε<sub>X</sub>, ε<sub>M</sub></td><td>Price elasticity of export, import demand</td><td>Percent change in quantity per 1% change in price</td></tr><tr><td>pip</td><td>Percentage in point</td><td>Smallest standard quote step: 0.0001, or 0.01 for JPY pairs</td></tr><tr><td>CIP</td><td>Covered interest parity</td><td>No-arbitrage link between spot, forward and the two interest rates</td></tr><tr><td>MTM</td><td>Mark-to-market</td><td>Current gain or loss of a contract if closed out at today's prices</td></tr></tbody></table></div></div>
+<div class="los"><b>By the end of this chapter you can</b><ol><li>Measure an exchange rate move from either currency's side and compute a real exchange rate.</li><li>Build the balance of payments, classify direct versus portfolio investment, and name the regime types and trade-off.</li><li>Apply the Marshall-Lerner condition and explain the J-curve.</li><li>Use the correct side of a bid/offer quote, derive a cross rate and test for triangular arbitrage.</li><li>Calculate forward rates from points or interest rates and mark a forward contract to market.</li></ol></div>
+<nav class="toc"><a href="#c1">1. Quotes and flows</a><a href="#c2">2. Regimes and trade</a><a href="#c3">3. Cross rates</a><a href="#c4">4. Forwards</a><a href="#qs">Practice</a></nav>
+
+<section class="atom" id="c1"><p class="no">Review 1 / 4 · Day 19</p><h2>Quotes, the real rate and the balance of payments</h2>
+<p class="def"><b>Definition.</b> A quote <b>price/base</b> states how many units of the price currency buy one unit of the base currency. A rising quote means the <b>base appreciated</b>. The <b>real exchange rate</b> adjusts the nominal rate for price levels. The <b>balance of payments</b> (BoP) records cross-border transactions in the current (CA), capital (KA) and financial (FA) accounts, which sum to zero.</p>
+<div class="analogy"><h4>Analogy</h4><p>A quote is a unit price: "price per base". A move of the unit price is measured against the old unit price, so flipping the quote changes the percentage.</p></div>
+<p>The percentage move depends on which currency is the base, because each side divides by a different starting value. The real rate then multiplies the nominal rate by the foreign price level over the domestic one, so higher domestic inflation shows up as a lower real rate.</p>
+<div class="eq">\[\%\Delta_{\text{base}}=\frac{S_1}{S_0}-1\qquad \%\Delta_{\text{price}}=\frac{S_0}{S_1}-1\qquad S^{\text{real}}_{d/f}=S_{d/f}\times\frac{\mathrm{CPI}_f}{\mathrm{CPI}_d}\]<small>S<sub>0</sub>, S<sub>1</sub> start and end quote · d domestic (price) currency · f foreign (base) currency · CPI price level.</small></div>
+<div class="scroll"><table class=""><thead><tr><th>Case</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+<tr><td>JPY/USD 150 → 140: USD (base)</td><td>140 ÷ 150 − 1</td><td>−6.67%</td></tr>
+<tr><td>Same move: JPY (price currency)</td><td>150 ÷ 140 − 1</td><td>+7.14%</td></tr>
+<tr><td>Real USD/EUR, nominal 1.10, CPI 106 (US), 103 (euro area)</td><td>1.10 × 103 ÷ 106</td><td>1.0689 (−2.83%)</td></tr>
+<tr><td>CA: goods −40, services +15, income −6, transfers +3</td><td>−40 + 15 − 6 + 3</td><td>−28</td></tr>
+<tr><td>FA with KA = +1</td><td>−(−28 + 1)</td><td>+27</td></tr></tbody></table></div>
+<ol class="walk"><li>Name the base (denominator) currency; a falling quote depreciates it.</li><li>Percent move of the base = end ÷ start − 1; for the other currency invert first.</li><li>CA + KA + FA = 0, and CA = saving − investment; a deficit is funded by net inflows.</li></ol>
+<p>Capital inflows come in two kinds. <b>Foreign direct investment</b> (FDI) is a stake that brings control or lasting influence (about 10% or more of voting power is the usual threshold); <b>foreign portfolio investment</b> (FPI) is passive ownership of securities, including all bonds held passively, and it can reverse quickly.</p>
+<div class="trap"><h4>Exam trap</h4><p>Keeping 4% when flipping the quote (it becomes 3.85% on the other side), treating every equity purchase as FDI, and giving the financial account the wrong sign when the current account is in deficit.</p></div></section>
+
+<section class="atom" id="c2"><p class="no">Review 2 / 4 · Day 19</p><h2>Regimes and the trade balance</h2>
+<p class="def"><b>Definition.</b> An <b>exchange rate regime</b> is the government's rule for its currency, from no own currency, currency board and fixed peg, through target zone and crawling peg, to managed and independent float. The <b>Marshall-Lerner condition</b> says a depreciation improves the trade balance only when demand is elastic enough.</p>
+<div class="analogy"><h4>Analogy</h4><p>A peg is pinning a dependency to one version: calm for callers, but every upstream change has to be absorbed by you.</p></div>
+<p>Fixed regimes buy predictability but cost reserves and policy freedom. With free capital movement a country can hold at most two of three: a fixed rate, free capital flows and independent monetary policy. A <b>currency board</b> goes further than a peg: the domestic currency is issued only against foreign reserves at the fixed rate.</p>
+<div class="eq">\[\left|\varepsilon_X\right|+\left|\varepsilon_M\right|>1\]<small>Marshall-Lerner condition, from balanced trade. ε<sub>X</sub> elasticity of foreign demand for exports · ε<sub>M</sub> elasticity of domestic demand for imports.</small></div>
+<p>Running example with exports and imports of 100 and a 10% depreciation: with elasticities 0.8 and 0.6 (sum 1.4) exports become 100 × 1.08 = 108.0 and imports 100 × 1.10 × 0.94 = 103.4, a balance of +4.6. With 0.3 and 0.4 (sum 0.7) exports are 103.0 and imports 100 × 1.10 × 0.96 = 105.6, a balance of −2.6.</p>
+<figure><svg viewBox="0 0 640 260" role="img" aria-label="J-curve: the trade balance first dips after depreciation, then rises above its starting level">
+<line class="grid" x1="60" x2="600" y1="140" y2="140"/><text class="lab" x="52" y="144" text-anchor="end">0</text>
+<line class="grid" x1="60" x2="600" y1="60" y2="60"/><line class="grid" x1="60" x2="600" y1="220" y2="220"/>
+<polyline points="60.0,151.5 69.0,154.7 78.0,158.4 87.0,162.5 96.0,167.0 105.0,171.8 114.0,176.7 123.0,181.6 132.0,186.2 141.0,190.4 150.0,193.9 159.0,196.5 168.0,198.1 177.0,198.5 186.0,197.7 195.0,195.8 204.0,192.7 213.0,188.8 222.0,184.0 231.0,178.7 240.0,173.1 249.0,167.5 258.0,161.9 267.0,156.6 276.0,151.6 285.0,147.2 294.0,143.3 303.0,139.9 312.0,137.0 321.0,134.5 330.0,132.5 339.0,130.9 348.0,129.5 357.0,128.4 366.0,127.5 375.0,126.8 384.0,126.2 393.0,125.6 402.0,125.2 411.0,124.8 420.0,124.4 429.0,124.1 438.0,123.9 447.0,123.6 456.0,123.4 465.0,123.3 474.0,123.2 483.0,123.1 492.0,123.1 501.0,123.1 510.0,123.2 519.0,123.3 528.0,123.5 537.0,123.7 546.0,124.0 555.0,124.3 564.0,124.7 573.0,125.1 582.0,125.6 591.0,126.2 600.0,126.8" class="line"/>
+<line x1="60" y1="20" x2="60" y2="235" class="grid"/>
+<line class="dash" x1="60" x2="600" y1="140" y2="140"/>
+<text class="val clayt" x="300" y="200">Short run: worse</text>
+<text class="val clayt" x="596" y="60" text-anchor="end">Long run: better if elasticities sum above 1</text>
+<text class="lab" x="330" y="252" text-anchor="middle">Time after depreciation</text>
+<text class="lab" x="14" y="140" transform="rotate(-90 14 140)" text-anchor="middle">Trade balance</text></svg>
+<figcaption>Figure 1. Schematic J-curve. Low short-run elasticities make the balance dip first; it recovers only when the elasticities sum to more than 1.</figcaption></figure>
+<div class="trap"><h4>Exam trap</h4><p>Assuming a weaker currency always helps the trade balance, applying the J-curve when the elasticities sum to less than 1, and assuming a fixed rate with free capital flows leaves monetary policy independent.</p></div></section>
+
+<section class="atom" id="c3"><p class="no">Review 3 / 4 · Day 20</p><h2>Bid/offer quotes, cross rates and triangular arbitrage</h2>
+<p class="def"><b>Definition.</b> A dealer quotes a <b>bid</b> (price at which the dealer buys the base) and a higher <b>offer</b> (price at which the dealer sells it); the difference is the <b>spread</b>. A <b>cross rate</b> is the rate between two currencies derived from each one's rate against a third. <b>Triangular arbitrage</b> exploits a quoted cross that differs from the implied one.</p>
+<div class="analogy"><h4>Analogy</h4><p>Bid and offer are the buy and sell prices on a ticket desk: the client always gets the worse side.</p></div>
+<p>The client pays the offer when buying the base and receives the bid when selling it. To invert a two-way quote, invert each side and swap them, otherwise the bid would exceed the offer. Cross rates are built by dividing or multiplying quotes so the common currency cancels.</p>
+<div class="eq">\[\frac{1}{P_{\text{offer}}}=P^{\text{inv}}_{\text{bid}}\qquad \frac{1}{P_{\text{bid}}}=P^{\text{inv}}_{\text{offer}}\qquad \frac{\text{USD/EUR}}{\text{USD/GBP}}=\text{GBP/EUR}\]<small>Invert and swap the sides · dividing two quotes that share the USD price currency cancels it.</small></div>
+<div class="scroll"><table class=""><thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+<tr><td>Client buys EUR 500,000 at USD/EUR 1.1000 / 1.1004</td><td>500,000 × 1.1004 (offer)</td><td>USD 550,200</td></tr>
+<tr><td>Inverse quote EUR/USD</td><td>1 ÷ 1.1004 / 1 ÷ 1.1000</td><td>0.9088 / 0.9091</td></tr>
+<tr><td>Implied cross GBP/EUR</td><td>1.1000 ÷ 1.3000</td><td>0.8462</td></tr>
+<tr><td>Quoted GBP/EUR 0.8600: EUR → GBP → USD → EUR</td><td>1,000,000 × 0.8600 × 1.3000 ÷ 1.1000</td><td>EUR 1,016,364</td></tr></tbody></table></div>
+<ol class="walk"><li>Decide who is buying the base; the client uses the offer to buy and the bid to sell.</li><li>Compute the implied cross from the two quotes.</li><li>If the quoted cross is higher, sell the base in that market and go round the loop; if lower, run it the other way.</li><li>Check by multiplying through the loop: a result above the start amount confirms the profit.</li></ol>
+<figure><svg viewBox="0 0 640 230" role="img" aria-label="Triangular arbitrage loop: EUR 1,000,000 to GBP 860,000 to USD 1,118,000 to EUR 1,016,364">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--clayd)"/></marker></defs>
+<g class="bx"><rect x="20" y="85" width="150" height="60" rx="12"/><rect x="245" y="85" width="150" height="60" rx="12"/><rect x="470" y="85" width="150" height="60" rx="12"/></g>
+<g class="bx hi"><rect x="245" y="175" width="150" height="44" rx="12"/></g>
+<text class="val" x="95" y="110" text-anchor="middle">EUR 1,000,000</text><text class="lab" x="95" y="130" text-anchor="middle">start</text>
+<text class="val" x="320" y="110" text-anchor="middle">GBP 860,000</text><text class="lab" x="320" y="130" text-anchor="middle">× 0.8600</text>
+<text class="val" x="545" y="110" text-anchor="middle">USD 1,118,000</text><text class="lab" x="545" y="130" text-anchor="middle">× 1.3000</text>
+<line class="ln" x1="172" y1="115" x2="243" y2="115" marker-end="url(#ar)"/><line class="ln" x1="397" y1="115" x2="468" y2="115" marker-end="url(#ar)"/>
+<path class="ln" d="M545 147 V196 H399" marker-end="url(#ar)"/>
+<text class="lab" x="560" y="172">÷ 1.1000</text>
+<path class="ln" d="M243 196 H95 V147" marker-end="url(#ar)"/>
+<text class="val clayt" x="320" y="202" text-anchor="middle">EUR 1,016,364</text>
+<text class="lab" x="320" y="50" text-anchor="middle">Implied cross 1.1000 ÷ 1.3000 = 0.8462 GBP per EUR; quoted 0.8600</text>
+<text class="val clayt" x="320" y="72" text-anchor="middle">Profit EUR 16,364</text></svg>
+<figcaption>Figure 2. Selling EUR for GBP at 0.8600, when the implied rate is 0.8462, and closing the loop returns more EUR than it started with. Illustrative rates, no spreads.</figcaption></figure>
+<div class="trap"><h4>Exam trap</h4><p>Using the wrong side of the spread, inverting a two-way quote without swapping the sides, multiplying instead of dividing to cancel the common currency, and running the arbitrage loop in the losing direction.</p></div></section>
+
+<section class="atom" id="c4"><p class="no">Review 4 / 4 · Day 20</p><h2>Forward rates and mark-to-market</h2>
+<p class="def"><b>Definition.</b> A <b>forward rate</b> is the rate agreed today for exchange on a future date. <b>Forward points</b> are the difference from spot, scaled by 10,000 (or 100 for JPY pairs). <b>Covered interest parity</b> (CIP) says the forward rate must offset the interest rate difference so no riskless profit exists. <b>Mark-to-market</b> (MTM) values an existing forward at today's forward rate.</p>
+<div class="analogy"><h4>Analogy</h4><p>The forward is spot with the interest rate gap priced in, like a future-dated price that already includes the cost of carrying the position.</p></div>
+<p>The higher-rate currency trades at a forward discount: the USD rate is above the EUR rate here, so the USD/EUR forward (1.1055) sits above spot (1.1000). The MTM of a forward is the price difference times the amount, discounted from settlement date to today at the price currency's rate.</p>
+<div class="eq">\[F=S\times\frac{1+i_{P}\,\tfrac{t}{360}}{1+i_{B}\,\tfrac{t}{360}}\qquad F=S+\frac{\text{points}}{10{,}000}\qquad \mathrm{MTM}=\frac{N\,(F_{t}-F_{0})}{1+i_{P}\,\tfrac{t}{360}}\]<small>S spot · i<sub>P</sub>, i<sub>B</sub> interest rates of the price and base currency · t days · N notional in base currency · F<sub>0</sub> contract rate · F<sub>t</sub> current forward for the remaining term. For a long base position the sign is as shown.</small></div>
+<div class="scroll"><table class=""><thead><tr><th>Case</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+<tr><td>Points: spot 1.1000, 90-day +24</td><td>1.1000 + 24 ÷ 10,000</td><td>1.1024</td></tr>
+<tr><td>Points: JPY/USD 150.00, −85</td><td>150.00 − 85 ÷ 100</td><td>149.15</td></tr>
+<tr><td>CIP: USD 4.00%, EUR 2.00%, 90 days</td><td>1.1000 × 1.0100 ÷ 1.0050</td><td>1.1055</td></tr>
+<tr><td>MTM: long EUR 2,000,000 at 1.1000, forward now 1.1200, 60 days, 3.60%</td><td>40,000 ÷ 1.006</td><td>+USD 39,761</td></tr></tbody></table></div>
+<ol class="walk"><li>From points: scale by 10,000 (100 for JPY) and add the sign.</li><li>From rates: spot × price-currency factor ÷ base-currency factor, each with t ÷ 360.</li><li>MTM: (current forward − contract rate) × notional, then discount at the price currency's rate.</li></ol>
+<div class="trap"><h4>Exam trap</h4><p>Swapping the two interest rates, using full annual rates for a short horizon, using the wrong point scale, and reporting the undiscounted gain or flipping the sign for a long versus short position.</p></div></section>
+
+<div class="sum"><ul><li>Percent move of the base = end ÷ start − 1; the other currency uses the inverse quote.</li><li>CA + KA + FA = 0; a CA deficit means saving is below investment and net capital flows in. FDI means control (about 10% or more).</li><li>Fixed rate, free capital flows and independent policy cannot all hold; a currency board is backed by reserves.</li><li>Depreciation improves trade only if |ε<sub>X</sub>| + |ε<sub>M</sub>| > 1; the J-curve is a temporary dip.</li><li>Client buys at the offer, sells at the bid; invert and swap the sides of a two-way quote.</li><li>Cross = ratio of quotes; arbitrage when the quoted cross differs from the implied one.</li><li>Forward from points (scale 10,000 or 100) or from interest rates; MTM is the discounted price gap.</li></ul></div>
+
+<h2 id="qs">Practice Questions</h2><p class="sans" style="font-size:15px;color:var(--mute)">Each wrong choice is tagged with its <b>mistake type</b>. When done, reply in chat like <b>1A 2B …</b></p>
+<div class="q"><p>1. JPY/USD falls from 150 to 140. Which statement is most likely correct?</p><ol><li>The JPY depreciated by 6.67% against the USD</li><li>The JPY appreciated by 6.67% against the USD</li><li>The JPY appreciated by 7.14% against the USD</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> A lower JPY/USD quote means the JPY price of a dollar fell, so the yen strengthened. <span class="tag">Direction reversed</span></div><div><b>B</b> 6.67% is the USD's fall (140 ÷ 150 − 1), not the JPY's gain. <span class="tag">Percentage taken from the inverse quote</span></div><div><b>C</b> Correct. 1 ÷ 140 ÷ (1 ÷ 150) − 1 = 150 ÷ 140 − 1 = +7.14%.</div></div></details></div><div class="q"><p>2. A country has national saving of 150, investment of 178 and a capital account balance of +1 (all in billions). Its financial account balance, with inflows counted as positive, is closest to:</p><ol><li>−27</li><li>+27</li><li>+28</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Sign flipped: a current account deficit is funded by inflows, so the financial account is positive. <span class="tag">Sign error</span></div><div><b>B</b> Correct. Current account = 150 − 178 = −28. Then CA + KA + FA = 0 gives FA = −(−28 + 1) = +27.</div><div><b>C</b> Offsets the current account alone and leaves out the capital account of +1. <span class="tag">Omitted item</span></div></div></details></div><div class="q"><p>3. Which of the following is most likely classified as foreign direct investment?</p><ol><li>A foreign manufacturer buys 55% of a local supplier</li><li>A foreign pension fund buys 5% of a local utility's shares</li><li>A foreign bank buys local government bonds</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. Control of the business through a large voting stake is direct investment.</div><div><b>B</b> Shares, but a stake far below the usual 10% threshold and with no control, so portfolio investment. <span class="tag">Stake size ignored</span></div><div><b>C</b> Debt securities held passively are portfolio investment. <span class="tag">Debt treated as direct investment</span></div></div></details></div><div class="q"><p>4. A country's currency depreciates. Its export demand elasticity is 0.5 and its import demand elasticity is 0.4. Starting from balanced trade, the trade balance will most likely:</p><ol><li>Improve, because exports become cheaper abroad</li><li>Improve after a short-run J-curve dip</li><li>Worsen, because the elasticities sum to less than 1</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> A weaker currency does not automatically help; the elasticities decide. <span class="tag">Depreciation assumed to always help</span></div><div><b>B</b> The J-curve is a temporary dip that ends only if the Marshall-Lerner condition holds, and here 0.5 + 0.4 = 0.9 fails it. <span class="tag">J-curve applied without Marshall-Lerner</span></div><div><b>C</b> Correct. 0.5 + 0.4 = 0.9 is below 1, so the higher price of imports outweighs the volume response.</div></div></details></div><div class="q"><p>5. A dealer quotes USD/EUR 1.1000 / 1.1004. A client buys EUR 500,000 from the dealer. The client pays closest to:</p><ol><li>USD 550,000</li><li>USD 550,200</li><li>USD 454,380</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: B</b></p><div><b>A</b> Uses the bid, the rate at which the dealer buys EUR; the client is buying, so the offer applies. <span class="tag">Wrong side of the spread</span></div><div><b>B</b> Correct. The dealer sells EUR at the offer: 500,000 × 1.1004 = USD 550,200.</div><div><b>C</b> Divides by the quote (500,000 ÷ 1.1004), which gives a EUR amount, not USD. <span class="tag">Quote inverted</span></div></div></details></div><div class="q"><p>6. Spot USD/EUR is 1.1000 and USD/GBP is 1.3000. Another dealer quotes GBP/EUR at 0.8600. Starting with EUR 1,000,000 and ignoring spreads, the best riskless profit is closest to:</p><ol><li>EUR 16,364</li><li>USD 18,000</li><li>EUR 16,099</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. EUR to GBP 860,000, to USD 1,118,000, back to EUR 1,016,364: profit EUR 16,364. The implied cross is 1.1000 ÷ 1.3000 = 0.8462, so EUR is overpriced in GBP at 0.8600 and is sold there.</div><div><b>B</b> USD 18,000 is the profit left in dollars, not the euro profit the question asks for. <span class="tag">Wrong currency</span></div><div><b>C</b> That is the loss from running the loop in the opposite direction. <span class="tag">Direction reversed</span></div></div></details></div><div class="q"><p>7. Spot USD/EUR is 1.1000, the 90-day USD rate is 4.00% and the 90-day EUR rate is 2.00% (annual, actual/360). The 90-day forward USD/EUR is closest to:</p><ol><li>1.0946</li><li>1.1216</li><li>1.1055</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: C</b></p><div><b>A</b> Puts the EUR rate on top and the USD rate below. <span class="tag">Rates swapped</span></div><div><b>B</b> Uses the full annual rates for a 90-day horizon. <span class="tag">Ignored day count</span></div><div><b>C</b> Correct. 1.1000 × (1 + 0.04 × 0.25) ÷ (1 + 0.02 × 0.25) = 1.1000 × 1.0100 ÷ 1.0050 = 1.1055.</div></div></details></div><div class="q"><p>8. A client is long EUR 2,000,000 forward bought at USD/EUR 1.1000. The current forward for the remaining 60 days is 1.1200 and the 60-day USD rate is 3.60% (actual/360). The mark-to-market value to the client is closest to:</p><ol><li>+USD 39,761</li><li>+USD 40,000</li><li>−USD 39,761</li></ol><details><summary>Show answer</summary><div><p style="margin:0 0 6px"><b>Answer: A</b></p><div><b>A</b> Correct. 2,000,000 × (1.1200 − 1.1000) ÷ (1 + 0.036 × 60 ÷ 360) = 40,000 ÷ 1.006 = 39,761.</div><div><b>B</b> The undiscounted value at settlement, not today's value. <span class="tag">Ignored discounting</span></div><div><b>C</b> A gain for the long position, not a loss. <span class="tag">Sign error: position</span></div></div></details></div>
+<p class="end">Reply in chat with your letters, e.g. <b>1C 2B 3A 4C 5B 6A 7C 8A</b>. Day 22 is Corporate Issuers: investors and other stakeholders.</p></article>
+<style id="done-css">article{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.donebar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,0);transition:transform .25s ease,opacity .25s ease,color .15s;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 9px;border:1px solid var(--line,#e8e6dc);border-radius:999px;background:color-mix(in srgb,var(--bg,#faf9f5) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 4px 18px rgba(20,20,19,.10);color:var(--mute,#6b6a64);font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.donebar.hide{transform:translate(-50%,calc(100% + 28px + env(safe-area-inset-bottom)));opacity:0;pointer-events:none}
+.donebar:hover,.donebar[aria-pressed=true]{color:var(--clayd,#b85c3e)}
+.donebar svg{width:24px;height:24px;flex:none}.donebar .tr{fill:none;stroke:var(--line,#e8e6dc);stroke-width:2.5}.donebar .pg{fill:none;stroke:#d97757;stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:12px 12px;transition:stroke-dashoffset .12s}.donebar .ck{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.donebar[aria-pressed=true] .ctr{fill:#d97757}.donebar[aria-pressed=true] .ck{opacity:1}.donebar .ctr{fill:none}.donebar .on{display:none}.donebar[aria-pressed=true] .on{display:inline}.donebar[aria-pressed=true] .off{display:none}
+.donebar:focus-visible{outline:2px solid #d97757;outline-offset:2px}@media print{.donebar{display:none}}</style>
+<button type="button" class="donebar" id="mark-done" aria-pressed="false" title="Saved in this browser only"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="10"/><circle class="pg" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/><circle class="ctr" cx="12" cy="12" r="8"/><path class="ck" d="M8.3 12.4l2.6 2.6 4.8-5.2"/></svg><span class="off">Mark done</span><span class="on">Done</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+<script src="../../assets/sync.js" defer></script>
+<script id="done-js">window.cfaDone=(function(){var k="cfa-done:"+location.pathname.split("/").pop(),b=document.getElementById("mark-done"),pg=b.querySelector(".pg"),de=document.documentElement,last=0;
+function get(){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
+function paint(v){b.setAttribute("aria-pressed",v?"true":"false")}
+function set(v){try{v?localStorage.setItem(k,"1"):localStorage.removeItem(k)}catch(e){}paint(v);document.dispatchEvent(new CustomEvent("cfa-done-change",{detail:{key:k,done:v}}))}
+b.onclick=function(){set(!get())};paint(get());
+function upd(){var y=window.scrollY,max=de.scrollHeight-innerHeight,p=max>0?Math.min(1,y/max):1;pg.style.strokeDashoffset=62.83*(1-p);
+b.classList.toggle("hide",y>last+4&&y>120&&max-y>160);if(Math.abs(y-last)>4)last=y}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+return{key:k,get:get,set:set}})()</script>
+</body>
+</html>
