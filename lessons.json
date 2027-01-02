@@ -351,6 +351,15 @@
       "title": "Review: capital flows, FX quotes and exchange rate calculations (Days 19 to 20)",
       "path": "lessons/02-economics/day-021-review-fx-and-exchange-rate-calculations.html",
       "minutes": 25
+    },
+    {
+      "day": 22,
+      "date": "2027-01-02",
+      "topic": "CF",
+      "module": "CF-02",
+      "title": "Investors and other stakeholders: residual vs fixed claims, priority, payoffs, shareholder-creditor conflicts",
+      "path": "lessons/03-corporate-finance/day-022-investors-and-other-stakeholders.html",
+      "minutes": 25
     }
   ]
 }

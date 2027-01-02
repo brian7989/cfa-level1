@@ -42,6 +42,7 @@ One lesson already exists for the first module of each topic. When the daily seq
 | 19 | EC-07 | [Capital flows and the FX market](../lessons/02-economics/day-019-capital-flows-and-fx-market.html) | pending |
 | 20 | EC-08 | [Exchange rate calculations](../lessons/02-economics/day-020-exchange-rate-calculations.html) | pending |
 | 21 | EC review | [Review: capital flows, FX quotes and exchange rate calculations](../lessons/02-economics/day-021-review-fx-and-exchange-rate-calculations.html) | pending |
+| 22 | CF-02 | [Investors and other stakeholders](../lessons/03-corporate-finance/day-022-investors-and-other-stakeholders.html) | pending |
 
 ## Quiz scores
 (none recorded yet)
